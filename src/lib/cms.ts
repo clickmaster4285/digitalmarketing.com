@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getDeletedPaths } from "./deletedPages";
+import { normalizeSitePath } from "./pageEdits";
 import { normalizeMetadataText } from "./serviceMetadata";
 
 export interface CmsSection {
@@ -26,6 +28,7 @@ export interface CmsPageSummary {
   slug: string;
   pageType?: string;
   publishedAt?: string;
+  updatedAt?: string;
   noindex: boolean;
 }
 
@@ -239,6 +242,27 @@ const publishedCache = (): CmsFetchInit =>
     : { next: { revalidate: REVALIDATE_SECONDS, tags: [CMS_PAGE_CACHE_TAG] } };
 
 /**
+ * Drops posts that link to pages deleted in the ERP from automatic listings
+ * (`blogPosts` / `relatedPosts` sections use `context.posts`).
+ */
+async function withoutDeletedPosts(page: CmsPage): Promise<CmsPage> {
+  const posts = page.context?.posts;
+  if (!posts?.length) return page;
+  const deleted = await getDeletedPaths();
+  if (deleted.size === 0) return page;
+  const kept = posts.filter((post) => {
+    if (typeof post.url !== "string") return true;
+    try {
+      const path = normalizeSitePath(new URL(post.url, "https://clickmastersdigitalmarketing.com").pathname);
+      return !(path && deleted.has(path));
+    } catch {
+      return true;
+    }
+  });
+  return { ...page, context: { ...page.context, posts: kept } };
+}
+
+/**
  * A published ERP-created page, or null (not published, invalid slug, ERP not
  * configured or unreachable). Never throws: an ERP outage shows the normal
  * 404 and never breaks a page render or the build.
@@ -255,7 +279,7 @@ export async function getCmsPage(
   const endpoint = `${erp.base}/public/${erp.domain}/pages/${encodedSlug}`;
   try {
     const payload = await fetchCmsJson(endpoint, publishedCache(), endpoint);
-    return payload === null ? null : parseCmsPage(payload, slug);
+    return payload === null ? null : await withoutDeletedPosts(parseCmsPage(payload, slug));
   } catch (error) {
     console.error(`[cms] ${error instanceof Error ? error.message : String(error)}`);
     return null;
@@ -277,7 +301,7 @@ export async function getCmsPreviewPage(token: string): Promise<CmsPage | null> 
       { cache: "no-store" },
       "preview",
     );
-    return payload === null ? null : parseCmsPage(payload);
+    return payload === null ? null : await withoutDeletedPosts(parseCmsPage(payload));
   } catch (error) {
     console.error(`[cms] preview: ${error instanceof Error ? error.message : String(error)}`);
     return null;
@@ -304,6 +328,7 @@ export async function getCmsPageList(): Promise<CmsPageSummary[]> {
           slug,
           pageType: typeof page.pageType === "string" ? page.pageType : undefined,
           publishedAt: typeof page.publishedAt === "string" ? page.publishedAt : undefined,
+          updatedAt: typeof page.updatedAt === "string" ? page.updatedAt : undefined,
           noindex: page.noindex === true,
         },
       ];

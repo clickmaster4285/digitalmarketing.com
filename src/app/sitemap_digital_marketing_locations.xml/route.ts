@@ -1,5 +1,6 @@
 import { getAllLocationSlugs } from "@/content/locations/locationPagesData";
 import { withoutErpNoindex } from "@/lib/sitemapFilters";
+import { cmsUrlElements, getCmsSitemapEntries } from "@/lib/seo/cmsSitemap";
 
 const siteUrl = "https://clickmastersdigitalmarketing.com";
 
@@ -34,10 +35,17 @@ export async function GET() {
     slugs.map((slug) => `${siteUrl}/locations/${slug}`).sort(),
   );
 
-  const xmlUrls = urls.map(
-    (u) =>
-      `  <url>\n    <loc>${u}</loc>\n    <lastmod>${lastMod}</lastmod>\n  </url>`
-  );
+  const xmlUrls = [
+    ...urls.map(
+      (u) =>
+        `  <url>\n    <loc>${u}</loc>\n    <lastmod>${lastMod}</lastmod>\n  </url>`
+    ),
+    // ERP-created pages under /locations/.
+    ...cmsUrlElements(
+      await getCmsSitemapEntries("locations", slugs.map((slug) => `/locations/${slug}`)),
+      lastMod,
+    ),
+  ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlUrls.join("\n")}\n</urlset>\n`;
 

@@ -42,8 +42,20 @@ export type EditInstruction =
       /** Custom sections only: CSS nested in the section's scope (validated). */
       css?: string;
     }
+  | {
+      /** Copy & paste of an element, or an icon from the ERP's icon library. */
+      kind: "paste";
+      selector: string;
+      id: string;
+      position: PastePosition;
+      /** One element's markup; sanitized (custom list) by the applier. */
+      html: string;
+    }
   | { kind: "move"; selector: string; target: string; position: "before" | "after" }
   | { kind: "remove"; selector: string };
+
+export type PastePosition = "before" | "after" | "inside" | "start";
+const PASTE_POSITIONS = new Set<PastePosition>(["before", "after", "inside", "start"]);
 
 export interface PageEditsSeo {
   title?: string;
@@ -134,6 +146,24 @@ export function normalizeEditPath(value: unknown): string | null {
   if (path.length > 512 || !/^[A-Za-z0-9/_\-.~%]*$/.test(path) || path.includes("//")) {
     return null;
   }
+  return path;
+}
+
+/**
+ * A request path as the ERP writes deleted paths: decoded, lowercase, `//`
+ * collapsed, no trailing slash, no query/hash; home is "/". `null` when it
+ * can't be decoded or holds characters no site path has.
+ */
+export function normalizeSitePath(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  let path = value.trim().split(/[?#]/)[0];
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    return null;
+  }
+  path = `/${path}`.replace(/\/{2,}/g, "/").replace(/\/+$/, "").toLowerCase() || "/";
+  if (path.length > 2048 || /[\s\u0000-\u001f<>"\\]/.test(path)) return null;
   return path;
 }
 
@@ -344,6 +374,15 @@ function operationInstruction(
         ...(css ? { css } : {}),
       };
     }
+    case "paste": {
+      const id = typeof op.id === "string" ? op.id : "";
+      const html = htmlString(op.html);
+      const position = PASTE_POSITIONS.has(op.position as PastePosition)
+        ? (op.position as PastePosition)
+        : null;
+      if (!CLONE_ID_PATTERN.test(id) || !html?.trim() || !position) return null;
+      return { kind: "paste", selector, id, position, html };
+    }
     default:
       return null;
   }
@@ -354,6 +393,7 @@ const SECTION_TYPE_ACTIONS: Record<string, string> = {
   sectionInsert: "insert",
   sectionMove: "move",
   sectionRemove: "remove",
+  sectionPaste: "paste",
 };
 
 /** `data.page.sections` form (GET .../edited-pages/{slug}). */

@@ -1,4 +1,5 @@
 import { withoutErpNoindex } from "@/lib/sitemapFilters";
+import { cmsUrlElements, getCmsSitemapEntries } from "@/lib/seo/cmsSitemap";
 import {
   getAllCitySlugs,
   getServiceCityUrlSlug,
@@ -18,9 +19,13 @@ export async function GET() {
   }
 
   const sorted = await withoutErpNoindex(Array.from(urls).sort());
-  const xmlUrls = sorted.map(
-    (u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${lastMod}</lastmod>\n  </url>`
-  );
+  const xmlUrls = [
+    ...sorted.map(
+      (u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${lastMod}</lastmod>\n  </url>`
+    ),
+    // ERP-created pages under /pay-per-click/locations/.
+    ...cmsUrlElements(await getCmsSitemapEntries("ppc_locations", urls), lastMod),
+  ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlUrls.join("\n")}\n</urlset>\n`;
 

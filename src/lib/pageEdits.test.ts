@@ -113,15 +113,17 @@ describe("applyEditedPageSeo", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) =>
-        url.includes("page-edits?path=%2Fpricing")
+        url.endsWith("/edited-pages/pricing")
           ? new Response(
               JSON.stringify({
                 success: true,
                 data: {
-                  title: "Edited title",
-                  seo: { description: "Edited description", canonicalUrl: "https://example.com/pricing", robots: "noindex" },
-                  patches: [],
-                  operations: [],
+                  page: {
+                    title: "Edited title",
+                    slug: "/pricing",
+                    seo: { metaDescription: "Edited description", canonicalUrl: "https://example.com/pricing", robots: "noindex" },
+                    sections: [],
+                  },
                 },
               }),
             )

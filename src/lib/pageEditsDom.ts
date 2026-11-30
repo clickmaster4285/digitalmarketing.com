@@ -180,6 +180,13 @@ const BUTTON_VARIABLES: Record<string, string> = {
 const SITE_SECTION_CSS =
   ".erp-section:not(.erp-custom) a:not(.erp-btn){text-decoration:underline;text-underline-offset:3px}.erp-section .erp-section{margin:16px 0;padding:0}@media (max-width:767px){.erp-section img[style*=float]{float:none!important;width:100%!important}}";
 
+// Icons from the ERP's icon library (span.erp-icon > svg.erp-icon-svg, drawn
+// with currentColor). Tailwind's preflight (`svg { display:block }`) and flex
+// parents must not resize them: the span's inline width/height is the size.
+const ICON_STYLE_ID = "erp-icon-style";
+const ICON_CSS =
+  ".erp-icon{flex:none;max-width:none}.erp-icon>svg,.erp-icon>.erp-icon-svg{display:block;width:100%!important;height:100%!important;max-width:none!important;flex:none}";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 // The sanitizer reads names in lower case; SVG elements created with
 // createElementNS need their real (camelCase) names.
@@ -681,6 +688,25 @@ export function applyPageEdits(
     }
   };
 
+  /**
+   * New children for an element whose text is replaced, keeping what earlier
+   * steps added inside it (e.g. an icon pasted at the start of a heading):
+   * added nodes before the element's own content stay in front, others last.
+   */
+  const keepAdded = (element: Element, nodes: Node[]): Node[] => {
+    const lead: Node[] = [];
+    const tail: Node[] = [];
+    let ownContent = false;
+    for (const child of Array.from(element.childNodes)) {
+      if (child instanceof view.Element && child.hasAttribute("data-erp-clone")) {
+        (ownContent ? tail : lead).push(child);
+      } else if (child.nodeType !== Node.TEXT_NODE || child.textContent?.trim()) {
+        ownContent = true;
+      }
+    }
+    return lead.length || tail.length ? [...lead, ...nodes, ...tail] : nodes;
+  };
+
   const changesText = (instruction: EditInstruction) =>
     instruction.kind === "edit" && (instruction.text !== undefined || instruction.html !== undefined);
 
@@ -689,7 +715,7 @@ export function applyPageEdits(
     applyImage(instruction, element);
 
     if (typeof instruction.html === "string") {
-      replaceChildren(element, buildNodes(root, sanitizeRichHtml(instruction.html)));
+      replaceChildren(element, keepAdded(element, buildNodes(root, sanitizeRichHtml(instruction.html))));
     } else if (typeof instruction.text === "string") {
       // Plain text: every line break shows as a new line.
       const nodes: Node[] = [];
@@ -697,18 +723,27 @@ export function applyPageEdits(
         if (index) nodes.push(root.createElement("br"));
         nodes.push(root.createTextNode(line));
       });
-      replaceChildren(element, nodes);
+      replaceChildren(element, keepAdded(element, nodes));
     }
 
     // Re-sanitize: instructions may come from any caller.
     const styles = sanitizeStyles(Object.fromEntries(instruction.styles));
     const isTablePart = /^(TABLE|THEAD|TBODY|TFOOT|TR)$/.test(element.tagName);
+    // Multi-colour text: words/letters coloured on their own keep their colour
+    // when the whole element gets one.
+    const ownColour = (child: Element) => {
+      const marker = child.closest("[data-erp-color]");
+      return marker !== null && marker !== element && element.contains(marker);
+    };
     for (const [prop, value] of styles) {
       setStyle(element, prop, value);
       // Colour/decoration also go on descendants so theme rules on inner
       // links/spans cannot override them; table text styles go on its cells.
       if (PROPAGATED_STYLES.has(prop)) {
-        element.querySelectorAll("*").forEach((child) => setStyle(child, prop, value));
+        element.querySelectorAll("*").forEach((child) => {
+          if (prop === "color" && ownColour(child)) return;
+          setStyle(child, prop, value);
+        });
       } else if (isTablePart && TABLE_CELL_STYLES.test(prop)) {
         element.querySelectorAll("th,td").forEach((cell) => setStyle(cell, prop, value));
       }
@@ -785,6 +820,44 @@ export function applyPageEdits(
     }
   };
 
+  // ---- Pasted elements (ERP Copy / Paste, and icons from its icon library).
+  const addIconStyle = () => {
+    if (root.getElementById(ICON_STYLE_ID)) return;
+    const style = root.createElement("style");
+    style.id = ICON_STYLE_ID;
+    style.textContent = ICON_CSS;
+    root.head.appendChild(style);
+    headNodes.push(style);
+  };
+  const pasteElement = (instruction: Extract<EditInstruction, { kind: "paste" }>, element: Element) => {
+    const nodes = buildNodes(root, sanitizeRichHtml(instruction.html, "custom"));
+    const elements = nodes.filter((node): node is Element => node instanceof view.Element);
+    const looseText = nodes.some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+    if (!elements.length && !looseText) return;
+    let pasted: Element;
+    if (elements.length === 1 && !looseText) {
+      pasted = elements[0];
+    } else {
+      pasted = root.createElement("div");
+      pasted.append(...nodes);
+    }
+    pasted.setAttribute("data-erp-clone", instruction.id);
+    // Copied from server HTML: entrance-animation start states (opacity 0)
+    // would keep it invisible, as with duplicates.
+    settleAnimatedClone(pasted);
+    // A copy of an added section needs the added-section base CSS.
+    if (pasted.matches(".erp-section") || pasted.querySelector(".erp-section")) addSectionStyle();
+    if (pasted.matches(".erp-icon") || pasted.querySelector(".erp-icon")) addIconStyle();
+
+    const gaps = topGaps(element);
+    if (instruction.position === "before") element.before(pasted);
+    else if (instruction.position === "after") element.after(pasted);
+    else if (instruction.position === "start") element.prepend(pasted);
+    else element.append(pasted);
+    clones.push(pasted);
+    grow.push([pasted, gaps]);
+  };
+
   // Pass 1: resolve every plain selector against the original DOM, before
   // any copy/insert/move shifts :nth-of-type positions.
   const plainSelectors = instructions.flatMap((instruction) =>
@@ -836,12 +909,16 @@ export function applyPageEdits(
       continue;
     }
 
-    if (instruction.kind === "duplicate" || instruction.kind === "insert") {
+    if (instruction.kind === "duplicate" || instruction.kind === "insert" || instruction.kind === "paste") {
       if (!CLONE_ID_PATTERN.test(instruction.id)) continue;
       // Already applied (e.g. edits ran twice): don't add a second copy.
       if (query(root, `[data-erp-clone="${instruction.id}"]`)) continue;
       if (instruction.kind === "insert") {
         insertSection(instruction, element);
+        continue;
+      }
+      if (instruction.kind === "paste") {
+        pasteElement(instruction, element);
         continue;
       }
       const clone = element.cloneNode(true) as Element;
@@ -952,7 +1029,10 @@ export function applyPageEdits(
     }
     for (const clone of clones) clone.remove();
     for (const node of headNodes) node.remove();
-    childSnapshots.forEach((children, element) => element.replaceChildren(...children));
+    const added = new Set<Node>(clones);
+    childSnapshots.forEach((children, element) =>
+      element.replaceChildren(...children.filter((child) => !added.has(child))),
+    );
     styleSnapshots.forEach((style, element) => {
       if (style === null) element.removeAttribute("style");
       else element.setAttribute("style", style);
