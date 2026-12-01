@@ -90,6 +90,21 @@ describe("sectionPaste", () => {
     expect(all(svg.children).map((node) => node.tag)).toEqual(["rect", "line"]);
   });
 
+  it("keeps Tailwind responsive, fractional, opacity and arbitrary-value classes", () => {
+    const html =
+      '<section class="relative py-20 md:py-32"><h2 class="font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95]">Gym</h2>' +
+      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14"><div class="lg:col-span-7 aspect-[16/10] bg-foreground/30 py-2.5 hover:bg-[#FF2E86] group-hover:scale-[1.03]">x</div></div>' +
+      '<p class="ok bad&quot;onclick=x a<b c\\d">y</p></section>';
+    const nodes = all(sanitizeRichHtml(html, "custom"));
+    expect(nodes[0].attrs.class).toBe("relative py-20 md:py-32");
+    expect(nodes[1].attrs.class).toBe("font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95]");
+    expect(nodes[2].attrs.class).toBe("grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14");
+    expect(nodes[3].attrs.class).toBe(
+      "lg:col-span-7 aspect-[16/10] bg-foreground/30 py-2.5 hover:bg-[#FF2E86] group-hover:scale-[1.03]",
+    );
+    expect(nodes[4].attrs.class).toBe("ok");
+  });
+
   it("neutralises a hostile paste", () => {
     const nodes = sanitizeRichHtml(
       '<div><img src="https://x.test/a.png" onerror="alert(1)"><script>alert(1)</script>' +
