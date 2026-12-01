@@ -161,11 +161,22 @@ function blockStyle(value: string): string {
 
 const REL_TOKENS = new Set(["noopener", "noreferrer", "nofollow", "ugc", "sponsored", "external"]);
 
-/** `font-size: <number>(px|em|rem|%)` (the ERP's text size), plus alignment. */
-function spanStyle(value: string): string {
+/** Plain colours only: hex, rgb(a)/hsl(a) or a keyword. */
+export const SAFE_COLOR = /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%/]{1,60}\)|[a-z]{3,20})$/i;
+
+/**
+ * `font-size: <number>(px|em|rem|%)` (the ERP's text size) and/or a plain
+ * `color` (multi-colour text), plus alignment. On `data-erp-color` spans the
+ * size and colour keep `!important`, so neither the site's CSS (e.g.
+ * `h1 span { color }`) nor a colour set on the whole element repaints them.
+ */
+function spanStyle(value: string, marked: boolean): string {
   const out: string[] = [];
-  const size = /(?:^|;)\s*font-size\s*:\s*(\d{1,3}(?:\.\d{1,3})?(?:px|em|rem|%))\s*(?:;|$)/i.exec(value);
-  if (size) out.push(`font-size: ${size[1].toLowerCase()}`);
+  const important = marked ? " !important" : "";
+  const size = /(?:^|;)\s*font-size\s*:\s*(\d{1,3}(?:\.\d{1,3})?(?:px|em|rem|%))\s*(?:!\s*important\s*)?(?:;|$)/i.exec(value);
+  if (size) out.push(`font-size: ${size[1].toLowerCase()}${important}`);
+  const color = /(?:^|;)\s*color\s*:\s*([^;!]{1,80}?)\s*(?:!\s*important\s*)?(?:;|$)/i.exec(value);
+  if (color && SAFE_COLOR.test(color[1].trim())) out.push(`color: ${color[1].trim()}${important}`);
   const align = blockStyle(value);
   if (align) out.push(align);
   return out.join("; ");
@@ -241,7 +252,10 @@ const ID_VALUE = /^[A-Za-z][\w-]{0,63}$/;
 const DATA_ATTR = /^data-[a-z0-9_.-]{1,40}$/;
 const ARIA_ATTR = /^aria-[a-z]{2,30}$/;
 
-/** class, id, style, title, role, aria-*, data-* (never `data-erp-*`, used by the applier). */
+/**
+ * class, id, style, title, role, aria-*, data-* (never `data-erp-*`, used by
+ * the applier, except the `data-erp-color` marker of multi-colour text).
+ */
 function globalAttrs(raw: Record<string, string>, attrs: Record<string, string>) {
   for (const [name, value] of Object.entries(raw)) {
     if (name === "class") {
@@ -254,6 +268,8 @@ function globalAttrs(raw: Record<string, string>, attrs: Record<string, string>)
       if (style) attrs.style = style;
     } else if (name === "title" || name === "role") {
       if (value) attrs[name] = value.slice(0, 300);
+    } else if (name === "data-erp-color") {
+      attrs[name] = "";
     } else if ((ARIA_ATTR.test(name) || (DATA_ATTR.test(name) && !name.startsWith("data-erp"))) && value.length <= 500) {
       attrs[name] = value;
     }
@@ -391,8 +407,18 @@ function sanitizeAttrs(tag: string, raw: Record<string, string>, mode: RichMode 
   if (tag === "div" && mode === "section" && CARD_CLASSES.has((raw.class ?? "").trim())) {
     attrs.class = raw.class.trim();
   }
+  if (tag === "span") {
+    // Spans only exist for their size/colour: one left without an allowed
+    // style is unwrapped (its text stays).
+    const marked = "data-erp-color" in raw;
+    const style = raw.style ? spanStyle(raw.style, marked) : "";
+    if (!style) return null;
+    attrs.style = style;
+    if (marked) attrs["data-erp-color"] = "";
+    return attrs;
+  }
   if (raw.style) {
-    const style = tag === "span" ? spanStyle(raw.style) : blockStyle(raw.style);
+    const style = blockStyle(raw.style);
     if (style) attrs.style = style;
   }
   return attrs;

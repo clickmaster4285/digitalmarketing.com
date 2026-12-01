@@ -4,6 +4,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { CMS_PAGE_CACHE_TAG } from "@/lib/cms";
 import { normalizeEditPath } from "@/lib/pageEdits";
 import { clearPageEditFailures, PAGE_EDITS_CACHE_TAG } from "@/lib/pageEdits.server";
+import { clearDeletedPathsCache } from "@/lib/deletedPages";
+import { SITEMAP_ROUTES } from "@/lib/seo/cmsSitemap";
+
+/** Data-cache tag for anything derived from the deleted-pages list. */
+const DELETED_PAGES_CACHE_TAG = "erp-deleted-pages";
 
 /**
  * Called by the ERP right after a created page or a page edit is published,
@@ -66,9 +71,13 @@ export async function POST(request: NextRequest) {
   // Next.js 15: revalidateTag expires the entries immediately (the next
   // request fetches fresh data; nothing stale is served).
   clearPageEditFailures();
+  clearDeletedPathsCache();
   revalidateTag(PAGE_EDITS_CACHE_TAG);
   revalidateTag(CMS_PAGE_CACHE_TAG);
+  revalidateTag(DELETED_PAGES_CACHE_TAG);
   if (path) revalidatePath(path);
+  // A publish, unpublish or delete can move a URL in or out of any sitemap.
+  for (const sitemap of SITEMAP_ROUTES) revalidatePath(sitemap);
 
   return NextResponse.json({ ok: true, path }, { headers: NO_STORE });
 }

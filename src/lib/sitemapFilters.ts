@@ -1,17 +1,22 @@
+import { getDeletedPaths } from "./deletedPages";
+import { normalizeSitePath } from "./pageEdits";
 import { getEditedPages } from "./pageEdits.server";
 
 /**
- * Drops URLs whose page is set to noindex in ERP Page Editing. Those pages
- * render `<meta name="robots" content="noindex">` (applyEditedPageSeo), and a
- * sitemap must only list indexable URLs. Uses the same cached edited-pages
- * list as the pages themselves; if the ERP is unreachable nothing is dropped
- * (and the pages don't get noindex either).
+ * Drops URLs a sitemap must not list:
+ *  - pages set to noindex in ERP Page Editing (they render
+ *    `<meta name="robots" content="noindex">`, see applyEditedPageSeo);
+ *  - pages deleted in the ERP (Page Delete Requests; they answer 410).
+ * Uses the same cached lists as the pages and the middleware; if the ERP is
+ * unreachable nothing extra is dropped (deleted pages keep the last good list).
  */
 export async function withoutErpNoindex(urls: string[]): Promise<string[]> {
-  const noindex = new Set(
-    (await getEditedPages().catch(() => [])).filter((page) => page.noindex).map((page) => page.path),
-  );
-  if (noindex.size === 0) return urls;
+  const [edited, deleted] = await Promise.all([
+    getEditedPages().catch(() => []),
+    getDeletedPaths(),
+  ]);
+  const noindex = new Set(edited.filter((page) => page.noindex).map((page) => page.path));
+  if (noindex.size === 0 && deleted.size === 0) return urls;
   return urls.filter((url) => {
     let path: string;
     try {
@@ -19,6 +24,8 @@ export async function withoutErpNoindex(urls: string[]): Promise<string[]> {
     } catch {
       return true;
     }
-    return !noindex.has(path.replace(/\/+$/, "") || "/");
+    if (noindex.has(path.replace(/\/+$/, "") || "/")) return false;
+    const normalized = normalizeSitePath(path);
+    return !(normalized && deleted.has(normalized));
   });
 }

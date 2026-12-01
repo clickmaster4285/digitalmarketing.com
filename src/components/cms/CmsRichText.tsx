@@ -16,7 +16,9 @@ function styleObject(style: string): React.CSSProperties {
   const out: Record<string, string> = {};
   for (const declaration of style.split(";")) {
     const [prop, ...rest] = declaration.split(":");
-    const value = rest.join(":").trim();
+    // React style objects can't carry `!important`; an inline style already
+    // wins over the site's stylesheet rules.
+    const value = rest.join(":").replace(/!\s*important\s*$/i, "").trim();
     if (!prop?.trim() || !value) continue;
     out[prop.trim().replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())] = value;
   }

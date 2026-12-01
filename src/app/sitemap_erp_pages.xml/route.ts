@@ -1,9 +1,11 @@
-import { cmsUrlset, indexableCmsPages } from '@/lib/cmsSitemap';
+import { urlsetResponse } from '@/lib/seo/cmsSitemap';
 
-// Non-blog pages published in the ERP (Page Creation). Blog posts are in
-// sitemap_blogs.xml. Refreshed with the ERP page cache (tag "cms-page").
-export const revalidate = 300;
+// Retired: ERP-created pages are now listed in the sitemap of their section
+// (pages, services, locations, blogs; see lib/seo/cmsSitemap.ts), so each is
+// in exactly one sitemap. Kept as an empty urlset (not in sitemap_index.xml)
+// for crawlers that still request the old URL.
+export const revalidate = 3600;
 
-export async function GET() {
-  return cmsUrlset(await indexableCmsPages((page) => page.pageType !== 'blog' && page.slug !== ''));
+export function GET() {
+  return urlsetResponse([]);
 }

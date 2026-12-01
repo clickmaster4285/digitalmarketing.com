@@ -31,7 +31,8 @@ describe("sectionInsert sanitizer", () => {
     );
     const classes = all(nodes).map((node) => node.attrs.class).filter(Boolean);
     expect(classes).toEqual(["erp-cards", "erp-card", "erp-btn", "erp-btn erp-btn-outline"]);
-    expect(find(nodes, "span")?.attrs.style).toBe("font-size: 18px");
+    // Size and plain colour (multi-colour text) are allowed on spans.
+    expect(find(nodes, "span")?.attrs.style).toBe("font-size: 18px; color: red");
   });
 
   it("does not let created-page rich text use ERP classes", () => {

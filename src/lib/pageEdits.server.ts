@@ -152,10 +152,13 @@ export async function getPageEditsStatus(
   const entry = await findEditedPage(path, options);
   const erp = erpBase();
   if (!entry || !erp) return { edits: null, failed: false };
-  const result = await fetchErpJson(
-    `${erp.base}/public/${erp.domain}/page-edits?path=${encodeURIComponent(entry.path)}`,
-    options,
-  );
+  // GET /edited-pages/:slug (home: /edited-page?slug=/): edits as `sections`
+  // (incl. sectionPaste) plus the full SEO with schema.
+  const endpoint =
+    entry.path === "/"
+      ? `${erp.base}/public/${erp.domain}/edited-page?slug=%2F`
+      : `${erp.base}/public/${erp.domain}/edited-pages${entry.path.split("/").map(encodeURIComponent).join("/")}`;
+  const result = await fetchErpJson(endpoint, options);
   if (!result) return { edits: null, failed: true };
   if (result.status === 404) return { edits: null, failed: false };
   return { edits: parsePageEdits(result.body), failed: false };
