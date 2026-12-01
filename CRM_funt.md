@@ -233,7 +233,9 @@ How it works: the ERP downloads this site's **server-rendered HTML** for a URL, 
 - **`styles`**: set inline with `!important`.
   - `color` and `text-decoration` also go on all descendants, **except** that `color` skips every element that is, or is inside, a `[data-erp-color]` span within the element (its own colour wins).
   - On `table`, `thead`, `tbody`, `tfoot` and `tr`, the typography properties and `border-color` also go on its `th`/`td`.
-- **Style allow-list:** `color, font-size, font-weight, font-style, font-family, text-align, text-transform, text-decoration, line-height, letter-spacing, background-color, padding, margin, border, border-width, border-style, border-color, border-radius, width, max-width, height, min-height, max-height, object-fit, opacity`.
+- **Style allow-list:** `color, font-size, font-weight, font-style, font-family, text-align, text-transform, text-decoration, line-height, letter-spacing, background-color, padding, margin, border, border-width, border-style, border-color, border-radius, width, max-width, height, min-height, max-height, object-fit, opacity, display, flex-direction, flex-wrap, align-items, justify-content, gap`.
+  - The layout properties (`display` … `gap`) put buttons side by side: when a button is dragged next to another one in the ERP, their container gets `display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: …; gap: …`. If the container also holds other content, the two buttons get `display: inline-flex` and a `margin` instead. The box the button came from, now empty, is removed with a `sectionRemove`.
+  - `font-weight` is any of `100`–`900` (the Design tab's Boldness control). Load the site's font in the weights it uses; a weight the font doesn't have falls back to the nearest one, as in the ERP preview.
   - `padding` and `margin` can be four-value shorthands (`"12px 24px 12px 24px"`), and `margin` may be negative.
   - Reject values containing `url(`, `expression`, `javascript` or `@import`, or characters outside `[\w\s#(),.%'"+\-/]`.
 
@@ -288,6 +290,7 @@ A span may hold `font-size` and `color` together.
      - Remove `script`, `style`, `form`, inputs, `object`, `embed`, `use`, `foreignObject`, every `on*` attribute, and `javascript:` / `data:text/html` URLs.
      - In `style` attributes, drop declarations containing a non-https `url(`, `expression`, `javascript:`, `behavior`, `-moz-binding`, `@import`, `<` or `\`.
 7. **Later edits:** added sections can later be **moved** (`sectionMove`, including drag and drop), and edited through `elementEdit` selectors that start with `[data-erp-clone="<id>"] …`.
+8. **Extra buttons:** a third (fourth…) button added in the section editor is just another `a.erp-btn` in `html`, after the others in the same paragraph. Nothing else is needed.
 
 ### `sectionPaste`: copy & paste, and icons
 
@@ -480,31 +483,35 @@ Add them to `.env.example` with comments (no real secret values). Don't commit r
 
 5. **Basic edits:** edit an existing page (change a heading's text and colour, move a section, delete one, duplicate one) and click **Publish** once. Everything shows on the next refresh, the original never flashes for more than a moment, and navigating away and back leaves no leftovers.
 6. **Added sections:** add a *Buttons*, a *Cards*, an *Image + text* and a *Custom (build your own)* section with a YouTube video. Each appears in the right place with the site's fonts and button colour, and the custom section's columns stack on phones. Drag a card and an added section elsewhere: the positions match the ERP.
-7. **Spacing and images:** set *Space inside/outside* per side, replace an image and a background image, edit text with bold and a link. Everything matches after publishing.
-8. **Multi-colour text:**
+7. **Buttons side by side and boldness:**
+   - on an edited page, drag a button onto another button (drop on its left or right side): after publishing they sit in one row with a gap, keep their alignment, wrap on a phone, and leave no empty gap where the moved button was;
+   - in an added *Buttons* section, add a third button: all three show in one row;
+   - make a button's text lighter and a heading bolder with the Design tab's Boldness control: both match the ERP after publishing.
+8. **Spacing and images:** set *Space inside/outside* per side, replace an image and a background image, edit text with bold and a link. Everything matches after publishing.
+9. **Multi-colour text:**
    - colour one word of a heading red and two letters of another word blue, then publish: exactly those characters are coloured;
    - then set a colour on the whole heading in the Design tab and publish again: the rest changes, the coloured characters keep their colours.
-9. **Copy & paste:**
+10. **Copy & paste:**
    - copy a card from one section and paste it inside another section with a different background: it looks the same as the original;
    - copy a section on page A and paste it on page B, then publish both: page B shows it with the same look;
    - edit the pasted copy's text: the change shows.
-10. **Icons:**
+11. **Icons:**
     - add an icon before a heading, an icon with a circle background inside a card, and an icon inside a heading before its text, then publish. Each shows at the chosen size and colour, and the in-heading icon sits on the same line as the words;
     - change the heading's text and publish again: the icon stays;
     - replace an icon: the new one shows.
-11. **Updating and unpublishing:** change the page again and click **Update live site**: the new version shows on the next refresh. Unpublish: the original page shows on the next refresh.
-12. **Hostile payload unit test:** feed `<img onerror>`, `<script>`, a `javascript:` link, an `<iframe>` from another site, an SVG with `onload`, a `color:url(…)` span, and custom CSS containing `} body{display:none}`. Everything is neutralised.
+12. **Updating and unpublishing:** change the page again and click **Update live site**: the new version shows on the next refresh. Unpublish: the original page shows on the next refresh.
+13. **Hostile payload unit test:** feed `<img onerror>`, `<script>`, a `javascript:` link, an `<iframe>` from another site, an SVG with `onload`, a `color:url(…)` span, and custom CSS containing `} body{display:none}`. Everything is neutralised.
 
 **Instant updates, deleted pages, sitemaps**
 
-13. **Revalidate route:** `POST /api/erp-revalidate` without the secret → 401; with it → 200.
-14. **Deleted pages:**
+14. **Revalidate route:** `POST /api/erp-revalidate` without the secret → 401; with it → 200.
+15. **Deleted pages:**
     - mark a delete request **Done**: within seconds (or the TTL on Edge), `curl -I` on that URL returns `410` with `X-Robots-Tag: noindex`, also with a trailing slash, uppercase letters or a query string;
     - a child path, the home page and other pages still return 200;
     - the URL is gone from the sitemap and from automatic listings;
     - move the request back to **Processing**: the page returns 200 again without a redeploy;
     - 50 requests in a row cause at most one `/deleted-pages` call per TTL window.
-15. **Sitemaps:**
+16. **Sitemaps:**
     - every published, indexable ERP page is in exactly one sitemap (list them with the sitemap each one landed in);
     - a blog page is in the blog sitemap, not the pages sitemap;
     - a `noindex` page is in none;
@@ -512,11 +519,11 @@ Add them to `.env.example` with comments (no real secret values). Don't commit r
 
 **Resilience**
 
-16. **ERP unreachable:** with `CMS_API_URL` pointing to an unreachable host:
+17. **ERP unreachable:** with `CMS_API_URL` pointing to an unreachable host:
     - every existing page and every sitemap still renders;
     - pages deleted before the outage stay 410 (last good copy);
     - the build succeeds.
-17. **Caching headers:** `GET /api/erp-edits` responds with `Cache-Control: no-store`.
+18. **Caching headers:** `GET /api/erp-edits` responds with `Cache-Control: no-store`.
 
 Finish with a summary covering:
 

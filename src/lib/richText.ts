@@ -259,7 +259,15 @@ const ARIA_ATTR = /^aria-[a-z]{2,30}$/;
 function globalAttrs(raw: Record<string, string>, attrs: Record<string, string>) {
   for (const [name, value] of Object.entries(raw)) {
     if (name === "class") {
-      const classes = value.split(/\s+/).filter((token) => /^[\w-]{1,64}$/.test(token)).slice(0, 30);
+      // Tailwind tokens use `:`, `.`, `/`, `[ ]`, `%`, `#`, `!`, `( )`, `&` ...
+      // (`md:text-6xl`, `py-2.5`, `bg-white/10`, `text-[10px]`, `aspect-[16/10]`).
+      // Dropping them made copy-pasted elements lose their desktop sizes and
+      // grid layouts. A class can only select existing CSS, so any token
+      // without quotes, angle brackets or backslashes is safe to keep.
+      const classes = value
+        .split(/\s+/)
+        .filter((token) => /^[^\s"'`<>\\]{1,120}$/.test(token))
+        .slice(0, 80);
       if (classes.length) attrs.class = classes.join(" ");
     } else if (name === "id") {
       if (ID_VALUE.test(value)) attrs.id = value;
