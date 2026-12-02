@@ -5,6 +5,7 @@
 // Layout + styling follow the design system of the main service pages.
 
 import { useRef } from "react";
+import { faqItemIds, syncFaqExpanded } from "@/lib/faqIds";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -518,8 +519,12 @@ const Faqs = ({ n = "06" }: { n?: string }) => (
       <div className="space-y-4">
         {FAQS.map((faq, idx) => (
           <Reveal key={faq.q} delay={idx * 0.05}>
-            <details className="group rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-7 py-1 transition hover:border-[#FF2E86]/40">
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-6 py-6">
+            <details onToggle={syncFaqExpanded} className="group rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-7 py-1 transition hover:border-[#FF2E86]/40">
+              <summary
+                id={faqItemIds("service-locations", idx).questionId}
+                aria-expanded={false}
+                aria-controls={faqItemIds("service-locations", idx).answerId}
+                className="cursor-pointer list-none flex items-center justify-between gap-6 py-6">
                 <span className="font-display text-lg md:text-xl pr-4">
                   {faq.q}
                 </span>
@@ -527,7 +532,11 @@ const Faqs = ({ n = "06" }: { n?: string }) => (
                   +
                 </span>
               </summary>
-              <p className="pb-6 text-sm md:text-base opacity-70 leading-relaxed max-w-3xl">
+              <p
+                id={faqItemIds("service-locations", idx).answerId}
+                role="region"
+                aria-labelledby={faqItemIds("service-locations", idx).questionId}
+                className="faq-answer pb-6 text-sm md:text-base opacity-70 leading-relaxed max-w-3xl">
                 {faq.a}
               </p>
             </details>
