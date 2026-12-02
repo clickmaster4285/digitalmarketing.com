@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { faqItemIds, syncFaqExpanded } from "@/lib/faqIds";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowUpRight, Check, Cpu, Database, Network, TrendingUp, Zap, RefreshCw, MessageSquare, Camera, FileText, GitBranch, Target, BarChart3, Shuffle, Eye, FileEdit, Mail, ShoppingCart, Megaphone, Smartphone, Globe, Layers, Heart, ShieldCheck } from "lucide-react";
 import Footer from "@/components/site/Footer";
@@ -466,15 +467,24 @@ const Faqs = ({ content }: { content: any }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.04, duration: 0.5 }}
+              onToggle={syncFaqExpanded}
               className="group rounded-2xl border border-white/10 bg-white/[0.03] open:border-[#FF2E86]/40 transition-colors"
             >
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-6 p-6 md:p-7">
+              <summary
+                id={faqItemIds("service", i).questionId}
+                aria-expanded={false}
+                aria-controls={faqItemIds("service", i).answerId}
+                className="cursor-pointer list-none flex items-center justify-between gap-6 p-6 md:p-7">
                 <span className="font-display text-lg md:text-xl pr-4">{f.q}</span>
                 <span className="shrink-0 w-8 h-8 rounded-full border border-white/20 grid place-items-center text-base group-open:rotate-45 group-open:border-[#FF2E86] group-open:text-[#FF2E86] transition-all">
                   +
                 </span>
               </summary>
-              <div className="px-6 md:px-7 pb-7 -mt-1 text-sm md:text-base opacity-75 leading-relaxed max-w-3xl">
+              <div
+                id={faqItemIds("service", i).answerId}
+                role="region"
+                aria-labelledby={faqItemIds("service", i).questionId}
+                className="faq-answer px-6 md:px-7 pb-7 -mt-1 text-sm md:text-base opacity-75 leading-relaxed max-w-3xl">
                 {f.a}
               </div>
             </motion.details>

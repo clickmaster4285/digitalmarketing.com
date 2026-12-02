@@ -7,6 +7,7 @@
 // font-display headings, rounded-3xl cards, and reveal animations.
 
 import { useRef } from "react";
+import { faqItemIds, syncFaqExpanded } from "@/lib/faqIds";
 import Link from "next/link";
 import { IllustrativeBadge, IllustrativeResultsNotice } from "@/components/site/IllustrativeResults";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -705,8 +706,12 @@ const FaqsSection = ({ content }: { content: SubPageContent }) => (
       <div className="space-y-4">
         {content.faqs.map((faq, idx) => (
           <Reveal key={faq.question} delay={idx * 0.05}>
-            <details className="group rounded-3xl border border-white/10 bg-white/[0.03] px-7 py-1 transition hover:border-[#FF2E86]/40">
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-6 py-6">
+            <details onToggle={syncFaqExpanded} className="group rounded-3xl border border-white/10 bg-white/[0.03] px-7 py-1 transition hover:border-[#FF2E86]/40">
+              <summary
+                id={faqItemIds("service-sub", idx).questionId}
+                aria-expanded={false}
+                aria-controls={faqItemIds("service-sub", idx).answerId}
+                className="cursor-pointer list-none flex items-center justify-between gap-6 py-6">
                 <span className="font-display text-lg md:text-xl pr-4">
                   {faq.question}
                 </span>
@@ -714,7 +719,11 @@ const FaqsSection = ({ content }: { content: SubPageContent }) => (
                   +
                 </span>
               </summary>
-              <p className="pb-6 text-sm md:text-base opacity-70 leading-relaxed max-w-3xl">
+              <p
+                id={faqItemIds("service-sub", idx).answerId}
+                role="region"
+                aria-labelledby={faqItemIds("service-sub", idx).questionId}
+                className="faq-answer pb-6 text-sm md:text-base opacity-70 leading-relaxed max-w-3xl">
                 {faq.answer}
               </p>
             </details>

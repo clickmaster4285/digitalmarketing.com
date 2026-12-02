@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useState } from "react";
+import { faqItemIds } from "../../lib/faqIds";
 
 export type CmsFaqItem = {
   key: string;
@@ -8,9 +9,15 @@ export type CmsFaqItem = {
   answer: React.ReactNode;
 };
 
-export function CmsFaqAccordion({ items }: { items: CmsFaqItem[] }) {
+export function CmsFaqAccordion({
+  items,
+  idScope,
+}: {
+  items: CmsFaqItem[];
+  /** Stable scope (from the page slug / section id) for question/answer ids. */
+  idScope: string;
+}) {
   const [open, setOpen] = useState<number | null>(0);
-  const baseId = useId();
 
   if (items.length === 0) return null;
 
@@ -18,8 +25,7 @@ export function CmsFaqAccordion({ items }: { items: CmsFaqItem[] }) {
     <div className="mt-10 divide-y divide-foreground/10 border-y border-foreground/10">
       {items.map((item, index) => {
         const isOpen = open === index;
-        const buttonId = `${baseId}-q-${index}`;
-        const panelId = `${baseId}-a-${index}`;
+        const { questionId: buttonId, answerId: panelId } = faqItemIds(idScope, index);
         return (
           <div key={item.key}>
             <h3>
@@ -59,11 +65,11 @@ export function CmsFaqAccordion({ items }: { items: CmsFaqItem[] }) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
+              className={`faq-answer grid transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
-              <div className="overflow-hidden">
+              <div className="min-h-0 overflow-hidden">
                 <div className="max-w-3xl pb-6 pr-12 leading-7 opacity-80">{item.answer}</div>
               </div>
             </div>

@@ -163,7 +163,7 @@ export default function LocationPage({ data }: LocationPageProps) {
           />
         )}
 
-        <LocationFAQ items={data.faqs} />
+        <LocationFAQ items={data.faqs} slug={data.slug} />
 
         <LocationCTA
           title={data.cta.title}

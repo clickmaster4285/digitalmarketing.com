@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { SectionTag } from "@/components/site/SectionTag";
+import { faqItemIds } from "@/lib/faqIds";
 
 const faqs = [
   {
@@ -46,13 +47,21 @@ export const FAQ = () => {
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
             >
               <button
+                type="button"
+                id={faqItemIds("site", i).questionId}
+                aria-expanded={open === i}
+                aria-controls={faqItemIds("site", i).answerId}
                 onClick={() => setOpen(open === i ? null : i)}
                 className="w-full flex justify-between items-center py-6 text-left"
               >
                 <span className="font-display text-2xl md:text-3xl">{f.q}</span>
                 <span className={`text-2xl transition-transform ${open === i ? "rotate-45" : ""}`}>+</span>
               </button>
-              <div className={`grid transition-all duration-500 ${open === i ? "grid-rows-[1fr] pb-6" : "grid-rows-[0fr]"}`}>
+              <div
+                id={faqItemIds("site", i).answerId}
+                role="region"
+                aria-labelledby={faqItemIds("site", i).questionId}
+                className={`faq-answer grid transition-all duration-500 ${open === i ? "grid-rows-[1fr] pb-6" : "grid-rows-[0fr]"}`}>
                 <div className="overflow-hidden text-muted-foreground max-w-xl">{f.a}</div>
               </div>
             </motion.div>

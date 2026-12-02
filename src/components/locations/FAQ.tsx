@@ -2,7 +2,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { faqItemIds, faqScope } from "@/lib/faqIds";
 import { useRef } from "react";
 import { ChevronDown, HelpCircle, MessageCircle, Sparkles, Zap, Shield, CheckCircle2, MapPin, TrendingUp, Users } from "lucide-react";
 
@@ -13,9 +14,12 @@ interface FAQItem {
 
 interface LocationFAQProps {
   items: FAQItem[];
+  /** Page slug used to build stable question/answer ids. */
+  slug?: string;
 }
 
-export default function LocationFAQ({ items }: LocationFAQProps) {
+export default function LocationFAQ({ items, slug = "location" }: LocationFAQProps) {
+  const scope = faqScope(slug);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -108,6 +112,10 @@ export default function LocationFAQ({ items }: LocationFAQProps) {
                     className="group"
                   >
                     <button
+                      type="button"
+                      id={faqItemIds(scope, index).questionId}
+                      aria-expanded={openIndex === index}
+                      aria-controls={faqItemIds(scope, index).answerId}
                       onClick={() => toggleFAQ(index)}
                       className={`w-full flex items-center justify-between p-5 text-left transition-all duration-300 rounded-2xl border ${
                         openIndex === index
@@ -138,21 +146,22 @@ export default function LocationFAQ({ items }: LocationFAQProps) {
                       </motion.span>
                     </button>
 
-                    <AnimatePresence>
-                      {openIndex === index && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: [0.65, 0, 0.35, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="p-5 pt-2 pl-14 text-sm text-muted-foreground leading-relaxed">
-                            {item.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* Always rendered (also when closed) so the answer is in the
+                        server HTML; open/close only toggles classes. */}
+                    <div
+                      id={faqItemIds(scope, index).answerId}
+                      role="region"
+                      aria-labelledby={faqItemIds(scope, index).questionId}
+                      className={`faq-answer grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] ${
+                        openIndex === index ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="p-5 pt-2 pl-14 text-sm text-muted-foreground leading-relaxed">
+                          {item.answer}
+                        </div>
+                      </div>
+                    </div>
                   </motion.div>
                 ))}
               </div>

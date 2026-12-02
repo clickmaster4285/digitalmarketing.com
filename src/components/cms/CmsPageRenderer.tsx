@@ -4,6 +4,7 @@ import { cmsPageSchema, serializeJsonLd, type CmsPage, type CmsSection } from ".
 import { hasRichContent, looksLikeHtml, sanitizeRichHtml, tidyPlainText } from "../../lib/richText";
 import { CmsRichText } from "./CmsRichText";
 import { CmsFaqAccordion } from "./CmsFaqAccordion";
+import { faqScope } from "../../lib/faqIds";
 import { CmsComparisonTable, parseComparisonTable } from "./CmsComparisonTable";
 
 type Content = Record<string, unknown>;
@@ -464,6 +465,9 @@ function CmsSectionView({ section, page }: { section: CmsSection; page: CmsPage 
         <div className={sectionClass}>
           <SectionHeading content={content} />
           <CmsFaqAccordion
+            idScope={faqScope(
+              `cms-${page.slug}${section.id ? `-${section.id}` : ""}`,
+            )}
             items={faqs.map((item) => ({
               ...item,
               answer: <RichOrPlain value={item.answer} className="" />,

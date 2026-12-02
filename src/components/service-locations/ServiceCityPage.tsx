@@ -5,6 +5,7 @@
 // Combines the service framing with the city data from locationPagesData.
 
 import { useRef } from "react";
+import { faqItemIds, syncFaqExpanded } from "@/lib/faqIds";
 import Link from "next/link";
 import { IllustrativeBadge, IllustrativeResultsNotice } from "@/components/site/IllustrativeResults";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -407,8 +408,12 @@ const CityFaqs = ({ location }: { location: LocationData }) => {
         <div className="space-y-4">
           {faqs.map((faq, idx) => (
             <Reveal key={idx} delay={idx * 0.05}>
-              <details className="group rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-7 py-1 transition hover:border-[#FF2E86]/40">
-                <summary className="cursor-pointer list-none flex items-center justify-between gap-6 py-6">
+              <details onToggle={syncFaqExpanded} className="group rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-7 py-1 transition hover:border-[#FF2E86]/40">
+                <summary
+                  id={faqItemIds("service-city", idx).questionId}
+                  aria-expanded={false}
+                  aria-controls={faqItemIds("service-city", idx).answerId}
+                  className="cursor-pointer list-none flex items-center justify-between gap-6 py-6">
                   <span className="font-display text-lg md:text-xl pr-4">
                     {faq.question}
                   </span>
@@ -416,7 +421,11 @@ const CityFaqs = ({ location }: { location: LocationData }) => {
                     +
                   </span>
                 </summary>
-                <p className="pb-6 text-sm md:text-base opacity-70 leading-relaxed max-w-3xl">
+                <p
+                  id={faqItemIds("service-city", idx).answerId}
+                  role="region"
+                  aria-labelledby={faqItemIds("service-city", idx).questionId}
+                  className="faq-answer pb-6 text-sm md:text-base opacity-70 leading-relaxed max-w-3xl">
                   {faq.answer}
                 </p>
               </details>

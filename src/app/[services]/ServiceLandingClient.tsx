@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { faqItemIds, syncFaqExpanded } from "@/lib/faqIds";
 import { useParams } from "next/navigation";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -567,9 +568,17 @@ const Faqs = ({ content }: { content: any }) => {
         <div className="space-y-4">
           {faqs.map((faq: any, idx: number) => (
             <Reveal key={faq.q || idx} delay={idx * 0.05}>
-              <details className="group rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-7 transition hover:border-[#FF2E86]/40">
-                <summary className="cursor-pointer list-none text-lg md:text-xl font-semibold">{faq.q}</summary>
-                <div className="mt-4 text-sm opacity-75 leading-relaxed">{faq.a}</div>
+              <details onToggle={syncFaqExpanded} className="group rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-7 transition hover:border-[#FF2E86]/40">
+                <summary
+                  id={faqItemIds("service", idx).questionId}
+                  aria-expanded={false}
+                  aria-controls={faqItemIds("service", idx).answerId}
+                  className="cursor-pointer list-none text-lg md:text-xl font-semibold">{faq.q}</summary>
+                <div
+                  id={faqItemIds("service", idx).answerId}
+                  role="region"
+                  aria-labelledby={faqItemIds("service", idx).questionId}
+                  className="faq-answer mt-4 text-sm opacity-75 leading-relaxed">{faq.a}</div>
               </details>
             </Reveal>
           ))}
