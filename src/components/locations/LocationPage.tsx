@@ -19,7 +19,7 @@ import LocationReviews from "./Reviews";
 import LocationAISearch from "./AiSearch";
 import RegionalLocations from "./RegionalLocations";
 import { getLocationPageHref } from "@/content/locations/serviceLocations";
-import { SITE_URL, organizationRef } from "@/lib/organizationSchema";
+import { SITE_URL, WEBSITE_ID, organizationRef } from "@/lib/organizationSchema";
 
 interface LocationPageProps {
   data: LocationData;
@@ -27,25 +27,64 @@ interface LocationPageProps {
 
 const locationSchema = (data: LocationData) => {
   const url = `${SITE_URL}${getLocationPageHref(data)}`;
+  const areaServed = {
+    "@type": "City",
+    name: data.name,
+    containedInPlace: { "@type": "State", name: data.state },
+  };
+  const offers = (data.servicesSection?.items ?? [])
+    .filter((item) => item.title)
+    .map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.title,
+        ...(item.description ? { description: item.description } : {}),
+        ...(item.link ? { url: `${SITE_URL}${item.link}` } : {}),
+        provider: organizationRef,
+        areaServed,
+      },
+    }));
+
   const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: data.metaTitle,
+      description: data.metaDescription,
+      inLanguage: "en-US",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": `${url}#service` },
+      publisher: organizationRef,
+    },
     {
       "@type": "Service",
       "@id": `${url}#service`,
       name: `Digital Marketing Services in ${data.name}, ${data.state}`,
+      description: data.metaDescription,
       serviceType: "Digital Marketing",
       url,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
       provider: organizationRef,
-      areaServed: {
-        "@type": "City",
-        name: data.name,
-        containedInPlace: { "@type": "State", name: data.state },
-      },
+      areaServed,
+      ...(offers.length
+        ? {
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: data.servicesSection.title,
+              itemListElement: offers,
+            },
+          }
+        : {}),
     },
   ];
   const faqs = (data.faqs ?? []).filter((faq) => faq.question && faq.answer);
   if (faqs.length) {
     graph.push({
       "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      isPartOf: { "@id": `${url}#webpage` },
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
