@@ -20,6 +20,7 @@ import LocationAISearch from "./AiSearch";
 import RegionalLocations from "./RegionalLocations";
 import { getLocationPageHref } from "@/content/locations/serviceLocations";
 import { SITE_URL, organizationRef } from "@/lib/organizationSchema";
+import { serializeJsonLd } from "@/lib/cms";
 
 interface LocationPageProps {
   data: LocationData;
@@ -61,7 +62,9 @@ export default function LocationPage({ data }: LocationPageProps) {
     <main className="bg-background text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationSchema(data)) }}
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(data.schema ?? locationSchema(data)),
+        }}
       />
       {/* Grain texture overlay for the whole page */}
       <div className="grain fixed inset-0 pointer-events-none z-0" />

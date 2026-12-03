@@ -117,6 +117,8 @@ packagesSection?: {
     description: string;
     points: string[];
   };
+  /** Custom JSON-LD for this page; replaces the auto-generated schema. */
+  schema?: Record<string, unknown>;
 }
 
 export const locations: LocationData[] = [
@@ -12017,6 +12019,91 @@ areasServed: {
   slug: "digital-marketing-agency-albuquerque",
   name: "Albuquerque",
   state: "NM",
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-albuquerque#services",
+        name: "Digital Marketing Services in Albuquerque",
+        serviceType: "Digital Marketing",
+        url: "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-albuquerque",
+        description:
+          "Clickmasters provides digital marketing services in Albuquerque, including SEO, Local SEO, PPC and Google Ads, social media management, website design, and content marketing to help local businesses increase online visibility and generate qualified leads.",
+        provider: {
+          "@type": "Organization",
+          name: "Clickmasters Digital Marketing Agency",
+          url: "https://clickmastersdigitalmarketing.com/",
+        },
+        areaServed: {
+          "@type": "City",
+          name: "Albuquerque",
+          containedInPlace: {
+            "@type": "State",
+            name: "New Mexico",
+          },
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Digital Marketing Services in Albuquerque",
+          itemListElement: [
+            { "@type": "OfferCatalog", name: "Search Engine Optimization (SEO)" },
+            { "@type": "OfferCatalog", name: "Local SEO and Google Business Profile Optimization" },
+            { "@type": "OfferCatalog", name: "PPC and Google Ads Management" },
+            { "@type": "OfferCatalog", name: "Social Media Management" },
+            { "@type": "OfferCatalog", name: "Website Design" },
+            { "@type": "OfferCatalog", name: "Content Marketing and Copywriting" },
+          ],
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-albuquerque#faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What does a digital marketing agency actually do?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "A digital marketing agency helps businesses attract potential customers through online channels such as SEO, local SEO, PPC advertising, social media marketing, content marketing, and website design. Clickmasters creates customized digital marketing strategies to improve online visibility, generate qualified leads, and support business growth in Albuquerque.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How much does a digital marketing agency cost?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "The cost of digital marketing depends on your business goals, industry, competition, selected services, and campaign requirements. Clickmasters develops customized marketing strategies based on each business's needs and budget. Contact our team for a personalized marketing quote.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How do I choose the best digital marketing agency for my business?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Choose a digital marketing agency that understands your industry, researches your competitors, offers the services you need, and provides transparent performance reporting. Look for an agency that focuses on qualified leads, conversions, and measurable business growth rather than website traffic alone.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How do I know if a digital marketing agency is legitimate?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Check the agency's website, service details, client reviews, experience, reporting practices, and communication process. A reliable digital marketing agency should explain its strategies clearly, provide transparent reporting, and give you access to your own advertising and analytics accounts.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Is it worth hiring a digital marketing agency?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Hiring a digital marketing agency can help businesses save time, access specialized marketing expertise, improve online visibility, and reach potential customers more effectively. Clickmasters combines SEO, PPC, social media, content marketing, and website design to help Albuquerque businesses generate leads and grow online.",
+            },
+          },
+        ],
+      },
+    ],
+  },
   metaTitle: "Results-Driven Digital Marketing Agency Albuquerque",
   metaDescription:
     "Clickmasters delivers SEO, PPC, social media, web design, and lead generation for Albuquerque businesses looking for measurable online growth.",
