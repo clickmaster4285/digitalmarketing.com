@@ -8445,7 +8445,7 @@ toolsSection: {
         description:
           "Our SEO work covers the technical side, on-page structure, and link building needed to move rankings over time. We start with real keyword research rather than guesswork, and we handle ecommerce SEO for online retailers who need product pages competing, not just a homepage.",
         icon: "Search",
-        link: "/search-engine-optimization",
+        link: "/search-engine-optimization/locations/seo-services-baltimore",
       },
       {
         title: "Local SEO & Google Business Profile Management",
@@ -8459,7 +8459,7 @@ toolsSection: {
         description:
           "We run Google Ads and Facebook campaigns with cost per lead as the primary metric, not clicks. Paid and organic strategy stay connected under one plan, so your ad spend and your SEO work push toward the same goal instead of competing for budget internally.",
         icon: "TrendingUp",
-        link: "/pay-per-click",
+        link: "/pay-per-click/ppc-management",
       },
       {
         title: "Branding & Identity",
@@ -8473,7 +8473,7 @@ toolsSection: {
         description:
           "We run Facebook, Instagram, and LinkedIn with a focus on building awareness that converts, not just follower counts. Paid social campaigns are targeted at the audience most likely to actually become customers.",
         icon: "Share2",
-        link: "/social-media-marketing",
+        link: "/social-media-marketing/social-media-strategy-consulting",
       },
       {
         title: "Content Marketing",
