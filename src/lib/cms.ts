@@ -199,19 +199,48 @@ function cmsEndpointBase(): { base: string; domain: string } | null {
   }
 }
 
-type CmsFetchInit = { next: { revalidate: number; tags: string[] } } | { cache: "no-store" };
+const RETRYABLE_STATUS = new Set([429, 503]);
+const RATE_LIMIT_RETRIES = 2;
+const MAX_RETRY_WAIT_MS = 15_000;
+const DEFAULT_RETRY_WAIT_MS = 2_000;
+
+/**
+ * How long a 429/503 asks us to wait (Retry-After, else RateLimit-Reset, in
+ * seconds), or null when it is longer than we're willing to hold a request.
+ */
+function retryAfterMs(response: Response): number | null {
+  const header = response.headers.get("retry-after") ?? response.headers.get("ratelimit-reset");
+  const seconds = header !== null && /^\d+(\.\d+)?$/.test(header.trim()) ? Number(header) : null;
+  const wait = seconds === null ? DEFAULT_RETRY_WAIT_MS : Math.max(seconds * 1000, 250);
+  return wait <= MAX_RETRY_WAIT_MS ? wait : null;
+}
+
+type CmsFetchInit ={ next: { revalidate: number; tags: string[] } } | { cache: "no-store" };
 
 /**
  * GET a CMS endpoint and return its JSON body, `null` for a 404, or throw on
  * anything else. `label` is what gets logged (never a preview token).
  */
 async function fetchCmsJson(url: string, init: CmsFetchInit, label: string): Promise<unknown> {
-  const response = await fetch(url, {
-    ...init,
-    // Without a timeout a hanging CMS holds the page request open until the
-    // reverse proxy gives up (502/504).
-    signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
-  });
+  const request = () =>
+    fetch(url, {
+      ...init,
+      // Without a timeout a hanging CMS holds the page request open until the
+      // reverse proxy gives up (502/504).
+      signal: AbortSignal.timeout(CMS_TIMEOUT_MS),
+    });
+
+  // The ERP rate-limits per IP (120 requests/min). A build, the post-build
+  // check and live traffic share the server's IP, so a published page could
+  // get a 429 and be served (and cached) as a 404. Wait as long as the ERP
+  // asks and try again, within a bounded budget.
+  let response = await request();
+  for (let retry = 0; retry < RATE_LIMIT_RETRIES && RETRYABLE_STATUS.has(response.status); retry++) {
+    const wait = retryAfterMs(response);
+    if (wait === null) break;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    response = await request();
+  }
 
   if (response.status === 404) return null;
   if (!response.ok) {

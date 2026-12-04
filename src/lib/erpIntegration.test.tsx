@@ -160,6 +160,33 @@ describe("created pages", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("ECONNREFUSED")));
     await expect(getCmsPage("blog/post")).resolves.toBeNull();
   });
+
+  it("waits and retries when the ERP rate-limits, instead of serving a 404", async () => {
+    vi.stubEnv("CMS_API_URL", "https://erp.example");
+    vi.stubEnv("CMS_SITE_DOMAIN", "example.com");
+    vi.useFakeTimers();
+    try {
+      const page = { data: { page: { title: "Post", slug: "/blog/post", sections: [] } } };
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(new Response("Too many requests", { status: 429, headers: { "RateLimit-Reset": "3" } }))
+        .mockResolvedValueOnce(new Response(JSON.stringify(page), { status: 200 }));
+      vi.stubGlobal("fetch", fetchMock);
+      const result = getCmsPage("blog/post");
+      await vi.advanceTimersByTimeAsync(3000);
+      await expect(result).resolves.toMatchObject({ title: "Post" });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+
+      // Asked to wait longer than the budget: give up at once (no hanging request).
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const longWait = vi.fn().mockResolvedValue(new Response("", { status: 429, headers: { "Retry-After": "60" } }));
+      vi.stubGlobal("fetch", longWait);
+      await expect(getCmsPage("blog/post")).resolves.toBeNull();
+      expect(longWait).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("live preview", () => {
