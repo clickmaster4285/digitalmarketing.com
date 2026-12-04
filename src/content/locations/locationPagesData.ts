@@ -8441,46 +8441,46 @@ toolsSection: {
       "As a full-service digital marketing agency in Baltimore, we offer complete in-house services so you don't need to juggle multiple vendors.",
     items: [
       {
-        title: "SEO & Search Engine Optimization",
-        description:
-          "Our SEO work covers the technical side, on-page structure, and link building needed to move rankings over time. We start with real keyword research rather than guesswork, and we handle ecommerce SEO for online retailers who need product pages competing, not just a homepage.",
-        icon: "Search",
-        link: "/search-engine-optimization/locations/seo-services-baltimore",
-      },
-      {
-        title: "Local SEO & Google Business Profile Management",
-        description:
-          "For most Baltimore businesses, showing up on Google Maps matters as much as ranking organically. We manage Google Business Profile optimization, citation consistency, and review generation so people searching nearby find you first.",
-        icon: "MapPin",
-        link: "/search-engine-optimization/local-seo",
-      },
-      {
-        title: "PPC & Paid Media Management",
-        description:
-          "We run Google Ads and Facebook campaigns with cost per lead as the primary metric, not clicks. Paid and organic strategy stay connected under one plan, so your ad spend and your SEO work push toward the same goal instead of competing for budget internally.",
-        icon: "TrendingUp",
-        link: "/pay-per-click/ppc-management",
-      },
-      {
-        title: "Branding & Identity",
-        description:
-          "A logo alone isn't a brand. We help Baltimore businesses build consistent messaging and visual identity that carries across the website, ads, and social presence, so customers recognize you the second time they see you, not just the first.",
-        icon: "Sparkles",
-        link: "/conversion-rate-optimization/branding-identity",
-      },
-      {
-        title: "Social Media Management",
+        title: "Social Media Marketing",
         description:
           "We run Facebook, Instagram, and LinkedIn with a focus on building awareness that converts, not just follower counts. Paid social campaigns are targeted at the audience most likely to actually become customers.",
         icon: "Share2",
-        link: "/social-media-marketing/social-media-strategy-consulting",
+        link: "/social-media-marketing",
       },
       {
-        title: "Content Marketing",
+        title: "Content Marketing Services",
         description:
           "Blog posts, service pages, and website copy written to answer the specific questions your Baltimore customers are typing into Google, built to support SEO while sounding like an actual person wrote it.",
         icon: "FileText",
         link: "/content-marketing",
+      },
+      {
+        title: "Website Design and Development",
+        description:
+          "Fast, mobile-friendly websites built for Baltimore businesses that need more than a digital brochure. Every site is structured for search, easy to update, and designed to turn visitors into calls, bookings, and form fills.",
+        icon: "Monitor",
+        link: "/web-design-development",
+      },
+      {
+        title: "Conversion Rate Optimization (CRO)",
+        description:
+          "More traffic only helps if visitors take action. We test landing pages, forms, and calls to action to find what's holding conversions back, so the traffic you already pay for produces more leads and sales.",
+        icon: "Target",
+        link: "/conversion-rate-optimization",
+      },
+      {
+        title: "Email Marketing and Automation",
+        description:
+          "Automated email sequences, newsletters, and follow-up campaigns that keep your Baltimore business in front of leads and past customers, turning one-time buyers into repeat clients without extra manual work.",
+        icon: "Mail",
+        link: "/content-marketing/email-marketing",
+      },
+      {
+        title: "Analytics and Reporting",
+        description:
+          "Clear tracking and reporting that connects your marketing spend to real leads and revenue. You get dashboards you can actually read, showing what's working, what isn't, and where we're adjusting next.",
+        icon: "BarChart3",
+        link: "/conversion-rate-optimization/data-analytics-reporting",
       },
     ],
   },
