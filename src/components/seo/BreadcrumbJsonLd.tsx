@@ -4,6 +4,7 @@
 // so the JSON-LD is in the initial HTML.
 import { usePathname } from "next/navigation";
 import { SITE_URL } from "@/lib/organizationSchema";
+import { useSchemaReplaced } from "@/components/seo/JsonLd";
 
 const UPPERCASE = new Set([
   "seo", "ppc", "ai", "ml", "cro", "ui", "ux", "api", "pwa", "ada", "iot",
@@ -44,7 +45,9 @@ const HAS_OWN_BREADCRUMBS = /^\/[^/]+\/locations\/[^/]+$/;
 
 export default function BreadcrumbJsonLd() {
   const pathname = usePathname() || "/";
-  if (pathname === "/" || HAS_OWN_BREADCRUMBS.test(pathname)) return null;
+  // Schema replaced in the ERP: that schema is all this URL's JSON-LD.
+  const replaced = useSchemaReplaced();
+  if (replaced || pathname === "/" || HAS_OWN_BREADCRUMBS.test(pathname)) return null;
 
   const segments = pathname.split("/").filter(Boolean);
   const itemListElement = [

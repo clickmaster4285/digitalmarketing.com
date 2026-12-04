@@ -26,7 +26,12 @@ const POLL_MS = 5_000;
 const ANTI_FLICKER_MS = 1500;
 
 type Cached<T> = { at: number; value: Promise<T>; settled?: T };
-type PageEditsData = { instructions: EditInstruction[]; schema: Record<string, unknown>[] };
+type PageEditsData = {
+  instructions: EditInstruction[];
+  schema: Record<string, unknown>[];
+  /** `seo.replaceSchema`: `schema` replaces all of this URL's JSON-LD. */
+  replaceSchema: boolean;
+};
 /** `undefined` = request failed (keep whatever is applied). */
 type EditsResult = PageEditsData | null | undefined;
 
@@ -94,7 +99,9 @@ function editedPaths(): Cached<Set<string>> {
 
 /** `{ edits }` body of /api/erp-edits?path= (and /api/cms/page-edits). */
 function parseEditsBody(value: unknown): PageEditsData | null {
-  const body = value as { edits?: { instructions?: unknown; schema?: unknown } | null } | null;
+  const body = value as {
+    edits?: { instructions?: unknown; schema?: unknown; replaceSchema?: unknown } | null;
+  } | null;
   const instructions = body?.edits?.instructions;
   if (!Array.isArray(instructions)) return null;
   const schema = Array.isArray(body?.edits?.schema)
@@ -103,7 +110,11 @@ function parseEditsBody(value: unknown): PageEditsData | null {
           typeof entry === "object" && entry !== null && !Array.isArray(entry),
       )
     : [];
-  return { instructions: instructions as EditInstruction[], schema };
+  return {
+    instructions: instructions as EditInstruction[],
+    schema,
+    replaceSchema: body?.edits?.replaceSchema === true,
+  };
 }
 
 /** Like parseEditsBody, but `undefined` when the proxy says the ERP failed. */
@@ -170,13 +181,29 @@ function removeAntiFlickerStyle() {
   document.getElementById("erp-anti-flicker")?.remove();
 }
 
+// Type given to this page's own ld+json scripts while the ERP schema
+// replaces them: crawlers and parsers no longer read them as JSON-LD.
+const REPLACED_SCHEMA_TYPE = "application/x-erp-replaced+json";
+
 /**
- * The edited page's own JSON-LD (`seo.schema`), for this URL only. Added as
- * ld+json scripts (data, never executed; set via textContent, not HTML).
- * Returns a function that removes them again.
+ * Schema replaced in the ERP (`seo.replaceSchema`): `schema` becomes ALL of
+ * this URL's JSON-LD. The page's own ld+json scripts (site-wide and
+ * page-level) are switched off and one <script type="application/ld+json"
+ * data-erp-schema> per object is added to <head> (data, never executed; set
+ * via textContent, not HTML). Returns a function that undoes both.
+ *
+ * Usually a no-op swap: the server HTML already carries the ERP schema
+ * (components/seo/JsonLd). It matters for live edits newer than the cached
+ * HTML. The page's scripts are React-owned, so they are switched off by their
+ * `type` attribute instead of being removed (React would otherwise fail to
+ * remove them on the next navigation); the revert switches them back.
  */
-function addSchema(schema: Record<string, unknown>[]): () => void {
-  const scripts = schema.map((entry) => {
+function replaceSchema(schema: Record<string, unknown>[]): () => void {
+  const own = Array.from(
+    document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]:not([data-erp-schema])'),
+  );
+  own.forEach((script) => script.setAttribute("type", REPLACED_SCHEMA_TYPE));
+  const added = schema.map((entry) => {
     const script = document.createElement("script");
     script.type = "application/ld+json";
     script.setAttribute("data-erp-schema", "");
@@ -184,7 +211,12 @@ function addSchema(schema: Record<string, unknown>[]): () => void {
     document.head.appendChild(script);
     return script;
   });
-  return () => scripts.forEach((script) => script.remove());
+  return () => {
+    added.forEach((script) => script.remove());
+    own.forEach((script) => {
+      if (script.getAttribute("type") === REPLACED_SCHEMA_TYPE) script.setAttribute("type", "application/ld+json");
+    });
+  };
 }
 
 /** Hides <main> until edits apply (max 1.5s). Returns an idempotent reveal. */
@@ -223,7 +255,9 @@ export function ErpPageEdits() {
     // Swaps the applied edits for `instructions` if they changed.
     const apply = (edits: EditsResult) => {
       if (!active || edits === undefined) return;
-      const hasEdits = Boolean(edits && (edits.instructions.length || edits.schema.length));
+      // Schema not replaced in the ERP: the page keeps its own JSON-LD and
+      // `schema` is ignored.
+      const hasEdits = Boolean(edits && (edits.instructions.length || edits.replaceSchema));
       const key = hasEdits ? JSON.stringify(edits) : "";
       if (key === appliedKey) return;
       revert?.();
@@ -231,9 +265,9 @@ export function ErpPageEdits() {
       appliedKey = key;
       if (edits && hasEdits) {
         const revertDom = edits.instructions.length ? applyPageEdits(edits.instructions) : null;
-        const removeSchema = addSchema(edits.schema);
+        const restoreSchema = edits.replaceSchema ? replaceSchema(edits.schema) : null;
         revert = () => {
-          removeSchema();
+          restoreSchema?.();
           revertDom?.();
         };
       }
@@ -267,7 +301,7 @@ export function ErpPageEdits() {
           if (paths.settled?.has(path)) reveal = hideMain();
           if (!(await paths.value).has(path)) return;
           const edits = await pageEdits(path);
-          if (!active || !edits || (!edits.instructions.length && !edits.schema.length)) return;
+          if (!active || !edits || (!edits.instructions.length && !edits.replaceSchema)) return;
           // Wait for the new route's DOM to be committed before matching selectors.
           await new Promise<void>((resolve) => {
             frame = window.requestAnimationFrame(() => resolve());

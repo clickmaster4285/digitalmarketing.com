@@ -73,6 +73,12 @@ export interface PageEdits {
   seo: PageEditsSeo;
   /** JSON-LD objects for this URL only (`seo.schema`). */
   schema: JsonRecord[];
+  /**
+   * `seo.replaceSchema === true`: `schema` is now ALL the JSON-LD of this URL
+   * (page-level and site-wide); `[]` = no schema. Otherwise the page keeps
+   * its own JSON-LD and `schema` is ignored.
+   */
+  replaceSchema: boolean;
   version?: number;
 }
 
@@ -498,6 +504,7 @@ export function parsePageEdits(payload: unknown): PageEdits | null {
     instructions: instructions.slice(0, MAX_INSTRUCTIONS),
     seo: parseSeo(source.seo, source.title),
     schema: parseSchema(source.seo),
+    replaceSchema: isRecord(source.seo) && source.seo.replaceSchema === true,
     version: typeof source.version === "number" ? source.version : undefined,
   };
 }

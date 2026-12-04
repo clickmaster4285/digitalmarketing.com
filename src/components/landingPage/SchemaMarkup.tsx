@@ -1,6 +1,7 @@
 "use client";
 
 import { organizationRef } from "@/lib/organizationSchema";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 type Faq = { q?: unknown; a?: unknown };
 
@@ -127,13 +128,7 @@ export default function SchemaMarkup({ schema, faqs }: Props) {
   return (
     <>
       {schemas.map((s, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(s),
-          }}
-        />
+        <JsonLd key={i} json={JSON.stringify(s)} />
       ))}
     </>
   );

@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json(
     {
       edits: edits
-        ? { instructions: edits.instructions, schema: edits.schema, version: edits.version }
+        ? { instructions: edits.instructions, schema: edits.schema, replaceSchema: edits.replaceSchema, version: edits.version }
         : null,
       // ERP unreachable: the browser keeps the edits it already applied.
       ...(failed ? { failed: true } : {}),
