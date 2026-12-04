@@ -598,6 +598,118 @@ export const locations: LocationData[] = [
     slug: "digital-marketing-agency-austin",
     name: "Austin",
     state: "TX",
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-austin#services",
+          name: "Digital Marketing Services in Austin, TX",
+          serviceType: "Digital Marketing",
+          url: "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-austin",
+          description:
+            "Clickmasters Digital Marketing Agency helps Austin businesses grow through SEO, local SEO, Google Ads and PPC management, social media marketing, content marketing, website design, conversion rate optimization, email marketing, and analytics and reporting focused on qualified leads and measurable revenue.",
+          provider: {
+            "@type": "Organization",
+            name: "Clickmasters Digital Marketing Agency",
+            url: "https://clickmastersdigitalmarketing.com/",
+          },
+          areaServed: {
+            "@type": "City",
+            name: "Austin",
+            containedInPlace: {
+              "@type": "State",
+              name: "Texas",
+            },
+          },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Full-Service Digital Marketing Services in Austin",
+            itemListElement: [
+              { "@type": "OfferCatalog", name: "Search Engine Optimization Services" },
+              { "@type": "OfferCatalog", name: "Local SEO for Austin Businesses" },
+              { "@type": "OfferCatalog", name: "Google Ads and PPC Management" },
+              { "@type": "OfferCatalog", name: "Social Media Marketing" },
+              { "@type": "OfferCatalog", name: "Content Marketing Services" },
+              { "@type": "OfferCatalog", name: "Website Design and Development" },
+              { "@type": "OfferCatalog", name: "Conversion Rate Optimization" },
+              { "@type": "OfferCatalog", name: "Email Marketing and Automation" },
+              { "@type": "OfferCatalog", name: "Digital Marketing Analytics and Reporting" },
+            ],
+          },
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-austin#faq",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "What Does a Digital Marketing Agency Do?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "A digital marketing agency helps businesses attract, convert, and retain customers through online channels such as search engines, paid advertising, content, social media, email, and websites.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Why Should I Hire a Digital Marketing Agency in Austin?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "A local Austin agency offers closer collaboration and stronger familiarity with local audiences, competition, and business conditions, while still being evaluated on expertise, communication, and demonstrated results.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How Do I Choose the Right Austin Digital Marketing Agency?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Evaluate the agency's relevant experience, services, case studies, reporting process, communication model, measurement approach, and ability to connect marketing activity with business outcomes.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How Much Do Digital Marketing Services Cost in Austin?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Costs depend on campaign scope, selected channels, competition, advertising budget, website condition, and content needs. Agencies may charge through retainers, project fees, or advertising management fees.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How Long Does Digital Marketing Take to Produce Results?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Paid advertising can generate traffic shortly after launch, while SEO and content marketing usually take longer to build momentum. Timing depends on competition, budget, and your website's starting condition.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Which Digital Marketing Services Does My Business Need?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "The right mix depends on your customers and business objectives. Local service companies often benefit from local SEO and paid search, while B2B companies may need SEO, content, and email nurturing.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Can You Manage Both SEO and Google Ads?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes. SEO and paid advertising work well together, with paid campaigns capturing immediate demand while SEO and content build longer-term organic visibility.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How Do You Measure Digital Marketing Results?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "We track qualified leads, calls, form submissions, conversion rates, customer acquisition costs, organic visibility, and revenue attribution through integrated reporting dashboards.",
+              },
+            },
+          ],
+        },
+      ],
+    },
     metaTitle: "Digital Marketing Agency Austin, TX - Clickmasters",
     metaDescription:
       "Looking for a digital marketing agency in Austin? Clickmasters delivers SEO, PPC & content strategies that drive leads. Book your free consultation!",
@@ -833,16 +945,6 @@ export const locations: LocationData[] = [
         question: "How Do You Measure Digital Marketing Results?",
         answer:
           "We track qualified leads, calls, form submissions, conversion rates, customer acquisition costs, organic visibility, and revenue attribution through integrated reporting dashboards.",
-      },
-      {
-        question: "Do I Need a New Website Before Starting Digital Marketing?",
-        answer:
-          "Not always. We first evaluate site speed, usability, messaging, tracking, and conversion performance. Some websites only need targeted improvements, while others benefit from a redesign.",
-      },
-      {
-        question: "Do You Work With Small Businesses in Austin?",
-        answer:
-          "Yes. We work with small businesses across a range of industries and build strategies scaled to their budget and growth stage.",
       },
     ],
     cta: {
