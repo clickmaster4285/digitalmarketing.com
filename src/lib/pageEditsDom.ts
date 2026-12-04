@@ -1,6 +1,7 @@
 import {
   CLONE_ID_PATTERN,
   CLONE_SELECTOR_PREFIX,
+  safeEditHref,
   safeEditImageUrl,
   sanitizeStyles,
   validateCustomCss,
@@ -533,9 +534,18 @@ function buildFaqAccordions(
   });
 }
 
+export interface ApplyPageEditsOptions {
+  /**
+   * Client-side navigation for same-origin edited links (e.g. Next.js
+   * `router.push`). Without it, edited links load the new address normally.
+   */
+  navigate?: (href: string) => void;
+}
+
 export function applyPageEdits(
   instructions: EditInstruction[],
   root: Document = document,
+  options: ApplyPageEditsOptions = {},
 ): () => void {
   const styleSnapshots = new Map<StyledElement, string | null>();
   const attrSnapshots = new Map<Element, Map<string, string | null>>();
@@ -569,6 +579,46 @@ export function applyPageEdits(
   const replaceChildren = (element: Element, nodes: Node[]) => {
     if (!childSnapshots.has(element)) childSnapshots.set(element, Array.from(element.childNodes));
     element.replaceChildren(...nodes);
+  };
+
+  // ---- Edited link targets. Next.js <Link> navigates to its own `href`
+  // prop, not the DOM attribute, so a click on an edited link is handled
+  // here first (this listener on the <a> runs before React's delegated
+  // onClick) and marked defaultPrevented, which makes <Link> stand down.
+  const linkListeners = new Map<Element, (event: Event) => void>();
+  const followEditedLink = (anchor: Element) => (event: Event) => {
+    const click = event as MouseEvent;
+    if (click.defaultPrevented || click.button !== 0) return;
+    // Ctrl/Cmd/Shift/Alt-click, target="_blank" and downloads: the browser
+    // opens the (edited) href attribute itself, as <Link> also lets it.
+    if (click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return;
+    const target = anchor.getAttribute("target");
+    if ((target && target !== "_self") || anchor.hasAttribute("download")) return;
+    const href = safeEditHref(anchor.getAttribute("href"));
+    if (!href) return;
+    let url: URL;
+    try {
+      url = new URL(href, view.location.href);
+    } catch {
+      return;
+    }
+    click.preventDefault();
+    if (url.origin === view.location.origin && options.navigate) {
+      options.navigate(`${url.pathname}${url.search}${url.hash}`);
+    } else {
+      view.location.assign(url.href);
+    }
+  };
+  const applyHref = (instruction: Extract<EditInstruction, { kind: "edit" }>, element: Element) => {
+    // Re-validate: instructions may come from any caller. Links only.
+    const href = safeEditHref(instruction.href);
+    if (!href || element.tagName !== "A") return;
+    setAttr(element, "href", href);
+    if (!linkListeners.has(element)) {
+      const listener = followEditedLink(element);
+      element.addEventListener("click", listener, true);
+      linkListeners.set(element, listener);
+    }
   };
 
   // ---- "Make room": changed text or added content may no longer fit a
@@ -769,6 +819,7 @@ export function applyPageEdits(
     if (!element) return;
     colourRoots.add(element);
     applyImage(instruction, element);
+    applyHref(instruction, element);
 
     if (typeof instruction.html === "string") {
       replaceChildren(element, keepAdded(element, buildNodes(root, sanitizeRichHtml(instruction.html))));
@@ -1122,6 +1173,8 @@ export function applyPageEdits(
     reverted = true;
     themeObserver?.disconnect();
     view.removeEventListener("load", makeRoom);
+    linkListeners.forEach((listener, element) => element.removeEventListener("click", listener, true));
+    linkListeners.clear();
 
     // Put moved nodes back, newest move first, while clones (possible
     // reference siblings) still exist.

@@ -93,6 +93,49 @@ describe("edited pages parsing", () => {
     expect(page({ replaceSchema: "true" })?.replaceSchema).toBe(false);
   });
 
+  it("keeps safe link targets (href) and drops unsafe ones without dropping the edit", () => {
+    const safe = [
+      "https://example.com/services/seo",
+      "http://example.com",
+      "mailto:hi@example.com",
+      "tel:+15551234567",
+      "/contact",
+      "/",
+      "#pricing",
+      "#",
+    ];
+    const unsafe = [
+      "javascript:alert(1)",
+      "JavaScript:alert(1)",
+      "data:text/html,<b>x</b>",
+      "//evil.example",
+      "contact",
+      "/a b",
+      ' /contact',
+      "https://example.com/\"onmouseover=x",
+      `/${"a".repeat(2000)}`,
+      42,
+    ];
+    for (const href of safe) {
+      const flat = parsePageEdits({ data: { patches: [{ selector: "a", href }] } });
+      expect(flat?.instructions).toEqual([{ kind: "edit", selector: "a", styles: [], href }]);
+      const sections = parsePageEdits({
+        data: { page: { sections: [{ type: "elementEdit", content: { selector: "a", href } }] } },
+      });
+      expect(sections?.instructions).toEqual([{ kind: "edit", selector: "a", styles: [], href }]);
+    }
+    for (const href of unsafe) {
+      // Only an unsafe href: nothing to apply.
+      expect(parsePageEdits({ data: { patches: [{ selector: "a", href }] } })?.instructions).toEqual([]);
+      // With other changes: the rest of the edit is kept.
+      expect(
+        parsePageEdits({
+          data: { page: { sections: [{ type: "elementEdit", content: { selector: "a", href, text: "Go" } }] } },
+        })?.instructions,
+      ).toEqual([{ kind: "edit", selector: "a", text: "Go", styles: [] }]);
+    }
+  });
+
   it("parses the edited-pages list", () => {
     expect(
       parseEditedPagesList({

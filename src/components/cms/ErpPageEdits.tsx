@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { normalizeEditPath, type EditInstruction } from "@/lib/pageEdits";
 import { applyPageEdits } from "@/lib/pageEditsDom";
 
@@ -240,6 +240,9 @@ function hideMain(): () => void {
 
 export function ErpPageEdits() {
   const pathname = usePathname();
+  // Edited link targets (`href`) navigate client-side through the router
+  // (a stable instance in the App Router: it doesn't re-run the effect).
+  const router = useRouter();
 
   useIsomorphicLayoutEffect(() => {
     const path = normalizeEditPath(pathname);
@@ -264,7 +267,11 @@ export function ErpPageEdits() {
       revert = null;
       appliedKey = key;
       if (edits && hasEdits) {
-        const revertDom = edits.instructions.length ? applyPageEdits(edits.instructions) : null;
+        const revertDom = edits.instructions.length
+          ? applyPageEdits(edits.instructions, document, {
+              navigate: (href) => router.push(href),
+            })
+          : null;
         const restoreSchema = edits.replaceSchema ? replaceSchema(edits.schema) : null;
         revert = () => {
           restoreSchema?.();
@@ -342,7 +349,7 @@ export function ErpPageEdits() {
       revert?.();
       revert = null;
     };
-  }, [pathname]);
+  }, [pathname, router]);
 
   return null;
 }

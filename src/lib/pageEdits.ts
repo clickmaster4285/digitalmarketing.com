@@ -25,6 +25,8 @@ export type EditInstruction =
       styles: [string, string][];
       image?: ImageEdit;
       backgroundImage?: string;
+      /** New link target; applied to `<a>` elements only (see safeEditHref). */
+      href?: string;
     }
   | { kind: "duplicate"; selector: string; id: string }
   | {
@@ -251,6 +253,20 @@ export function safeEditImageUrl(value: unknown): string | undefined {
     : undefined;
 }
 
+// Link targets an edit may set: http(s), mailto:, tel:, a site path (single
+// leading slash) or #anchor. Rejects javascript:, data: and protocol-relative
+// //host. Mirrors safeHref in the ERP loader.
+const SAFE_HREF =
+  /^(https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:[^\s"'<>]+|\/(?!\/)[^\s"'<>]*|#[^\s"'<>]*)$/i;
+const MAX_HREF_LENGTH = 2000;
+
+/** A link target from the ERP, or `undefined` when it isn't a safe one. */
+export function safeEditHref(value: unknown): string | undefined {
+  return typeof value === "string" && value.length <= MAX_HREF_LENGTH && SAFE_HREF.test(value)
+    ? value
+    : undefined;
+}
+
 function imageEdit(value: unknown): ImageEdit | undefined {
   if (!isRecord(value)) return undefined;
   const src = safeEditImageUrl(value.src);
@@ -327,7 +343,15 @@ function editInstruction(source: JsonRecord, stylesValue: unknown): EditInstruct
   const styles = sanitizeStyles(stylesValue);
   const image = imageEdit(source.image);
   const backgroundImage = safeEditImageUrl(source.backgroundImage);
-  if (text === undefined && html === undefined && styles.length === 0 && !image && !backgroundImage) {
+  const href = safeEditHref(source.href);
+  if (
+    text === undefined &&
+    html === undefined &&
+    styles.length === 0 &&
+    !image &&
+    !backgroundImage &&
+    !href
+  ) {
     return null;
   }
   return {
@@ -338,6 +362,7 @@ function editInstruction(source: JsonRecord, stylesValue: unknown): EditInstruct
     styles,
     ...(image ? { image } : {}),
     ...(backgroundImage ? { backgroundImage } : {}),
+    ...(href ? { href } : {}),
   };
 }
 
