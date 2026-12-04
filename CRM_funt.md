@@ -536,3 +536,105 @@ Finish with a summary covering:
 - where the framing headers were changed;
 - env vars to set in production (and that `ERP_REVALIDATE_SECRET` must also be set in the ERP backend);
 - anything that couldn't be done (client-rendered routes, CSP limits, script/prompt mismatches).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+just schema 
+# Update prompt: edited page schema (JSON-LD)
+
+A short prompt for a website that is **already connected** to the ERP (Page Editing works). It adds one feature: schema (JSON-LD) edited in the ERP's Page Editing → Page & SEO tab replaces the page's schema on the live website. For a new website use `website-integration-master-prompt.md` instead; it already covers this.
+
+Sites that only use the loader script (`<script src=".../page-edits.js">`, e.g. WordPress, static HTML) need nothing: the loader swaps the schema in the browser. Run this prompt only for sites with their own applier (Next.js or similar).
+
+Copy everything below the line into the AI coding agent (CLI) running in the website's repository. Replace the placeholders first:
+
+- `{{SITE_DOMAIN}}`: the website's domain without protocol or `www.`, e.g. `example.com`
+- `{{ERP_API_URL}}`: the production ERP backend base URL, e.g. `https://apierp.clickmasters.pk`
+
+---
+
+## Goal
+
+This website already applies visual edits made in the ERP's Page Editing module (`lib/erp-edits.ts`, `lib/erp-edits-shared.ts`, `components/cms/ErpPageEdits.tsx`, `/api/erp-edits`, or this repo's equivalents). Add support for **schema (JSON-LD) edited in the ERP**.
+
+In the ERP, the Page & SEO tab of an edited page shows **every** `<script type="application/ld+json">` found in this page's server HTML (page-level and site-wide, e.g. Organization/WebSite) as one JSON text. The user can edit it, replace it with new schema, add objects (e.g. an `FAQPage`) or empty it. On publish, that schema must become the schema of that URL on this website.
+
+Website domain: `{{SITE_DOMAIN}}`. ERP API: `{{ERP_API_URL}}`.
+
+**Source of truth:** the ERP's browser applier at `{{ERP_API_URL}}/public/{{SITE_DOMAIN}}/page-edits.js` (function `applyErpPageEdits`, the block after the canonical link). Mirror its behaviour; where this prompt and that script disagree, follow the script and say so in your summary.
+
+## Step 0: inspect first
+
+- Find where this site renders JSON-LD today: page components, the root layout (site-wide Organization/WebSite), shared SEO helpers. List them.
+- Find the edited-page client (`getEditedPage(path)`), the `/api/erp-edits` proxy and the client applier, and check what they pass on from the ERP response (they may keep only `sections`).
+- Fetch `GET {{ERP_API_URL}}/public/{{SITE_DOMAIN}}/edited-pages` and one page from it to see the real data.
+
+## ERP data
+
+`GET {{ERP_API_URL}}/public/{{SITE_DOMAIN}}/edited-pages/:slug` (home: `/edited-page?slug=/`) → `data.page.seo` now has:
+
+```json
+{
+  "replaceSchema": true,
+  "schema": [
+    { "@context": "https://schema.org", "@type": "WebPage", "name": "…" },
+    { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [] }
+  ]
+}
+```
+
+- `replaceSchema: false` (or missing): the user didn't touch the schema. Keep the page's own JSON-LD exactly as it is and ignore `seo.schema`.
+- `replaceSchema: true`: `seo.schema` (array of JSON-LD objects) is now **all** the schema of this URL. It replaces every `application/ld+json` script the page had, site-wide ones included, because the user saw and edited those too. `[]` means the URL has no schema.
+- The data is untrusted: skip entries that are not plain objects.
+
+## Implement
+
+1. **Parser:** in the shared edit parser, read `seo.replaceSchema` (boolean, strictly `true`) and `seo.schema` (array of plain objects; anything else → `[]`). Return them with the parsed edits, e.g. `{ sections, schema: { replace: boolean, items: object[] } }`.
+2. **Server-rendered schema (required, this is what search engines read):** on an edited route whose page has `replaceSchema: true`:
+   - don't render the route's own JSON-LD on **this URL only**: page components **and** the layout's site-wide schema. Other URLs keep everything;
+   - render one `<script type="application/ld+json">` per `seo.schema` object instead, serialized with `JSON.stringify(obj).replace(/</g, "\\u003c")` so the content can't close the script tag;
+   - use the cached `getEditedPage(path)` (tag `erp-edited-pages`, the same data as the SEO overlay), so pages stay static and a publish shows after the existing revalidation (`/api/erp-revalidate` already revalidates `erp-edited-pages`);
+   - if the layout can't know the current path (e.g. App Router root layout), move the site-wide schema into a component that can (a route-level component, or a helper that takes the path), keeping its output identical on unedited URLs. If it truly can't be suppressed per URL, say so in the summary.
+3. **Client applier:** make sure `/api/erp-edits?path=` passes `seo.replaceSchema` and `seo.schema` through. When `replaceSchema` is true:
+   - remove every `script[type="application/ld+json"]` in the document;
+   - append one `<script type="application/ld+json" data-erp-schema>` per object to `<head>`, built with `textContent = JSON.stringify(obj)` (never `innerHTML`);
+   - record it for the revert like every other change: on navigation, remove the `data-erp-schema` scripts and put the removed scripts back where they were.
+   - If the server already rendered the edited schema (step 2), this is a no-op swap; keep it so client-side navigation stays correct.
+4. **ERP-created pages (Page Creation) are unchanged:** their `seo.schema` is still added beside the site-wide schema, as before. `replaceSchema` exists only on edited pages.
+
+## Non-negotiables
+
+- ERP data is untrusted: type checks, no scripts run, JSON only through `JSON.stringify` with `<` escaped.
+- Fail open: when the ERP is down or slow, pages render with their own schema; nothing throws.
+- Don't change any other SEO, design or route.
+- Type-check, lint and build must pass.
+
+## Acceptance checks (run them and report the results)
+
+1. In the ERP, open an edited page of this site → **Page & SEO**: the schema box shows this page's existing JSON-LD.
+2. Change a value (e.g. the `name` of the `WebPage` or `Organization`), add an `FAQPage` object and publish. `curl` the URL: the HTML contains exactly the edited schema (one script per object) and none of the old scripts. Google's Rich Results Test parses it.
+3. Other URLs still show the site's own schema, unchanged.
+4. Navigate client-side from the edited page to another page and back: the other page shows its own schema, the edited page the ERP schema, never both.
+5. Empty the schema box and publish: the URL has no `application/ld+json` at all.
+6. Click **Reset to page's schema** and publish: the original schema is back.
+7. An edited page whose schema was never touched (`replaceSchema: false`) keeps its own schema.
+8. With `CMS_API_URL` pointing to an unreachable host, every page renders with its own schema and the build succeeds.
+
+Finish with a summary covering:
+
+- files changed;
+- where JSON-LD was rendered before, and how it is suppressed per URL now;
+- anything that couldn't be done (e.g. site-wide schema that can't be suppressed per URL) and what shows on such pages.

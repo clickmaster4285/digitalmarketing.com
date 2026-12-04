@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { metadataRobots, safeMetadataUrl } from "./cms";
+import { metadataRobots, safeMetadataUrl, serializeJsonLd } from "./cms";
 import { normalizeMetadataText } from "./serviceMetadata";
 import {
   normalizeEditPath,
@@ -170,6 +170,30 @@ export async function getPageEdits(
   options?: ErpFetchOptions,
 ): Promise<PageEdits | null> {
   return (await getPageEditsStatus(path, options)).edits;
+}
+
+/**
+ * Edited URLs whose JSON-LD was replaced in the ERP (Page & SEO tab,
+ * `seo.replaceSchema: true`), mapped to their new schema, one serialized
+ * ld+json body per object (`[]` = no schema). Every other URL is absent and
+ * keeps its own JSON-LD. Same cached requests as the page renders (tag
+ * PAGE_EDITS_CACHE_TAG), so the root layout stays static. Fails open: an
+ * unreachable ERP yields no overrides.
+ */
+export async function getSchemaOverrides(): Promise<Record<string, string[]>> {
+  try {
+    const pages = await getEditedPages();
+    const entries = await Promise.all(
+      pages.map(async (page): Promise<[string, string[]] | null> => {
+        const edits = await getPageEdits(page.path).catch(() => null);
+        if (!edits?.replaceSchema) return null;
+        return [page.path, edits.schema.map((entry) => serializeJsonLd(entry))];
+      }),
+    );
+    return Object.fromEntries(entries.filter((entry): entry is [string, string[]] => entry !== null));
+  } catch {
+    return {};
+  }
 }
 
 /**

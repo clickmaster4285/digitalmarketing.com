@@ -230,6 +230,60 @@ function computed(element: Element): CSSStyleDeclaration {
   return element.ownerDocument.defaultView!.getComputedStyle(element);
 }
 
+// ---- Contrast guard. Colours are picked in the ERP's (light) preview and
+// saved as absolute values (e.g. rgb(15,15,15)); with the visitor's dark
+// theme they would sit on a dark background. Text whose edited colour is
+// unreadable on its actual background falls back to the theme's colours.
+type Rgba = [number, number, number, number];
+const MIN_CONTRAST = 3;
+
+function parseColour(value: string): Rgba | null {
+  const match = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)$/.exec(value.trim());
+  if (!match) return null;
+  let alpha = match[4] === undefined ? 1 : parseFloat(match[4]);
+  if (match[4]?.endsWith("%")) alpha /= 100;
+  return [Number(match[1]), Number(match[2]), Number(match[3]), alpha];
+}
+
+function luminance([r, g, b]: Rgba): number {
+  const channel = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function contrast(a: Rgba, b: Rgba): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** `top` drawn over the opaque `bottom`. */
+function over(top: Rgba, bottom: Rgba): Rgba {
+  const a = top[3];
+  return [0, 1, 2].map((i) => top[i] * a + bottom[i] * (1 - a)).concat(1) as Rgba;
+}
+
+/**
+ * The opaque colour behind `element`, or null when it can't be known (an
+ * image or gradient is behind it, or a colour format we don't parse).
+ */
+function backgroundBehind(element: Element): Rgba | null {
+  const layers: Rgba[] = [];
+  for (let node: Element | null = element; node; node = node.parentElement) {
+    const style = computed(node);
+    if (style.backgroundImage && style.backgroundImage !== "none") return null;
+    const colour = parseColour(style.backgroundColor);
+    if (!colour) return null;
+    if (colour[3] > 0) layers.push(colour);
+    if (colour[3] >= 1) break;
+  }
+  // Nothing opaque: the canvas (white) shows through.
+  return layers.reduceRight<Rgba>((below, layer) => over(layer, below), [255, 255, 255, 1]);
+}
+
+const THEME_TEXT = ["hsl(var(--foreground))", "hsl(var(--background))"];
+
 type Gap = { node: StyledElement; child: Element; gap: number };
 
 // ---- ERP-inserted FAQs -> accordion. Looks like the location pages' FAQ.
@@ -490,8 +544,9 @@ export function applyPageEdits(
   const headNodes: Element[] = [];
   const moves: { element: Element; parent: Node; next: Node | null }[] = [];
   const view = root.defaultView ?? window;
+  const colourRoots = new Set<Element>();
 
-  const snapshotStyle = (element: Element) => {
+  const snapshotStyle =(element: Element) => {
     if (hasStyle(element) && !styleSnapshots.has(element)) {
       styleSnapshots.set(element, element.getAttribute("style"));
     }
@@ -712,6 +767,7 @@ export function applyPageEdits(
 
   const applyEdit = (instruction: Extract<EditInstruction, { kind: "edit" }>, element: Element | null) => {
     if (!element) return;
+    colourRoots.add(element);
     applyImage(instruction, element);
 
     if (typeof instruction.html === "string") {
@@ -995,6 +1051,54 @@ export function applyPageEdits(
     // Best effort: the plain inserted content stays visible.
   }
 
+  // Edited colours that are unreadable on their background in the current
+  // theme switch to the theme's text colour (or its inverse, whichever reads
+  // better). Re-checked when the theme changes, from the edited colours.
+  const guarded = new Map<HTMLElement, string>();
+  const guardContrast = () => {
+    guarded.forEach((value, element) => element.style.setProperty("color", value, "important"));
+    guarded.clear();
+    const candidates = new Set<HTMLElement>();
+    for (const scope of [...colourRoots, ...clones]) {
+      if (!scope.isConnected) continue;
+      for (const element of [scope, ...Array.from(scope.querySelectorAll("[style]"))]) {
+        if (element instanceof view.HTMLElement && element.style.getPropertyValue("color")) candidates.add(element);
+      }
+    }
+    candidates.forEach((element) => {
+      try {
+        const style = computed(element);
+        if (/text/.test(style.getPropertyValue("background-clip") + style.getPropertyValue("-webkit-background-clip"))) {
+          return; // Gradient text: its colour isn't what shows.
+        }
+        const background = backgroundBehind(element);
+        const readability = () => {
+          const colour = parseColour(computed(element).color);
+          return colour && background ? contrast(over(colour, background), background) : Infinity;
+        };
+        if (!background || readability() >= MIN_CONTRAST) return;
+        const edited = element.style.getPropertyValue("color");
+        let best = edited;
+        let bestScore = readability();
+        for (const candidate of THEME_TEXT) {
+          setStyle(element, "color", candidate);
+          const score = readability();
+          if (score > bestScore) [best, bestScore] = [candidate, score];
+        }
+        setStyle(element, "color", best);
+        if (best !== edited) guarded.set(element, edited);
+      } catch {
+        // Best effort.
+      }
+    });
+  };
+  guardContrast();
+  const themeObserver =
+    typeof view.MutationObserver === "function" && root.documentElement
+      ? new view.MutationObserver(guardContrast)
+      : null;
+  themeObserver?.observe(root.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
+
   let reverted = false;
   const makeRoom = () => {
     if (reverted) return;
@@ -1016,6 +1120,7 @@ export function applyPageEdits(
   return () => {
     if (reverted) return;
     reverted = true;
+    themeObserver?.disconnect();
     view.removeEventListener("load", makeRoom);
 
     // Put moved nodes back, newest move first, while clones (possible

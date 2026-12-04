@@ -18,7 +18,7 @@ export async function ErpEditsData({ path }: { path: string }) {
   const edits = await getPageEdits(entry.path).catch(() => null);
   if (!edits) return null;
   const data = {
-    edits: { instructions: edits.instructions, schema: edits.schema, version: edits.version },
+    edits: { instructions: edits.instructions, schema: edits.schema, replaceSchema: edits.replaceSchema, version: edits.version },
   };
   return (
     <script

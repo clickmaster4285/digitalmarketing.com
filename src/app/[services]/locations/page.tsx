@@ -23,6 +23,7 @@ import {
 import { normalizeMetadataText } from "@/lib/serviceMetadata";
 import { organizationRef } from "@/lib/organizationSchema";
 import { applyEditedPageSeo } from "@/lib/pageEdits.server";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const BASE_URL = "https://clickmastersdigitalmarketing.com";
 
@@ -122,10 +123,7 @@ export default async function Page({ params }: Params) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd json={JSON.stringify(jsonLd)} />
       <ServiceLocationsHub
         service={service}
         subLocations={subLocations}

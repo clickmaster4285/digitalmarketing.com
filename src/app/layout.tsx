@@ -9,6 +9,8 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
 import { ErpAntiFlickerScript } from "@/components/cms/ErpAntiFlickerScript";
 import { organizationSchema, websiteSchema } from "@/lib/organizationSchema";
+import { ErpSchemaOverride, JsonLd, SchemaOverridesProvider } from "@/components/seo/JsonLd";
+import { getSchemaOverrides } from "@/lib/pageEdits.server";
 
 const inter = localFont({
   src: [
@@ -61,11 +63,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // URLs whose JSON-LD was replaced in the ERP (see components/seo/JsonLd).
+  const schemaOverrides = await getSchemaOverrides();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -103,26 +107,24 @@ export default function RootLayout({
           />
         </noscript>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationSchema, websiteSchema]),
-          }}
-        />
-        <BreadcrumbJsonLd />
-        {/* Must stay before Navbar and page content: see ErpPageEdits. */}
-        <ErpPageEdits />
-        <Navbar />
+        <SchemaOverridesProvider overrides={schemaOverrides}>
+          <JsonLd json={JSON.stringify([organizationSchema, websiteSchema])} />
+          <BreadcrumbJsonLd />
+          <ErpSchemaOverride />
+          {/* Must stay before Navbar and page content: see ErpPageEdits. */}
+          <ErpPageEdits />
+          <Navbar />
 
-        <Providers>
-          <div className="relative w-full overflow-x-clip">
-            {children}
-          </div>
-        </Providers>
+          <Providers>
+            <div className="relative w-full overflow-x-clip">
+              {children}
+            </div>
+          </Providers>
 
-        <Footer>
-          <FooterLocationDirectory />
-        </Footer>
+          <Footer>
+            <FooterLocationDirectory />
+          </Footer>
+        </SchemaOverridesProvider>
       </body>
     </html>
   );

@@ -74,6 +74,25 @@ describe("edited pages parsing", () => {
     expect(edits?.version).toBe(3);
   });
 
+  it("reads replaceSchema strictly and keeps only plain schema objects", () => {
+    const page = (seo: unknown) => parsePageEdits({ data: { page: { sections: [], seo } } });
+    const replaced = page({
+      replaceSchema: true,
+      schema: [{ "@type": "WebPage", name: "X" }, "nope", [1], null, { "@type": "FAQPage" }],
+    });
+    expect(replaced?.replaceSchema).toBe(true);
+    expect(replaced?.schema).toEqual([{ "@type": "WebPage", name: "X" }, { "@type": "FAQPage" }]);
+
+    // Emptied in the ERP: the URL has no schema at all.
+    expect(page({ replaceSchema: true, schema: [] })).toMatchObject({ replaceSchema: true, schema: [] });
+    expect(page({ replaceSchema: true })).toMatchObject({ replaceSchema: true, schema: [] });
+
+    // Untouched (false, missing or not strictly true): the page keeps its own.
+    expect(page({ replaceSchema: false, schema: [{ "@type": "WebPage" }] })?.replaceSchema).toBe(false);
+    expect(page({ schema: [{ "@type": "WebPage" }] })?.replaceSchema).toBe(false);
+    expect(page({ replaceSchema: "true" })?.replaceSchema).toBe(false);
+  });
+
   it("parses the edited-pages list", () => {
     expect(
       parseEditedPagesList({
