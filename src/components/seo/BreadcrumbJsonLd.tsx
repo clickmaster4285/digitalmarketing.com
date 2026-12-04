@@ -42,12 +42,23 @@ const labelFor = (segment: string) =>
 
 // Service city pages emit their own, more specific BreadcrumbList.
 const HAS_OWN_BREADCRUMBS = /^\/[^/]+\/locations\/[^/]+$/;
+// Individual pages whose page-level @graph already includes a BreadcrumbList.
+const PAGES_WITH_OWN_BREADCRUMBS = new Set([
+  "/locations/digital-marketing-agency-memphis",
+]);
 
 export default function BreadcrumbJsonLd() {
   const pathname = usePathname() || "/";
   // Schema replaced in the ERP: that schema is all this URL's JSON-LD.
   const replaced = useSchemaReplaced();
-  if (replaced || pathname === "/" || HAS_OWN_BREADCRUMBS.test(pathname)) return null;
+  if (
+    replaced ||
+    pathname === "/" ||
+    HAS_OWN_BREADCRUMBS.test(pathname) ||
+    PAGES_WITH_OWN_BREADCRUMBS.has(pathname)
+  ) {
+    return null;
+  }
 
   const segments = pathname.split("/").filter(Boolean);
   const itemListElement = [

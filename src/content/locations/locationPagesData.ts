@@ -11732,6 +11732,122 @@ areasServed: {
   slug: "digital-marketing-agency-memphis",
   name: "Memphis",
   state: "TN",
+  // Organization and WebSite are emitted sitewide (src/app/layout.tsx); they
+  // are referenced here by @id only. No physical Memphis office is claimed.
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis#webpage",
+        url: "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis",
+        name: "Digital Marketing Agency Memphis",
+        inLanguage: "en-US",
+        isPartOf: { "@id": "https://clickmastersdigitalmarketing.com/#website" },
+        about: { "@id": "https://clickmastersdigitalmarketing.com/#organization" },
+        mainEntity: {
+          "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis#service",
+        },
+        breadcrumb: {
+          "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis#breadcrumb",
+        },
+      },
+      {
+        "@type": "Service",
+        "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis#service",
+        name: "Digital Marketing Services in Memphis",
+        serviceType: [
+          "Search Engine Optimization",
+          "Pay-Per-Click Advertising",
+          "Social Media Marketing",
+          "Content Marketing",
+          "Web Design",
+        ],
+        provider: { "@id": "https://clickmastersdigitalmarketing.com/#organization" },
+        areaServed: {
+          "@type": "City",
+          name: "Memphis",
+          containedInPlace: {
+            "@type": "State",
+            name: "Tennessee",
+          },
+        },
+        url: "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis",
+        description:
+          "Digital marketing services for businesses in Memphis, Tennessee, including SEO, PPC, social media marketing, content marketing, and web design.",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://clickmastersdigitalmarketing.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Locations",
+            item: "https://clickmastersdigitalmarketing.com/locations",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Memphis",
+            item: "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://clickmastersdigitalmarketing.com/locations/digital-marketing-agency-memphis#faq",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What is a digital marketing agency?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "A digital marketing agency is a company that manages online marketing services such as SEO, PPC, social media, content, and web design to help businesses generate leads, traffic, and sales.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What does a digital marketing agency do?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "A digital marketing agency plans, builds, and manages campaigns across channels like search engines, paid ads, and social media, then tracks performance so you know what's actually working.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How much does a digital marketing agency cost?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Costs vary based on your industry, goals, and the services you need. Most Memphis agencies, including Clickmasters, offer monthly plans built around your specific budget rather than a flat rate for every business.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Is it worth it to hire a digital marketing agency?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "For most growing businesses, yes. Managing SEO and paid ads properly takes ongoing time and expertise, and mistakes on the paid side can get expensive quickly. A good agency usually saves more than it costs through better results and less wasted spend.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What is the best digital marketing agency for my business?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "The best agency for you is one that takes time to understand your specific industry and local market, offers transparent reporting, and can show real results from businesses similar to yours, not necessarily the biggest name in the industry.",
+            },
+          },
+        ],
+      },
+    ],
+  },
   metaTitle: "Digital Marketing Agency Memphis for More Leads | Clickmasters",
   metaDescription:
     "Turn online traffic into more leads and sales with Clickmasters. Get SEO, PPC, social media, web design, and digital marketing for your Memphis business.",
