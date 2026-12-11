@@ -2,6 +2,11 @@ import Link from "next/link";
 import { locations } from "@/content/locations/locationPagesData";
 import { getLocationPageHref } from "@/content/locations/serviceLocations";
 
+// Footer-only display overrides for a location's state label.
+const footerStateOverrides: Record<string, string> = {
+  "digital-marketing-agency-denver": "CO",
+};
+
 export default function FooterLocationDirectory() {
   const uniqueLocations = Array.from(
     new Map(locations.map((location) => [location.slug, location])).values(),
@@ -23,7 +28,7 @@ export default function FooterLocationDirectory() {
                 href={getLocationPageHref(location)}
                 className="text-sm text-neutral-500 transition-colors hover:text-white"
               >
-                {location.name}, {location.state}
+                {location.name}, {footerStateOverrides[location.slug] ?? location.state}
               </Link>
             </li>
           ))}
