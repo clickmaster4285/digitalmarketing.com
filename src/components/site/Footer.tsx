@@ -90,11 +90,11 @@ export default function Footer({ children }: { children?: ReactNode }) {
             <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-brand">
               Get in touch
             </p>
-            <h2 className="font-display text-5xl leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+            <p className="font-display text-5xl leading-[1.05] text-white sm:text-6xl lg:text-7xl">
               Let&apos;s build <em className="text-neutral-400">something</em>
               <br />
               great together.
-            </h2>
+            </p>
           </div>
 
           <Link
