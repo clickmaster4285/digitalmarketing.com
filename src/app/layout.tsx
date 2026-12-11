@@ -9,7 +9,12 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { ErpPageEdits } from "@/components/cms/ErpPageEdits";
 import { ErpAntiFlickerScript } from "@/components/cms/ErpAntiFlickerScript";
 import { organizationSchema, websiteSchema } from "@/lib/organizationSchema";
-import { ErpSchemaOverride, JsonLd, SchemaOverridesProvider } from "@/components/seo/JsonLd";
+import {
+  ErpSchemaOverride,
+  JsonLd,
+  SchemaOverridesProvider,
+  type SchemaOverrides,
+} from "@/components/seo/JsonLd";
 import { getSchemaOverrides } from "@/lib/pageEdits.server";
 
 const inter = localFont({
@@ -69,7 +74,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   // URLs whose JSON-LD was replaced in the ERP (see components/seo/JsonLd).
-  const schemaOverrides = await getSchemaOverrides();
+  // Pages with all of this codebase's JSON-LD removed (`[]` = no schema) until
+  // their new schema is added; an ERP schema for the same URL still wins.
+  const schemaOverrides: SchemaOverrides = {
+    "/locations/digital-marketing-agency-kansas-city": [],
+    ...(await getSchemaOverrides()),
+  };
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
