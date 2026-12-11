@@ -119,6 +119,8 @@ packagesSection?: {
   };
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
+  /** Render the "Explore more ... locations" title as plain text instead of an H2. */
+  plainRegionalLinksTitle?: boolean;
 }
 
 export const locations: LocationData[] = [
@@ -2999,18 +3001,7 @@ export const locations: LocationData[] = [
         },
       ],
     },
-    challengesSection: {
-      title: "Digital Marketing Issues Kansas City Businesses Often Face",
-      description:
-        "Many businesses invest in online marketing but still fail to get steady leads. This usually happens when SEO is weak, ads are poorly managed, landing pages are not clear, tracking is missing, or the strategy does not match business goals.",
-      items: [
-        "Your Website Is Not Ranking for Important Keywords — We improve your website pages, meta titles, headings, service content, internal links, technical SEO, and local keyword targeting.",
-        "Your Google Maps Visibility Is Low — We optimize your Google Business Profile, categories, services, photos, posts, reviews, citations, and local relevance signals.",
-        "Your Website Visitors Are Not Converting — We improve your page layout, calls to action, contact forms, trust signals, mobile experience, service descriptions, and landing page flow.",
-        "Your Google Ads Are Not Producing Quality Leads — We refine your keyword targeting, add negative keywords, improve ad copy, review landing pages, set up conversion tracking, and manage your budget.",
-        "Your competitors look more trustworthy online — We build stronger trust with improved service pages, helpful SEO content, review strategy, case studies, local authority, and consistent brand messaging.",
-      ],
-    },
+    plainRegionalLinksTitle: true,
     whyChooseSection: {
       title: "Why Choose Us as Your Kansas City Digital Marketing Agency",
       points: [

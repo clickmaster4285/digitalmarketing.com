@@ -66,16 +66,18 @@ export default function LocationIntroduction({
           </motion.div>
 
           {/* Title */}
-          <motion.h2
+          <motion.div
             variants={fadeUp}
             custom={1}
-            className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6 text-foreground text-left"
+            className="mb-6 text-left"
           >
-            {title}
-            <span className="block text-lg font-sans font-normal text-muted-foreground mt-2">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground">
+              {title}
+            </h2>
+            <p className="text-lg font-sans font-normal text-muted-foreground mt-2">
               What makes us different
-            </span>
-          </motion.h2>
+            </p>
+          </motion.div>
 
           {/* Content */}
           <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">

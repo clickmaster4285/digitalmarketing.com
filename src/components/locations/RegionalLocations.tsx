@@ -31,15 +31,17 @@ export default function RegionalLocations({
     ).values(),
   ).sort((a, b) => a.name.localeCompare(b.name));
 
+  const TitleTag = current.plainRegionalLinksTitle ? "p" : "h2";
+
   return (
     <section
       data-location-region-links
       className="bg-background px-5 py-16 text-foreground sm:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-3xl font-semibold">
+        <TitleTag className="font-display text-3xl font-semibold">
           Explore more {region ? `${region} region` : current.state} locations
-        </h2>
+        </TitleTag>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           {relatedLocations.map((location) => (
             <li key={location.slug}>

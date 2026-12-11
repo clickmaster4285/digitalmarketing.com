@@ -71,16 +71,18 @@ export default function LocationWhyChoose({
               </motion.div>
 
               {/* Title */}
-              <motion.h2
+              <motion.div
                 variants={fadeUp}
                 custom={1}
-                className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6 text-white text-left"
+                className="mb-6 text-left"
               >
-                {title}
-                <span className="block text-lg font-sans font-normal text-white/60 mt-2">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white">
+                  {title}
+                </h2>
+                <p className="text-lg font-sans font-normal text-white/60 mt-2">
                   What makes us the right partner for your business
-                </span>
-              </motion.h2>
+                </p>
+              </motion.div>
 
               {/* Decorative line */}
               <motion.div
