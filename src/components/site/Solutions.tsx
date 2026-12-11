@@ -67,8 +67,11 @@ const solutions = [
 
 export const Solutions = ({
   headingLevel = "h2",
+  servedByUsWording = false,
 }: {
   headingLevel?: "h1" | "h2";
+  // Use "Industries Served by Us" wording (the /solutions page) instead of "Industries We Serve".
+  servedByUsWording?: boolean;
 }) => {
   const [showAll, setShowAll] = useState(false);
   const Heading = headingLevel;
@@ -81,12 +84,22 @@ export const Solutions = ({
     <section id="industries" className="py-32 container">
       <div className="grid md:grid-cols-12 gap-12 mb-20">
         <div className="md:col-span-4">
-          <SectionTag className="mb-4">Industries We Serve</SectionTag>
+          <SectionTag className="mb-4">
+            {servedByUsWording ? "Industries Served by Us" : "Industries We Serve"}
+          </SectionTag>
         </div>
 
         <div className="md:col-span-8">
           <Heading className="font-display text-5xl md:text-7xl leading-[1.05] text-balance">
-            Industries <em className="font-display italic">We Serve</em>
+            {servedByUsWording ? (
+              <>
+                Industries <em className="font-display italic">Served by Us</em>
+              </>
+            ) : (
+              <>
+                Industries <em className="font-display italic">We Serve</em>
+              </>
+            )}
           </Heading>
           <p className="mt-6 text-muted-foreground text-lg md:text-xl max-w-2xl text-balance">
             Clickmasters provides specialized digital marketing services for small business and enterprise clients across a wide range of industries. Here's how we help each one grow:

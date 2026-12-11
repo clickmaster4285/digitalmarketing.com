@@ -361,7 +361,7 @@ const checkPageHeadingsAndImages = async (baseUrl) => {
   const expectedHeadings = new Map([
     ["/", "Grow Your Business With a Full-Service"],
     ["/about", "Clickmasters Your Growth Partner"],
-    ["/solutions", "Industries We Serve"],
+    ["/solutions", "Industries Served by Us"],
     ["/pricing", "Our Digital Marketing Agency Pricing"],
   ]);
   for (const [route, expectedHeading] of expectedHeadings) {

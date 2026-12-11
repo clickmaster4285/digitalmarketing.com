@@ -104,7 +104,7 @@ export default function SolutionsPage() {
 
       <main className="relative">
    
-        <section ref={(el) => { sections.current[0] = el; }}><Solutions headingLevel="h1" /></section>
+        <section ref={(el) => { sections.current[0] = el; }}><Solutions headingLevel="h1" servedByUsWording /></section>
       
       </main>
     </div>
