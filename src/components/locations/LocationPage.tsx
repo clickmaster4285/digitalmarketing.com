@@ -79,6 +79,7 @@ export default function LocationPage({ data }: LocationPageProps) {
         <LocationIntroduction
           title={data.introduction.title}
           content={data.introduction.content}
+          hideTitle={data.introduction.hideTitle}
         />
 
         <LocationServices

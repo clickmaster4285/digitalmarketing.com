@@ -16,7 +16,11 @@ export interface LocationData {
   introduction: {
     title: string;
     content: string[];
+    /** Hide the introduction heading (title + "What makes us different"). */
+    hideTitle?: boolean;
   };
+  /** Hide the "Explore more ... locations" heading above regional links. */
+  hideRegionalHeading?: boolean;
   servicesSection: {
     title: string;
     description: string;
@@ -13027,7 +13031,9 @@ areasServed: {
     content: [
       "You don't need a national ad budget to compete online in Knoxville, you need a strategy that spends every dollar with intention. Clickmasters builds flexible packages for locally owned businesses so you're not paying for services that don't move the needle for your specific goals. Whether that means starting with local SEO alone or layering in PPC once your foundation is solid, we scale the plan to match where your business actually is right now.",
     ],
+    hideTitle: true,
   },
+  hideRegionalHeading: true,
   servicesSection: {
     title: "Digital Marketing Services in Knoxville",
     description:
