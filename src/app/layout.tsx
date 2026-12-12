@@ -78,6 +78,9 @@ export default async function RootLayout({
   // their new schema is added; an ERP schema for the same URL still wins.
   const schemaOverrides: SchemaOverrides = {
     "/locations/digital-marketing-agency-kansas-city": [],
+    "/locations/digital-marketing-agency-knoxville": [],
+    "/locations/digital-marketing-agency-las-vegas": [],
+    "/locations/digital-marketing-agency-louisville": [],
     ...(await getSchemaOverrides()),
   };
   return (
