@@ -79,6 +79,8 @@ export default async function RootLayout({
   const schemaOverrides: SchemaOverrides = {
     "/locations/digital-marketing-agency-kansas-city": [],
     "/locations/digital-marketing-agency-knoxville": [],
+    "/locations/digital-marketing-agency-las-vegas": [],
+    "/locations/digital-marketing-agency-louisville": [],
     ...(await getSchemaOverrides()),
   };
   return (
