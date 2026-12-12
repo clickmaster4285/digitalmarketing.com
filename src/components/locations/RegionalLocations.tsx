@@ -13,8 +13,10 @@ export const stateRegions: Record<string, readonly string[]> = {
 
 export default function RegionalLocations({
   current,
+  hideTitle = false,
 }: {
   current: LocationData;
+  hideTitle?: boolean;
 }) {
   const region = Object.entries(stateRegions).find(([, states]) =>
     states.includes(current.state),
@@ -37,10 +39,12 @@ export default function RegionalLocations({
       className="bg-background px-5 py-16 text-foreground sm:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-3xl font-semibold">
-          Explore more {region ? `${region} region` : current.state} locations
-        </h2>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+        {!hideTitle && (
+          <h2 className="font-display text-3xl font-semibold">
+            Explore more {region ? `${region} region` : current.state} locations
+          </h2>
+        )}
+        <ul className={`${hideTitle ? "" : "mt-6 "}flex flex-wrap gap-x-6 gap-y-3`}>
           {relatedLocations.map((location) => (
             <li key={location.slug}>
               <Link

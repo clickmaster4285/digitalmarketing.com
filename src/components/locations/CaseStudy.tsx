@@ -31,6 +31,7 @@ interface CaseStudyItem {
 interface LocationCaseStudiesProps {
   title: string;
   items: CaseStudyItem[];
+  hideTitle?: boolean;
 }
 
 const fadeUp = {
@@ -52,6 +53,7 @@ const resultIcons = [TrendingUp, Users, Rocket, BarChart3, Target, Zap, Sparkles
 export default function LocationCaseStudies({
   title,
   items,
+  hideTitle = false,
 }: LocationCaseStudiesProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -105,13 +107,15 @@ export default function LocationCaseStudies({
           </motion.div>
 
           {/* Title */}
-          <motion.h2
-            variants={fadeUp}
-            custom={1}
-            className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
-          >
-            {title}
-          </motion.h2>
+          {!hideTitle && (
+            <motion.h2
+              variants={fadeUp}
+              custom={1}
+              className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
+            >
+              {title}
+            </motion.h2>
+          )}
 
           {/* Decorative line */}
           <motion.div

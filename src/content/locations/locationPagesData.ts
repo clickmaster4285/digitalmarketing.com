@@ -13,6 +13,8 @@ export interface LocationData {
     ctaText: string;
     ctaLink: string;
   };
+  /** Section headings to hide on this location page. */
+  hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
   introduction: {
     title: string;
     content: string[];
@@ -8176,6 +8178,7 @@ toolsSection: {
     ctaText: "Get Your Free Marketing Consultation",
     ctaLink: "/contact",
   },
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   introduction: {
     title: "A Digital Marketing Agency Las Vegas Businesses Actually Trust",
     content: [
