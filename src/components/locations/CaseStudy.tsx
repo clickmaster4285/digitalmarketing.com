@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 interface CaseStudyItem {
-  title: string;
+  title?: string;
   challenge: string;
   strategy: string;
   services?: string[];
@@ -29,7 +29,7 @@ interface CaseStudyItem {
 }
 
 interface LocationCaseStudiesProps {
-  title: string;
+  title?: string;
   items: CaseStudyItem[];
 }
 
@@ -105,13 +105,15 @@ export default function LocationCaseStudies({
           </motion.div>
 
           {/* Title */}
-          <motion.h2
-            variants={fadeUp}
-            custom={1}
-            className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
-          >
-            {title}
-          </motion.h2>
+          {title && (
+            <motion.h2
+              variants={fadeUp}
+              custom={1}
+              className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
+            >
+              {title}
+            </motion.h2>
+          )}
 
           {/* Decorative line */}
           <motion.div
@@ -128,7 +130,7 @@ export default function LocationCaseStudies({
             const ResultIcon = resultIcons[index % resultIcons.length];
             return (
               <motion.div
-                key={item.title}
+                key={item.title ?? index}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{
@@ -153,9 +155,11 @@ export default function LocationCaseStudies({
                       </div>
                       <div>
                         <IllustrativeBadge className="mb-2" />
-                        <h3 className="text-2xl font-display font-bold text-white group-hover:text-[#FF3D77] transition-colors duration-300">
-                          {item.title}
-                        </h3>
+                        {item.title && (
+                          <h3 className="text-2xl font-display font-bold text-white group-hover:text-[#FF3D77] transition-colors duration-300">
+                            {item.title}
+                          </h3>
+                        )}
                         {item.timeframe && (
                           <div className="flex items-center gap-2 mt-1">
                             <Clock className="w-4 h-4 text-white/40" />

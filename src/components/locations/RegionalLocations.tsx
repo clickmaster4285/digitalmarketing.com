@@ -37,9 +37,11 @@ export default function RegionalLocations({
       className="bg-background px-5 py-16 text-foreground sm:px-8"
     >
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-3xl font-semibold">
-          Explore more {region ? `${region} region` : current.state} locations
-        </h2>
+        {!current.hideRegionalHeading && (
+          <h2 className="font-display text-3xl font-semibold">
+            Explore more {region ? `${region} region` : current.state} locations
+          </h2>
+        )}
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           {relatedLocations.map((location) => (
             <li key={location.slug}>

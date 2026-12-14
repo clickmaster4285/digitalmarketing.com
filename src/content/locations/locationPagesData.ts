@@ -7,6 +7,8 @@ export interface LocationData {
   state: string;
   metaTitle: string;
   metaDescription: string;
+  /** Hides the "Explore more ... locations" heading on this page. */
+  hideRegionalHeading?: boolean;
   hero: {
     heading: string;
     subheading: string;
@@ -14,7 +16,7 @@ export interface LocationData {
     ctaLink: string;
   };
   introduction: {
-    title: string;
+    title?: string;
     content: string[];
   };
   servicesSection: {
@@ -28,7 +30,7 @@ export interface LocationData {
     }[];
   };
   challengesSection?: {
-    title: string;
+    title?: string;
     description: string;
     items: string[];
   };
@@ -88,9 +90,9 @@ packagesSection?: {
   }[];
   // NEW FIELDS - All optional
   caseStudies?: {
-    title: string;
+    title?: string;
     items: {
-      title: string;
+      title?: string;
       challenge: string;
       strategy: string;
       services?: string[];
@@ -11460,6 +11462,7 @@ areasServed: {
   metaTitle: "Digital Marketing Agency Louisville KY — Clickmasters",
   metaDescription:
     "Clickmasters helps Louisville businesses grow with SEO, PPC, and social media designed around real leads, not vanity metrics. Book a free consultation.",
+  hideRegionalHeading: true,
   hero: {
     heading: "Louisville Digital Marketing Agency for Businesses Ready to Grow",
     subheading:
@@ -11468,7 +11471,6 @@ areasServed: {
     ctaLink: "/contact",
   },
   introduction: {
-    title: "Why Louisville Businesses Need a Local Marketing Partner",
     content: [
       "Kentucky's largest city is also one of its most competitive for local search. A customer in the Highlands looking for a service provider will typically pull up Google, scroll through three or four map listings, skim the reviews, and click through to whichever website looks the most trustworthy, all before they ever pick up the phone.",
       "That's the reality any Louisville business is up against. Clickmasters builds your online presence with that buyer behavior in mind, from how your Google Business Profile looks to how fast your website loads on a phone.",
@@ -11525,7 +11527,6 @@ areasServed: {
     ],
   },
   challengesSection: {
-    title: "Where Louisville Businesses Typically Lose Leads",
     description:
       "We see the same handful of gaps come up again and again when we audit a new client's marketing.",
     items: [
@@ -11613,10 +11614,8 @@ areasServed: {
     ],
   },
   caseStudies: {
-    title: "Example Growth Scenarios for Louisville Businesses",
     items: [
       {
-        title: "Electrical Contractor, East Louisville",
         challenge:
           "This business had a functional website that almost never showed up outside of branded searches.",
         strategy:
@@ -11632,7 +11631,6 @@ areasServed: {
         ],
       },
       {
-        title: "Dental Practice, St. Matthews",
         challenge:
           "New patient inquiries had plateaued despite steady foot traffic.",
         strategy:

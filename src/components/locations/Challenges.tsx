@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { AlertCircle, XCircle, Zap, Target, TrendingUp, Shield, BarChart3, PieChart, LineChart } from "lucide-react";
 
 interface LocationChallengesProps {
-  title: string;
+  title?: string;
   description: string;
   items: string[];
   locationName: string;
@@ -102,9 +102,11 @@ export default function LocationChallenges({
                   </span>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-foreground whitespace-nowrap">
-                  {title}
-                </h2>
+                {title && (
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-foreground whitespace-nowrap">
+                    {title}
+                  </h2>
+                )}
 
                 <div className="w-20 h-0.5 bg-gradient-to-r from-[#FF3D77] to-[#6C5CE7] rounded-full mb-6" />
 
