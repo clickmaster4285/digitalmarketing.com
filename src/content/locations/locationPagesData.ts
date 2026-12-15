@@ -16,7 +16,11 @@ export interface LocationData {
   introduction: {
     title: string;
     content: string[];
+    /** Hide the introduction heading on the location page (content still shows). */
+    hideHeading?: boolean;
   };
+  /** Hide the "Explore more … locations" heading on the location page. */
+  hideRegionalHeading?: boolean;
   servicesSection: {
     title: string;
     description: string;
@@ -9445,6 +9449,7 @@ toolsSection: {
   slug: "digital-marketing-agency-oklahoma-city",
   name: "Oklahoma City",
   state: "OK",
+  hideRegionalHeading: true,
   metaTitle: "Digital Marketing Agency in Oklahoma City | Grow Your Business Online",
   metaDescription:
     "Looking for a digital marketing agency in Oklahoma City that gets real results? We help local businesses grow with SEO, PPC, social media, and web design.",
@@ -9457,6 +9462,7 @@ toolsSection: {
   },
   introduction: {
     title: "Built for Oklahoma City Businesses",
+    hideHeading: true,
     content: [
       "Our team includes writers, SEO specialists, paid ads managers, web designers, and social media strategists who understand the Oklahoma market. We know how local customers search for restaurants, contractors, dentists, law firms, and other services, allowing us to create campaigns around real customer behavior.",
       "We keep our team focused and accessible so every client gets a real point of contact, clear reporting, and honest communication. Our work is guided by three things: experience across different industries, data that supports every decision, and communication that keeps you informed at every stage.",
