@@ -79,6 +79,7 @@ export default function LocationPage({ data }: LocationPageProps) {
         <LocationIntroduction
           title={data.introduction.title}
           content={data.introduction.content}
+          hideHeading={data.hideSectionHeadings}
         />
 
         <LocationServices
@@ -87,7 +88,10 @@ export default function LocationPage({ data }: LocationPageProps) {
           items={data.servicesSection.items}
         />
 
-        <RegionalLocations current={data} />
+        <RegionalLocations
+          current={data}
+          hideHeading={data.hideSectionHeadings}
+        />
 
         {data.challengesSection && (
           <LocationChallenges
@@ -137,7 +141,10 @@ export default function LocationPage({ data }: LocationPageProps) {
           />
         )}
 
-        <LocationTestimonials items={data.testimonialsSection.items} />
+        <LocationTestimonials
+          items={data.testimonialsSection.items}
+          hideHeading={data.hideSectionHeadings}
+        />
         
          {data.aiSearchSection && (
           <LocationAISearch

@@ -119,6 +119,8 @@ packagesSection?: {
   };
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
+  // Hides the Introduction, Regional Locations and Testimonials headings.
+  hideSectionHeadings?: boolean;
 }
 
 export const locations: LocationData[] = [
@@ -12407,6 +12409,7 @@ areasServed: {
   slug: "digital-marketing-agency-boise",
   name: "Boise",
   state: "ID",
+  hideSectionHeadings: true,
   metaTitle: "Digital Marketing Agency in Boise, ID | Clickmasters",
   metaDescription:
     "Clickmasters helps businesses in Boise attract more customers with SEO, PPC, social media, web design, local SEO, and content marketing.",

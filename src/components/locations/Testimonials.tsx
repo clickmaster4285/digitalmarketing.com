@@ -14,10 +14,12 @@ interface TestimonialItem {
 
 interface LocationTestimonialsProps {
   items: TestimonialItem[];
+  hideHeading?: boolean;
 }
 
 export default function LocationTestimonials({
   items,
+  hideHeading = false,
 }: LocationTestimonialsProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -84,15 +86,17 @@ export default function LocationTestimonials({
             </span>
           </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
-          >
-            What Our Clients Say
-          </motion.h2>
+          {!hideHeading && (
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
+            >
+              What Our Clients Say
+            </motion.h2>
+          )}
 
           <motion.div
             initial={{ scaleX: 0 }}
