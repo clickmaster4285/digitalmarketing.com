@@ -12021,6 +12021,7 @@ areasServed: {
   slug: "digital-marketing-agency-albuquerque",
   name: "Albuquerque",
   state: "NM",
+  hiddenHeadings: ["regionalLocations"],
   schema: {
     "@context": "https://schema.org",
     "@graph": [
