@@ -7,6 +7,8 @@ export interface LocationData {
   state: string;
   metaTitle: string;
   metaDescription: string;
+  /** Hides the headings of the intro, regional links, case studies and reviews sections. */
+  hideSectionHeadings?: boolean;
   hero: {
     heading: string;
     subheading: string;
@@ -11735,6 +11737,7 @@ areasServed: {
   metaTitle: "Digital Marketing Agency Memphis for More Leads | Clickmasters",
   metaDescription:
     "Turn online traffic into more leads and sales with Clickmasters. Get SEO, PPC, social media, web design, and digital marketing for your Memphis business.",
+  hideSectionHeadings: true,
   hero: {
     heading: "Memphis Digital Marketing Agency Built to Get You Found",
     subheading:

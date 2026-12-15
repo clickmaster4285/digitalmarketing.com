@@ -14,11 +14,13 @@ interface ReviewItem {
 interface LocationReviewsProps {
   title: string;
   items: ReviewItem[];
+  hideTitle?: boolean;
 }
 
 export default function LocationReviews({
   title,
   items,
+  hideTitle = false,
 }: LocationReviewsProps) {
   if (!items || items.length === 0) return null;
 
@@ -35,9 +37,11 @@ export default function LocationReviews({
           <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
             Client Reviews
           </div>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
-            {title}
-          </h2>
+          {!hideTitle && (
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 text-foreground">
+              {title}
+            </h2>
+          )}
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
