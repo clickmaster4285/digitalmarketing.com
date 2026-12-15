@@ -82,6 +82,8 @@ export default async function RootLayout({
     "/locations/digital-marketing-agency-las-vegas": [],
     "/locations/digital-marketing-agency-louisville": [],
     "/locations/digital-marketing-agency-new-orleans": [],
+    "/locations/digital-marketing-agency-oklahoma-city": [],
+    "/locations/digital-marketing-agency-omaha": [],
     ...(await getSchemaOverrides()),
   };
   return (
