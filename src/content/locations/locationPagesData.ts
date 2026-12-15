@@ -119,6 +119,8 @@ packagesSection?: {
   };
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
+  /** Hide the "Explore more ... locations" heading on this page. */
+  hideRegionalHeading?: boolean;
 }
 
 export const locations: LocationData[] = [
@@ -8676,6 +8678,7 @@ toolsSection: {
   slug: "digital-marketing-agency-nashville",
   name: "Nashville",
   state: "TN",
+  hideRegionalHeading: true,
   metaTitle: "Nashville Digital Marketing Agency Built for Growth",
   metaDescription:
     "Clickmasters is a Nashville digital marketing agency running SEO, PPC, social media and content built around real leads and revenue. Get a free quote.",
@@ -8687,7 +8690,7 @@ toolsSection: {
     ctaLink: "/contact",
   },
   introduction: {
-    title: "A Digital Marketing Agency in Nashville Built on Real Results",
+    title: "",
     content: [
       "Clickmasters was built for business owners who were tired of agency reports full of numbers that never connected to anything real. Our process is built around one standard: every campaign has to be measured against actual outcomes — more calls, more bookings, more revenue — not activity that looks good on paper.",
       "As a digital marketing agency in Nashville, our team of more than 50 specialists covers SEO, paid media, content, and web design, with dedicated experts handling each discipline instead of one generalist stretched across everything. We've worked with local businesses, healthcare practices, and growing companies throughout Nashville, and every strategy starts with a real look at your specific market before a single campaign launches.",
@@ -8820,7 +8823,7 @@ toolsSection: {
     ],
   },
   caseStudies: {
-    title: "Example Results From Across Nashville",
+    title: "",
     items: [
       {
         title: "HVAC Company, Murfreesboro",

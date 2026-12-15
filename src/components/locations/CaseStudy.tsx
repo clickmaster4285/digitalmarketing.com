@@ -105,13 +105,15 @@ export default function LocationCaseStudies({
           </motion.div>
 
           {/* Title */}
-          <motion.h2
-            variants={fadeUp}
-            custom={1}
-            className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
-          >
-            {title}
-          </motion.h2>
+          {title && (
+            <motion.h2
+              variants={fadeUp}
+              custom={1}
+              className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-white"
+            >
+              {title}
+            </motion.h2>
+          )}
 
           {/* Decorative line */}
           <motion.div
