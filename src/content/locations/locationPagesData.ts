@@ -119,6 +119,8 @@ packagesSection?: {
   };
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
+  /** Section headings to hide on this page (section content still renders). */
+  hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
 }
 
 export const locations: LocationData[] = [
@@ -13235,6 +13237,7 @@ areasServed: {
   slug: "digital-marketing-agency-omaha",
   name: "Omaha",
   state: "NE",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "Best Digital Marketing Agency Omaha NE | Clickmasters",
   metaDescription:
     "Drive more traffic and leads with digital marketing services in Omaha from Clickmasters, including SEO, PPC, local SEO, social media, and web design.",

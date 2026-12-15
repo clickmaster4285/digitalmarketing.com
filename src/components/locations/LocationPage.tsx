@@ -79,6 +79,7 @@ export default function LocationPage({ data }: LocationPageProps) {
         <LocationIntroduction
           title={data.introduction.title}
           content={data.introduction.content}
+          hideHeading={data.hiddenHeadings?.includes("introduction")}
         />
 
         <LocationServices
@@ -118,6 +119,7 @@ export default function LocationPage({ data }: LocationPageProps) {
           <LocationCaseStudies
             title={data.caseStudies.title}
             items={data.caseStudies.items}
+            hideHeading={data.hiddenHeadings?.includes("caseStudies")}
           />
         )}
 
