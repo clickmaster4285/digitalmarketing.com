@@ -10177,6 +10177,7 @@ toolsSection: {
   slug: "digital-marketing-agency-philadelphia",
   name: "Philadelphia",
   state: "PA",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "Best Digital Marketing Agency Philadelphia | Clickmasters",
   metaDescription:
     "Find a trusted digital marketing agency in Philadelphia for SEO, PPC, social media and web design designed to increase visibility, leads and sales.",
