@@ -120,6 +120,7 @@ export default function LocationPage({ data }: LocationPageProps) {
             title={data.caseStudies.title}
             items={data.caseStudies.items}
             hideHeading={data.hiddenHeadings?.includes("caseStudies")}
+            hideItemTitles={data.hiddenHeadings?.includes("caseStudySubheadings")}
           />
         )}
 

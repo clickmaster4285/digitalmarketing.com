@@ -32,6 +32,8 @@ interface LocationCaseStudiesProps {
   title: string;
   items: CaseStudyItem[];
   hideHeading?: boolean;
+  /** Hide each case study card's title (sub-heading). */
+  hideItemTitles?: boolean;
 }
 
 const fadeUp = {
@@ -54,6 +56,7 @@ export default function LocationCaseStudies({
   title,
   items,
   hideHeading = false,
+  hideItemTitles = false,
 }: LocationCaseStudiesProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -157,9 +160,11 @@ export default function LocationCaseStudies({
                       </div>
                       <div>
                         <IllustrativeBadge className="mb-2" />
-                        <h3 className="text-2xl font-display font-bold text-white group-hover:text-[#FF3D77] transition-colors duration-300">
-                          {item.title}
-                        </h3>
+                        {!hideItemTitles && (
+                          <h3 className="text-2xl font-display font-bold text-white group-hover:text-[#FF3D77] transition-colors duration-300">
+                            {item.title}
+                          </h3>
+                        )}
                         {item.timeframe && (
                           <div className="flex items-center gap-2 mt-1">
                             <Clock className="w-4 h-4 text-white/40" />

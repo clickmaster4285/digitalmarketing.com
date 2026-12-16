@@ -120,7 +120,12 @@ packagesSection?: {
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
   /** Section headings to hide on this page (section content still renders). */
-  hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
+  hiddenHeadings?: (
+    | "introduction"
+    | "regionalLocations"
+    | "caseStudies"
+    | "caseStudySubheadings"
+  )[];
 }
 
 export const locations: LocationData[] = [
@@ -10177,7 +10182,12 @@ toolsSection: {
   slug: "digital-marketing-agency-philadelphia",
   name: "Philadelphia",
   state: "PA",
-  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
+  hiddenHeadings: [
+    "introduction",
+    "regionalLocations",
+    "caseStudies",
+    "caseStudySubheadings",
+  ],
   metaTitle: "Best Digital Marketing Agency Philadelphia | Clickmasters",
   metaDescription:
     "Find a trusted digital marketing agency in Philadelphia for SEO, PPC, social media and web design designed to increase visibility, leads and sales.",
