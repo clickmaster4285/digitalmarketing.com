@@ -10451,6 +10451,7 @@ toolsSection: {
   slug: "digital-marketing-agency-pittsburgh",
   name: "Pittsburgh",
   state: "PA",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "Digital Marketing Agency Pittsburgh - Clickmasters",
   metaDescription:
     "Clickmasters is a full-service digital marketing agency in Pittsburgh offering SEO, PPC, social media, content and web design built for growth.",
