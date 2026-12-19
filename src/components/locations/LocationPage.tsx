@@ -96,6 +96,7 @@ export default function LocationPage({ data }: LocationPageProps) {
             description={data.challengesSection.description}
             items={data.challengesSection.items}
             locationName={data.name}
+            hideHeading={data.hiddenHeadings?.includes("challenges")}
           />
         )}
 
