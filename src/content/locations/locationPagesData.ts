@@ -6318,6 +6318,7 @@ packagesSection: {
   slug: "digital-marketing-agency-san-francisco",
   name: "San Francisco",
   state: "CA",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "Affordable Digital Marketing Agency San Francisco",
   metaDescription:
     "Looking for a digital marketing agency San Francisco businesses trust? Clickmasters delivers SEO, PPC, social media, and web strategies that drive growth.",
