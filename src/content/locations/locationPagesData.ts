@@ -4574,6 +4574,7 @@ export const locations: LocationData[] = [
   slug: "digital-marketing-agency-tulsa",
   name: "Tulsa",
   state: "OK",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "Top Digital Marketing Agency Tulsa - Clickmasters",
   metaDescription:
     "Looking for the top digital marketing agency in Tulsa? Clickmasters delivers SEO, PPC, social & content strategies that drive real ROI. Book a call today.",
