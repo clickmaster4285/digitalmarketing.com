@@ -61,7 +61,9 @@ const locationSchema = (data: LocationData) => {
 export default function LocationPage({ data }: LocationPageProps) {
   return (
     <main className="bg-background text-foreground">
-      <JsonLd json={serializeJsonLd(data.schema ?? locationSchema(data))} />
+      {!data.hideSchema && (
+        <JsonLd json={serializeJsonLd(data.schema ?? locationSchema(data))} />
+      )}
       {/* Grain texture overlay for the whole page */}
       <div className="grain fixed inset-0 pointer-events-none z-0" />
 

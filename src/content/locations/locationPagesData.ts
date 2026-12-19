@@ -119,6 +119,8 @@ packagesSection?: {
   };
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
+  /** When true, no JSON-LD schema is rendered on this page. */
+  hideSchema?: boolean;
   /** Section headings to hide on this page (section content still renders). */
   hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
 }
@@ -4289,6 +4291,7 @@ export const locations: LocationData[] = [
   slug: "digital-marketing-agency-wichita",
   name: "Wichita",
   state: "KS",
+  hideSchema: true,
   metaTitle: "Wichita Digital Marketing Agency That Delivers ROI",
   metaDescription:
     "Clickmasters digital marketing agency in Wichita businesses grow with SEO, PPC and social media built around real leads and revenue. Request your free marketing audit.",
