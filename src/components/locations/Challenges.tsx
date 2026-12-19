@@ -10,6 +10,7 @@ interface LocationChallengesProps {
   description: string;
   items: string[];
   locationName: string;
+  hideHeading?: boolean;
 }
 
 export default function LocationChallenges({
@@ -17,6 +18,7 @@ export default function LocationChallenges({
   description,
   items,
   locationName,
+  hideHeading = false,
 }: LocationChallengesProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -102,9 +104,11 @@ export default function LocationChallenges({
                   </span>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-foreground whitespace-nowrap">
-                  {title}
-                </h2>
+                {!hideHeading && (
+                  <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-foreground whitespace-nowrap">
+                    {title}
+                  </h2>
+                )}
 
                 <div className="w-20 h-0.5 bg-gradient-to-r from-[#FF3D77] to-[#6C5CE7] rounded-full mb-6" />
 
