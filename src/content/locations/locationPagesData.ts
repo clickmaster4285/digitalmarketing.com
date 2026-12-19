@@ -120,7 +120,12 @@ packagesSection?: {
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
   /** Section headings to hide on this page (section content still renders). */
-  hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
+  hiddenHeadings?: (
+    | "introduction"
+    | "regionalLocations"
+    | "caseStudies"
+    | "challenges"
+  )[];
 }
 
 export const locations: LocationData[] = [
@@ -4042,6 +4047,7 @@ export const locations: LocationData[] = [
   slug: "digital-marketing-agency-birmingham",
   name: "Birmingham",
   state: "AL",
+  hiddenHeadings: ["introduction", "regionalLocations", "challenges"],
   metaTitle: "Birmingham Digital Marketing Agency | Clickmasters",
   metaDescription:
     "Grow leads and revenue with a trusted digital marketing agency in Birmingham. Clickmasters offers SEO, PPC and social media.Get a free consultation.",
