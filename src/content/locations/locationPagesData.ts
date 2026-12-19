@@ -120,7 +120,12 @@ packagesSection?: {
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
   /** Section headings to hide on this page (section content still renders). */
-  hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
+  hiddenHeadings?: (
+    | "introduction"
+    | "regionalLocations"
+    | "caseStudies"
+    | "challenges"
+  )[];
 }
 
 export const locations: LocationData[] = [
@@ -5311,6 +5316,7 @@ buttonLink: "/contact",
   slug: "digital-marketing-agency-st-louis",
   name: "St. Louis",
   state: "MO",
+  hiddenHeadings: ["introduction", "regionalLocations", "challenges"],
   metaTitle: "St. Louis Digital Marketing Agency | Clickmasters",
   metaDescription:
     "Clickmasters is a digital marketing agency in St. Louis offering SEO, PPC, social media, web design and content marketing to help businesses grow online.",
