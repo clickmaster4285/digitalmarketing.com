@@ -120,7 +120,12 @@ packagesSection?: {
   /** Custom JSON-LD for this page; replaces the auto-generated schema. */
   schema?: Record<string, unknown>;
   /** Section headings to hide on this page (section content still renders). */
-  hiddenHeadings?: ("introduction" | "regionalLocations" | "caseStudies")[];
+  hiddenHeadings?: (
+    | "introduction"
+    | "regionalLocations"
+    | "caseStudies"
+    | "challenges"
+  )[];
 }
 
 export const locations: LocationData[] = [
@@ -2590,6 +2595,7 @@ export const locations: LocationData[] = [
     slug: "digital-marketing-agency-indianapolis",
     name: "Indianapolis",
     state: "IN",
+    hiddenHeadings: ["introduction", "regionalLocations", "challenges"],
     metaTitle: "Indianapolis Digital Marketing Agency - Clickmasters",
     metaDescription:
       "Top-rated digital marketing agency in Indianapolis offering SEO, PPC & web design to grow leads and revenue. Free quote available now!",
