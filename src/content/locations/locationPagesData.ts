@@ -6593,6 +6593,7 @@ packagesSection: {
   slug: "digital-marketing-agency-san-antonio",
   name: "San Antonio",
   state: "TX",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "San Antonio Digital Marketing Experts | Clickmasters",
   metaDescription:
     "Need a digital marketing agency San Antonio businesses trust? Get SEO, PPC, social media & web marketing strategies built to drive leads and growth.",
