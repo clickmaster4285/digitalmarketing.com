@@ -9684,6 +9684,7 @@ toolsSection: {
   slug: "digital-marketing-agency-salt-lake-city",
   name: "Salt Lake City",
   state: "UT",
+  hiddenHeadings: ["introduction", "regionalLocations"],
   metaTitle: "Digital Marketing Agency Salt Lake City | SEO, Ads & Web Design",
   metaDescription:
     "Need a digital marketing agency near you in Salt Lake City? We build custom SEO, Google Ads, and social media strategies for Utah businesses that want real growth. Talk to us today.",
