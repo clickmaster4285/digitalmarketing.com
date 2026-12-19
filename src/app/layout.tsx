@@ -77,6 +77,7 @@ export default async function RootLayout({
   // Pages with all of this codebase's JSON-LD removed (`[]` = no schema) until
   // their new schema is added; an ERP schema for the same URL still wins.
   const schemaOverrides: SchemaOverrides = {
+    "/locations/digital-marketing-agency-indianapolis": [],
     "/locations/digital-marketing-agency-kansas-city": [],
     "/locations/digital-marketing-agency-knoxville": [],
     "/locations/digital-marketing-agency-las-vegas": [],
