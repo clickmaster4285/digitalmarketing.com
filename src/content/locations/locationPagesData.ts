@@ -6864,6 +6864,7 @@ packagesSection: {
   slug: "digital-marketing-agency-sacramento",
   name: "Sacramento",
   state: "CA",
+  hiddenHeadings: ["introduction", "regionalLocations", "caseStudies"],
   metaTitle: "Digital Marketing Agency Sacramento | Clickmasters",
   metaDescription:
     "Looking for a results-driven digital marketing agency in Sacramento? Clickmasters delivers SEO, PPC, social media & web design that drive real growth. Book a call.",
