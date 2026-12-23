@@ -126,7 +126,19 @@ packagesSection?: {
     | "caseStudies"
     | "challenges"
   )[];
+  /**
+   * Section headings to hide on this city's /{service}/locations/{city}
+   * pages, keyed by service slug (e.g. "search-engine-optimization").
+   * Section content still renders; the digital-marketing page is unaffected.
+   */
+  serviceCityHiddenHeadings?: Record<string, ServiceCityHeading[]>;
 }
+
+export type ServiceCityHeading =
+  | "caseStudies"
+  | "moreCities"
+  | "crossLinks"
+  | "regionalLocations";
 
 export const locations: LocationData[] = [
   // ============================================================
@@ -12028,6 +12040,14 @@ areasServed: {
   slug: "digital-marketing-agency-albuquerque",
   name: "Albuquerque",
   state: "NM",
+  serviceCityHiddenHeadings: {
+    "search-engine-optimization": [
+      "caseStudies",
+      "moreCities",
+      "crossLinks",
+      "regionalLocations",
+    ],
+  },
   schema: {
     "@context": "https://schema.org",
     "@graph": [

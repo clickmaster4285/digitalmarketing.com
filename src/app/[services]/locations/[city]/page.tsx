@@ -332,7 +332,12 @@ export default async function Page({ params }: Params) {
         cityCount={cityCount}
       />
       <ServiceCityCrossLinks serviceSlug={svc.slug} current={location} />
-      <RegionalLocations current={location} />
+      <RegionalLocations
+        current={location}
+        hideHeading={location.serviceCityHiddenHeadings?.[svc.slug]?.includes(
+          "regionalLocations",
+        )}
+      />
     </>
   );
 }

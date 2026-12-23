@@ -26,6 +26,10 @@ export default function ServiceCityCrossLinks({
   if (!SERVICES_WITH_CITY_PAGES.includes(serviceSlug)) return null;
   const service = MAIN_SERVICES[serviceSlug];
   const currentCity = citySlugOf(current);
+  const hideHeading =
+    current.serviceCityHiddenHeadings?.[serviceSlug]?.includes("crossLinks") ??
+    false;
+  const listClass = `${hideHeading ? "" : "mt-6 "}flex flex-wrap gap-x-6 gap-y-3`;
 
   const region = Object.entries(stateRegions).find(([, states]) =>
     states.includes(current.state),
@@ -59,10 +63,12 @@ export default function ServiceCityCrossLinks({
     >
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div>
-          <h2 className="font-display text-3xl font-semibold">
-            {service.name} in nearby cities
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {!hideHeading && (
+            <h2 className="font-display text-3xl font-semibold">
+              {service.name} in nearby cities
+            </h2>
+          )}
+          <ul className={listClass}>
             {nearbyLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -81,10 +87,12 @@ export default function ServiceCityCrossLinks({
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-3xl font-semibold">
-            More services in {current.name}
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {!hideHeading && (
+            <h2 className="font-display text-3xl font-semibold">
+              More services in {current.name}
+            </h2>
+          )}
+          <ul className={listClass}>
             {otherServices.map((other) => (
               <li key={other.slug}>
                 <Link href={cityHref(other.slug, current)} className={linkClass}>

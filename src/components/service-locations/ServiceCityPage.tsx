@@ -443,10 +443,12 @@ const MoreCities = ({
   service,
   subLocations,
   cityCount,
+  hideHeading = false,
 }: {
   service: MainServiceInfo;
   subLocations: ServiceSubLocation[];
   cityCount: number;
+  hideHeading?: boolean;
 }) => {
   // Sub pages under /{service}/locations/____ haven't been published yet,
   // so until entries are added to SERVICE_SUB_LOCATIONS this section
@@ -459,10 +461,12 @@ const MoreCities = ({
         <SectionLabel n="07" t="Latest locations" />
         <div className="grid md:grid-cols-12 gap-8 items-end mb-14">
           <Reveal className="md:col-span-8">
-            <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight">
-              Keep exploring —{" "}
-              <span className="text-[#FF2E86]">our newest cities.</span>
-            </h2>
+            {!hideHeading && (
+              <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight">
+                Keep exploring —{" "}
+                <span className="text-[#FF2E86]">our newest cities.</span>
+              </h2>
+            )}
           </Reveal>
           <Reveal delay={0.12} className="md:col-span-4">
             <p className="text-sm md:text-base opacity-70 leading-relaxed">
@@ -582,7 +586,13 @@ const CityCta = ({ location }: { location: LocationData }) => (
 );
 
 
-const Cases = ({ content }: { content: LocationData }) => {
+const Cases = ({
+  content,
+  hideHeading = false,
+}: {
+  content: LocationData;
+  hideHeading?: boolean;
+}) => {
   const cases = content.caseStudies?.items || [];
 
   if (!cases.length) return null;
@@ -593,9 +603,11 @@ const Cases = ({ content }: { content: LocationData }) => {
         <SectionLabel n="07" t="Illustrative results" />
 
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
-            {content.caseStudies?.title ?? "Example SEO results"}
-          </h2>
+          {!hideHeading && (
+            <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+              {content.caseStudies?.title ?? "Example SEO results"}
+            </h2>
+          )}
           <IllustrativeResultsNotice className="mb-10" />
         </Reveal>
 
@@ -839,6 +851,8 @@ export function ServiceCityPage({
   cityCount: number;
 }) {
   useSmoothScroll();
+  const hiddenHeadings =
+    location.serviceCityHiddenHeadings?.[service.slug] ?? [];
 
   return (
     <div className="theme-light w-full overflow-x-clip bg-background text-foreground">
@@ -852,7 +866,10 @@ export function ServiceCityPage({
         <ServicesInCity location={location} />
         <WhyChooseHere location={location} />
         <Process content={location} />
-<Cases content={location} />
+<Cases
+  content={location}
+  hideHeading={hiddenHeadings.includes("caseStudies")}
+/>
  <Packages location={location} />
 <Industries location={location} />
       <Tools location={location} />
@@ -872,6 +889,7 @@ export function ServiceCityPage({
   service={service}
   subLocations={otherCities}
   cityCount={cityCount}
+  hideHeading={hiddenHeadings.includes("moreCities")}
 />
 <CityCta location={location} />
       </main>
