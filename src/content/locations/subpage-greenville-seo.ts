@@ -12,6 +12,7 @@ export const greenvilleSeoSubPage: SubPageContent = {
   metaTitle: "Search Engine Optimization Greenville SC | SEO Experts",
   metaDescription:
     "Improve your search visibility with expert SEO in Greenville, SC. Build rankings, attract organic traffic, and reach more customers searching online.",
+  noSchema: true,
   hero: {
     eyebrow: "Greenville · SEO Services",
     title: "Greenville's Trusted Partner for",

@@ -32,6 +32,8 @@ export interface SubPageContent {
   stateDisplay: string;
   metaTitle: string;
   metaDescription: string;
+  /** Set to true to render this page without any JSON-LD schema. */
+  noSchema?: boolean;
   hero: {
     eyebrow: string;
     title: string;

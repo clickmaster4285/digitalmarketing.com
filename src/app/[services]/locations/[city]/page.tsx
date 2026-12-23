@@ -246,7 +246,7 @@ export default async function Page({ params }: Params) {
 
     return (
       <>
-        <JsonLd json={JSON.stringify(jsonLd)} />
+        {!subPage.noSchema && <JsonLd json={JSON.stringify(jsonLd)} />}
         <ServiceSubPage service={svc} content={subPage} />
         {subPageLocation && (
           <>
