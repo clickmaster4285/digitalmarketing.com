@@ -12,10 +12,15 @@ export const greenvilleSeoSubPage: SubPageContent = {
   metaTitle: "Search Engine Optimization Greenville SC | SEO Experts",
   metaDescription:
     "Improve your search visibility with expert SEO in Greenville, SC. Build rankings, attract organic traffic, and reach more customers searching online.",
+  // The ERP visual editor hides these sections on the live page; without this
+  // their headings would still be in the HTML. Card titles left empty below
+  // belong to cards the ERP hides too. Keep the sections and cards themselves:
+  // ERP edits find elements by position.
+  hiddenHeadings: ["ctaTop", "whyChoose", "results", "tools", "testimonials"],
   hero: {
     eyebrow: "Greenville · SEO Services",
-    title: "Greenville's Trusted Partner for",
-    titleHighlight: "Search Engine Optimization",
+    title: "SEO services in",
+    titleHighlight: "Greenville, SC",
     paragraphs: [
       "If you're searching for SEO services in Greenville, you already know how competitive local search has become. Whether you're a small business owner in Downtown Greenville or a growing company across the Upstate, ranking on the first page of Google isn't optional anymore — it's how customers find you.",
       "We are a Greenville-based SEO company that helps businesses across South Carolina build long-term, sustainable visibility in search results. From technical audits to content strategy and local SEO, our team combines data, experience, and Greenville market knowledge to help you rank, get found, and grow.",
@@ -35,7 +40,7 @@ export const greenvilleSeoSubPage: SubPageContent = {
     note: "",
   },
   about: {
-    title: "Every Strategy We Build Is Backed by Data",
+    title: "A Greenville SEO Company Built on Results, Not Guesswork",
     paragraphs: [
       "Every strategy we build is backed by data — keyword research specific to Greenville and the broader South Carolina market, competitor analysis, and ongoing performance tracking. That's what separates a genuine SEO company in South Carolina from an agency that just runs the same playbook everywhere.",
       "We believe in transparency, clear reporting, and long-term partnerships — not one-size-fits-all packages. When you work with our Greenville SEO agency, you get a team that treats your business goals as our own.",
@@ -82,7 +87,7 @@ export const greenvilleSeoSubPage: SubPageContent = {
       },
       {
         icon: "ShoppingCart",
-        title: "E-Commerce & Enterprise SEO",
+        title: "",
         body: "For larger sites, we provide technical SEO audits, structured data implementation, and scalable content strategies designed for e-commerce catalogs and enterprise-level websites.",
       },
     ],
@@ -184,7 +189,7 @@ export const greenvilleSeoSubPage: SubPageContent = {
     note: "Results vary by industry, competition, and starting point.",
   },
   realResults: {
-    title: "Rankings, Traffic, and Leads That Turn Into Real Revenue",
+    title: "Areas We Serve",
     intro: "",
     items: [
       {
@@ -214,7 +219,7 @@ export const greenvilleSeoSubPage: SubPageContent = {
       },
       {
         icon: "KeyRound",
-        title: "Clear, Transparent Reporting",
+        title: "",
         body: "You'll always know what we're doing and why, with clear monthly reports tied to business outcomes.",
       },
     ],
@@ -256,7 +261,7 @@ export const greenvilleSeoSubPage: SubPageContent = {
       },
       {
         icon: "Utensils",
-        title: "Restaurants & Hospitality",
+        title: "",
         body: "Local pack visibility and review-driven SEO.",
       },
     ],

@@ -166,9 +166,11 @@ const CtaTop = ({ content }: { content: SubPageContent }) => (
         <p className="text-[10px] uppercase tracking-[0.4em] opacity-60 mb-4">
           [ 01 · Free consultation ]
         </p>
-        <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
-          {content.ctaTop.title}
-        </h2>
+        {!content.hiddenHeadings?.includes("ctaTop") && (
+          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
+            {content.ctaTop.title}
+          </h2>
+        )}
       </Reveal>
       <Reveal delay={0.12}>
         <p className="mt-8 text-lg md:text-xl opacity-70 leading-relaxed max-w-2xl mx-auto">
@@ -293,7 +295,9 @@ const ServicesSection = ({ content }: { content: SubPageContent }) => {
                   <Icon className="w-6 h-6" />
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  {item.title && (
+                    <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  )}
                   <p className="text-sm md:text-base opacity-70 leading-relaxed">
                     {item.body}
                   </p>
@@ -357,9 +361,11 @@ const WhySection = ({ content }: { content: SubPageContent }) => (
     <div className="container max-w-6xl">
       <SectionLabel n="05" t="Why Atlanta businesses choose us" />
       <Reveal>
-        <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl text-balance">
-          {content.whyChoose.title}
-        </h2>
+        {!content.hiddenHeadings?.includes("whyChoose") && (
+          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl text-balance">
+            {content.whyChoose.title}
+          </h2>
+        )}
       </Reveal>
       <div className="grid gap-6 md:grid-cols-2">
         {content.whyChoose.items.map((item, idx) => {
@@ -376,7 +382,9 @@ const WhySection = ({ content }: { content: SubPageContent }) => (
                   <Icon className="w-6 h-6" />
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  {!content.hiddenHeadings?.includes("whyChoose") && (
+                    <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  )}
                   <p className="text-sm md:text-base opacity-70 leading-relaxed">
                     {item.body}
                   </p>
@@ -401,9 +409,11 @@ const ResultsSection = ({ content }: { content: SubPageContent }) => (
     <div className="container max-w-6xl relative">
       <SectionLabel n="06" t="Illustrative results" />
       <Reveal>
-        <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
-          {content.results.title}
-        </h2>
+        {!content.hiddenHeadings?.includes("results") && (
+          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+            {content.results.title}
+          </h2>
+        )}
         <IllustrativeResultsNotice className="mb-12" />
       </Reveal>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -411,7 +421,9 @@ const ResultsSection = ({ content }: { content: SubPageContent }) => (
           <Reveal key={item.title} delay={idx * 0.08}>
             <div className="flex flex-col h-full rounded-3xl border border-white/10 bg-white/[0.03] p-8 hover:border-[#FF2E86]/40 transition">
               <IllustrativeBadge className="mb-4 self-start" />
-              <h3 className="font-display text-2xl mb-6">{item.title}</h3>
+              {!content.hiddenHeadings?.includes("results") && (
+                <h3 className="font-display text-2xl mb-6">{item.title}</h3>
+              )}
               <div className="space-y-5 text-sm md:text-base leading-relaxed">
                 <p>
                   <span className="block text-[10px] uppercase tracking-[0.3em] opacity-60 mb-1">
@@ -480,7 +492,9 @@ const RealResultsSection = ({ content }: { content: SubPageContent }) => {
                   <Icon className="w-6 h-6" />
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  {item.title && (
+                    <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  )}
                   <p className="text-sm md:text-base opacity-70 leading-relaxed">
                     {item.body}
                   </p>
@@ -539,7 +553,9 @@ const IndustriesSection = ({ content }: { content: SubPageContent }) => (
                   <Icon className="w-6 h-6" />
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  {item.title && (
+                    <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  )}
                   <p className="text-sm md:text-base opacity-70 leading-relaxed">
                     {item.body}
                   </p>
@@ -563,9 +579,11 @@ const ToolsSection = ({ content }: { content: SubPageContent }) => {
       <SectionLabel n="09" t="Tools platform" />
       <div className="grid md:grid-cols-12 gap-8 items-end mb-12">
         <Reveal className="md:col-span-8">
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
-            {content.tools.title}
-          </h2>
+          {!content.hiddenHeadings?.includes("tools") && (
+            <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
+              {content.tools.title}
+            </h2>
+          )}
         </Reveal>
         <Reveal delay={0.12} className="md:col-span-4">
           <p className="text-sm md:text-base opacity-70 leading-relaxed">
@@ -648,9 +666,11 @@ const TestimonialsSection = ({ content }: { content: SubPageContent }) => {
       <div className="container max-w-6xl">
         <SectionLabel n="11" t="Client reviews" />
         <Reveal>
-          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
-            {content.testimonials.title}
-          </h2>
+          {!content.hiddenHeadings?.includes("testimonials") && (
+            <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+              {content.testimonials.title}
+            </h2>
+          )}
         </Reveal>
         {content.testimonials.intro && (
           <Reveal delay={0.1}>

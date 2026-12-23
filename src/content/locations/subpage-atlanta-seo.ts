@@ -110,6 +110,14 @@ export interface SubPageContent {
     /** Optional secondary CTA button (rendered next to the primary). */
     cta2?: string;
   };
+  /** Sections whose headings are not rendered (section content still renders). */
+  hiddenHeadings?: (
+    | "ctaTop"
+    | "whyChoose"
+    | "results"
+    | "tools"
+    | "testimonials"
+  )[];
 }
 
 export const atlantaSeoSubPage: SubPageContent = {
