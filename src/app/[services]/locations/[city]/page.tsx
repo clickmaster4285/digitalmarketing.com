@@ -39,6 +39,15 @@ import { JsonLd } from "@/components/seo/JsonLd";
 
 const BASE_URL = "https://clickmastersdigitalmarketing.com";
 
+/**
+ * Generic city pages whose visible sections come from ERP page edits. The
+ * built-in sections those edits replace are only hidden with CSS, so their
+ * headings are left out of the HTML here.
+ */
+const PAGES_WITHOUT_BUILT_IN_HEADINGS = new Set([
+  "search-engine-optimization/seo-services-des-moines",
+]);
+
 type Params = { params: Promise<{ services: string; city: string }> };
 
 async function baseMetadata({ params }: Params): Promise<Metadata> {
@@ -276,6 +285,7 @@ export default async function Page({ params }: Params) {
     .filter((sub) => sub.slug !== city)
     .slice(0, 6);
   const cityCount = getTotalCityCount();
+  const hideHeadings = PAGES_WITHOUT_BUILT_IN_HEADINGS.has(`${svc.slug}/${city}`);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -330,9 +340,17 @@ export default async function Page({ params }: Params) {
         location={location}
         otherCities={otherCities}
         cityCount={cityCount}
+        hideHeadings={hideHeadings}
       />
-      <ServiceCityCrossLinks serviceSlug={svc.slug} current={location} />
-      <RegionalLocations current={location} />
+      <ServiceCityCrossLinks
+        serviceSlug={svc.slug}
+        current={location}
+        hideHeadings={hideHeadings}
+      />
+      <RegionalLocations
+        current={location}
+        hideHeading={hideHeadings || undefined}
+      />
     </>
   );
 }

@@ -18,7 +18,15 @@ import {
 } from "lucide-react";
 
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
-import { Reveal, SectionLabel, iconFor, LatestLocationsGrid } from "./shared";
+import {
+  CardTitle,
+  HideHeadingsContext,
+  LatestLocationsGrid,
+  Reveal,
+  SectionLabel,
+  SectionTitle,
+  iconFor,
+} from "./shared";
 import type {
   MainServiceInfo,
   ServiceSubLocation,
@@ -195,9 +203,9 @@ const CityIntro = ({ location }: { location: LocationData }) => (
     <div className="container max-w-5xl">
       <SectionLabel n="01" t={`On the ground in ${location.name}`} />
       <Reveal>
-        <h2 className="font-display text-4xl md:text-6xl leading-[1.05] tracking-tight max-w-4xl">
+        <SectionTitle className="font-display text-4xl md:text-6xl leading-[1.05] tracking-tight max-w-4xl">
           {location.introduction?.title}
-        </h2>
+        </SectionTitle>
       </Reveal>
       <div className="mt-10 space-y-6">
         {(location.introduction?.content ?? []).map((para, i) => (
@@ -227,10 +235,10 @@ const ServicesInCity = ({ location }: { location: LocationData }) => {
       <div className="container max-w-6xl relative">
         <SectionLabel n="02" t={`What we do in ${location.name}`} />
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 max-w-4xl">
             {location.servicesSection?.title ??
               `Services for ${location.name} businesses`}
-          </h2>
+          </SectionTitle>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="max-w-3xl text-lg opacity-75 leading-relaxed mb-12">
@@ -246,7 +254,7 @@ const ServicesInCity = ({ location }: { location: LocationData }) => {
                   <span className="grid place-items-center w-12 h-12 rounded-2xl bg-[#FF2E86]/10 text-[#FF2E86] mb-6 transition-transform duration-300 group-hover:scale-110">
                     <Icon className="w-6 h-6" />
                   </span>
-                  <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  <CardTitle className="font-display text-2xl mb-3">{item.title}</CardTitle>
                   <p className="text-sm md:text-base opacity-70 leading-relaxed">
                     {item.description}
                   </p>
@@ -274,9 +282,9 @@ const WhyChooseHere = ({ location }: { location: LocationData }) => {
           t={`Why ${location.name} businesses choose us`}
         />
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
             {location.whyChooseSection?.title ?? "Why teams stay with us."}
-          </h2>
+          </SectionTitle>
         </Reveal>
         <div className="grid gap-6 md:grid-cols-2">
           {points.map((point, idx) => (
@@ -312,10 +320,10 @@ const AreasServed = ({ location }: { location: LocationData }) => {
       <div className="container max-w-6xl relative">
         <SectionLabel n="04" t="Neighborhoods & nearby areas" />
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
             {location.areasServed?.title ??
               `Areas we serve around ${location.name}`}
-          </h2>
+          </SectionTitle>
         </Reveal>
         <div className="grid gap-4 md:grid-cols-2">
           {areas.map((area, idx) => {
@@ -354,9 +362,9 @@ const CityTestimonials = ({ location }: { location: LocationData }) => {
       <div className="container max-w-6xl">
         <SectionLabel n="05" t={`What ${location.name} clients say`} />
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
             Real clients. <span className="text-[#FF2E86]">Real growth.</span>
-          </h2>
+          </SectionTitle>
         </Reveal>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, idx) => (
@@ -400,10 +408,10 @@ const CityFaqs = ({ location }: { location: LocationData }) => {
       <div className="container max-w-4xl">
         <SectionLabel n="06" t="FAQs" />
         <Reveal>
-          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-12">
+          <SectionTitle className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-12">
             {location.name}{" "}
             <span className="text-[#FF2E86]">questions.</span>
-          </h2>
+          </SectionTitle>
         </Reveal>
         <div className="space-y-4">
           {faqs.map((faq, idx) => (
@@ -459,10 +467,10 @@ const MoreCities = ({
         <SectionLabel n="07" t="Latest locations" />
         <div className="grid md:grid-cols-12 gap-8 items-end mb-14">
           <Reveal className="md:col-span-8">
-            <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight">
+            <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight">
               Keep exploring —{" "}
               <span className="text-[#FF2E86]">our newest cities.</span>
-            </h2>
+            </SectionTitle>
           </Reveal>
           <Reveal delay={0.12} className="md:col-span-4">
             <p className="text-sm md:text-base opacity-70 leading-relaxed">
@@ -506,9 +514,9 @@ const Tools = ({ location }: { location: LocationData }) => {
         />
 
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 max-w-4xl">
             {location.toolsSection?.title ?? "Tools and Platforms We Work With"}
-          </h2>
+          </SectionTitle>
         </Reveal>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -523,9 +531,9 @@ const Tools = ({ location }: { location: LocationData }) => {
                   <ArrowUpRight className="w-5 h-5 text-[#FF2E86] opacity-50 group-hover:opacity-100 transition-opacity" />
                 </div>
 
-                <h3 className="font-display text-xl md:text-2xl leading-tight">
+                <CardTitle className="font-display text-xl md:text-2xl leading-tight">
                   {tool}
-                </h3>
+                </CardTitle>
               </div>
             </Reveal>
           ))}
@@ -557,9 +565,9 @@ const CityCta = ({ location }: { location: LocationData }) => (
         </p>
       </Reveal>
       <Reveal delay={0.1}>
-        <h2 className="font-display text-5xl md:text-8xl font-bold leading-[0.95] tracking-tight max-w-4xl mx-auto">
+        <SectionTitle className="font-display text-5xl md:text-8xl font-bold leading-[0.95] tracking-tight max-w-4xl mx-auto">
           {location.cta?.title ?? `Ready to grow in ${location.name}?`}
-        </h2>
+        </SectionTitle>
       </Reveal>
       <Reveal delay={0.22}>
         <p className="mt-10 text-lg md:text-xl opacity-70 max-w-2xl mx-auto leading-relaxed">
@@ -593,9 +601,9 @@ const Cases = ({ content }: { content: LocationData }) => {
         <SectionLabel n="07" t="Illustrative results" />
 
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
             {content.caseStudies?.title ?? "Example SEO results"}
-          </h2>
+          </SectionTitle>
           <IllustrativeResultsNotice className="mb-10" />
         </Reveal>
 
@@ -616,9 +624,9 @@ const Cases = ({ content }: { content: LocationData }) => {
                   {item.results?.[0]}
                 </p>
 
-                <h3 className="font-display text-2xl mb-4">
+                <CardTitle className="font-display text-2xl mb-4">
                   {item.title}
-                </h3>
+                </CardTitle>
 
                 <p className="text-sm opacity-70 leading-relaxed max-w-4xl">
                   {item.outcome}
@@ -657,9 +665,9 @@ const Process = ({ content }: { content: LocationData }) => {
         <SectionLabel n="06" t="The process" />
 
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
             {content.processSection?.title}
-          </h2>
+          </SectionTitle>
         </Reveal>
 
         {content.processSection?.description && (
@@ -678,9 +686,9 @@ const Process = ({ content }: { content: LocationData }) => {
                   {String(idx + 1).padStart(2, "0")}
                 </p>
 
-                <h3 className="font-display text-2xl md:text-3xl mb-4">
+                <CardTitle className="font-display text-2xl md:text-3xl mb-4">
                   {step.title}
-                </h3>
+                </CardTitle>
 
                 <p className="text-base opacity-70 leading-relaxed">
                   {step.description}
@@ -713,9 +721,9 @@ const Packages = ({ location }: { location: LocationData }) => {
         <SectionLabel n="08" t={`SEO packages in ${location.name}`} />
 
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
             {location.packagesSection?.title ?? "SEO Packages"}
-          </h2>
+          </SectionTitle>
         </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -730,9 +738,9 @@ const Packages = ({ location }: { location: LocationData }) => {
                   <ArrowUpRight className="w-5 h-5 text-[#FF2E86] opacity-60 group-hover:opacity-100 transition-opacity" />
                 </div>
 
-                <h3 className="font-display text-2xl md:text-3xl leading-tight mb-4">
+                <CardTitle className="font-display text-2xl md:text-3xl leading-tight mb-4">
                   {pkg.name}
-                </h3>
+                </CardTitle>
 
                 {pkg.description && (
                   <p className="text-sm md:text-base opacity-70 leading-relaxed mb-8">
@@ -786,10 +794,10 @@ const Industries = ({ location }: { location: LocationData }) => {
         <SectionLabel n="05" t={`Industries we serve in ${location.name}`} />
 
         <Reveal>
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 max-w-4xl">
+          <SectionTitle className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-8 max-w-4xl">
             {location.industriesSection?.title ??
               "Professional SEO Services for Every Industry"}
-          </h2>
+          </SectionTitle>
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -810,9 +818,9 @@ const Industries = ({ location }: { location: LocationData }) => {
                   <ArrowUpRight className="w-5 h-5 text-[#FF2E86] opacity-60" />
                 </div>
 
-                <h3 className="font-display text-2xl md:text-3xl mb-4">
+                <CardTitle className="font-display text-2xl md:text-3xl mb-4">
                   {industry.name}
-                </h3>
+                </CardTitle>
 
                 <p className="text-sm md:text-base opacity-70 leading-relaxed">
                   {industry.description}
@@ -832,15 +840,19 @@ export function ServiceCityPage({
   location,
   otherCities,
   cityCount,
+  hideHeadings = false,
 }: {
   service: MainServiceInfo;
   location: LocationData;
   otherCities: ServiceSubLocation[];
   cityCount: number;
+  /** Drop every built-in heading except the hero h1 and the first CTA h2. */
+  hideHeadings?: boolean;
 }) {
   useSmoothScroll();
 
   return (
+    <HideHeadingsContext.Provider value={hideHeadings}>
     <div className="theme-light w-full overflow-x-clip bg-background text-foreground">
       <main>
         <CityHero
@@ -856,7 +868,10 @@ export function ServiceCityPage({
  <Packages location={location} />
 <Industries location={location} />
       <Tools location={location} />
-       <CityCta location={location} />
+      {/* ERP edits put the page's own CTA heading into this h2: always keep it. */}
+      <HideHeadingsContext.Provider value={false}>
+        <CityCta location={location} />
+      </HideHeadingsContext.Provider>
         <CityTestimonials location={location} />
         <CityFaqs location={location} />
       
@@ -876,5 +891,6 @@ export function ServiceCityPage({
 <CityCta location={location} />
       </main>
     </div>
+    </HideHeadingsContext.Provider>
   );
 }

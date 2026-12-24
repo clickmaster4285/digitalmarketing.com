@@ -5,6 +5,7 @@
 // Design tokens intentionally mirror src/app/[services]/page.tsx so the whole
 // service section of the site feels like one system.
 
+import { createContext, useContext } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -84,6 +85,21 @@ export const SectionLabel = ({ n, t }: { n: string; t: string }) => (
     <span className="text-[10px] uppercase tracking-[0.4em] opacity-60">{t}</span>
   </div>
 );
+
+/* ---------------- Headings that a page can switch off ---------------- */
+
+/**
+ * `true` drops section headings (h2) and renders card titles as plain text.
+ * Only the heading tags change: the wrappers around them stay, because ERP page
+ * edits find elements by position (`section:nth-of-type(n) > div...`).
+ */
+export const HideHeadingsContext = createContext(false);
+
+export const SectionTitle = (props: React.ComponentPropsWithoutRef<"h2">) =>
+  useContext(HideHeadingsContext) ? null : <h2 {...props} />;
+
+export const CardTitle = (props: React.ComponentPropsWithoutRef<"h3">) =>
+  useContext(HideHeadingsContext) ? <p {...props} /> : <h3 {...props} />;
 
 /* ---------------- Icon lookup (location data stores icon names as strings) ---------------- */
 
@@ -167,9 +183,9 @@ export const LatestLocationsGrid = ({ items }: { items: SubLocationCard[] }) => 
           </div>
 
           <div className="relative flex-1">
-            <h3 className="font-display text-3xl leading-tight mb-3">
+            <CardTitle className="font-display text-3xl leading-tight mb-3">
               {item.title}
-            </h3>
+            </CardTitle>
             <p className="text-sm opacity-70 leading-relaxed line-clamp-3">
               {item.description}
             </p>
