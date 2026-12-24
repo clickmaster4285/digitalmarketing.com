@@ -110,6 +110,15 @@ export interface SubPageContent {
     /** Optional secondary CTA button (rendered next to the primary). */
     cta2?: string;
   };
+  /** Section headings to hide on this page (section content still renders). */
+  hiddenHeadings?: (
+    | "ctaTop"
+    | "about"
+    | "results"
+    | "realResults"
+    | "crossLinks"
+    | "regionalLocations"
+  )[];
 }
 
 export const atlantaSeoSubPage: SubPageContent = {

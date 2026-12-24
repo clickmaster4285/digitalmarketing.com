@@ -166,9 +166,11 @@ const CtaTop = ({ content }: { content: SubPageContent }) => (
         <p className="text-[10px] uppercase tracking-[0.4em] opacity-60 mb-4">
           [ 01 · Free consultation ]
         </p>
-        <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
-          {content.ctaTop.title}
-        </h2>
+        {!content.hiddenHeadings?.includes("ctaTop") && (
+          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
+            {content.ctaTop.title}
+          </h2>
+        )}
       </Reveal>
       <Reveal delay={0.12}>
         <p className="mt-8 text-lg md:text-xl opacity-70 leading-relaxed max-w-2xl mx-auto">
@@ -212,11 +214,13 @@ const About = ({ content }: { content: SubPageContent }) => (
       <SectionLabel n="02" t="About this firm" />
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
         <div className="lg:col-span-7 space-y-6">
-          <Reveal>
-            <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight text-balance">
-              {content.about.title}
-            </h2>
-          </Reveal>
+          {!content.hiddenHeadings?.includes("about") && (
+            <Reveal>
+              <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight text-balance">
+                {content.about.title}
+              </h2>
+            </Reveal>
+          )}
           {content.about.paragraphs.map((p, i) => (
             <Reveal key={i} delay={0.12 + i * 0.08}>
               <p className="text-base md:text-lg opacity-70 leading-relaxed">
@@ -401,9 +405,11 @@ const ResultsSection = ({ content }: { content: SubPageContent }) => (
     <div className="container max-w-6xl relative">
       <SectionLabel n="06" t="Illustrative results" />
       <Reveal>
-        <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
-          {content.results.title}
-        </h2>
+        {!content.hiddenHeadings?.includes("results") && (
+          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+            {content.results.title}
+          </h2>
+        )}
         <IllustrativeResultsNotice className="mb-12" />
       </Reveal>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -449,17 +455,23 @@ const ResultsSection = ({ content }: { content: SubPageContent }) => (
 
 const RealResultsSection = ({ content }: { content: SubPageContent }) => {
   if (!content.realResults) return null;
+  const hideHeading = content.hiddenHeadings?.includes("realResults") ?? false;
   return (
   <section className="relative bg-background text-foreground py-28">
     <div className="container max-w-6xl">
       <SectionLabel n="07" t="What you can expect" />
       <div className="grid md:grid-cols-12 gap-8 items-end mb-12">
-        <Reveal className="md:col-span-8">
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
-            {content.realResults.title}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.12} className="md:col-span-4">
+        {!hideHeading && (
+          <Reveal className="md:col-span-8">
+            <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
+              {content.realResults.title}
+            </h2>
+          </Reveal>
+        )}
+        <Reveal
+          delay={0.12}
+          className={hideHeading ? "md:col-span-8" : "md:col-span-4"}
+        >
           <p className="text-sm md:text-base opacity-70 leading-relaxed">
             {content.realResults.intro}
           </p>

@@ -9,6 +9,14 @@ export const denverSeoSubPage: SubPageContent = {
   serviceSlug: "search-engine-optimization",
   cityDisplay: "Denver",
   stateDisplay: "CO",
+  hiddenHeadings: [
+    "ctaTop",
+    "about",
+    "results",
+    "realResults",
+    "crossLinks",
+    "regionalLocations",
+  ],
   metaTitle:
     "Denver SEO Services | Better Rankings, More Leads",
   metaDescription:
