@@ -166,9 +166,11 @@ const CtaTop = ({ content }: { content: SubPageContent }) => (
         <p className="text-[10px] uppercase tracking-[0.4em] opacity-60 mb-4">
           [ 01 · Free consultation ]
         </p>
-        <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
-          {content.ctaTop.title}
-        </h2>
+        {!content.hiddenHeadings?.includes("ctaTop") && (
+          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
+            {content.ctaTop.title}
+          </h2>
+        )}
       </Reveal>
       <Reveal delay={0.12}>
         <p className="mt-8 text-lg md:text-xl opacity-70 leading-relaxed max-w-2xl mx-auto">
@@ -212,11 +214,13 @@ const About = ({ content }: { content: SubPageContent }) => (
       <SectionLabel n="02" t="About this firm" />
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
         <div className="lg:col-span-7 space-y-6">
-          <Reveal>
-            <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight text-balance">
-              {content.about.title}
-            </h2>
-          </Reveal>
+          {!content.hiddenHeadings?.includes("about") && (
+            <Reveal>
+              <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight text-balance">
+                {content.about.title}
+              </h2>
+            </Reveal>
+          )}
           {content.about.paragraphs.map((p, i) => (
             <Reveal key={i} delay={0.12 + i * 0.08}>
               <p className="text-base md:text-lg opacity-70 leading-relaxed">
@@ -608,11 +612,13 @@ const StatsSection = ({ content }: { content: SubPageContent }) => {
       />
       <div className="container max-w-6xl relative">
         <SectionLabel n="10" t="By the numbers" />
-        <Reveal>
-          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
-            {content.stats.title}
-          </h2>
-        </Reveal>
+        {!content.hiddenHeadings?.includes("stats") && (
+          <Reveal>
+            <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+              {content.stats.title}
+            </h2>
+          </Reveal>
+        )}
         {content.stats.intro && (
           <Reveal delay={0.1}>
             <p className="max-w-3xl text-lg opacity-75 leading-relaxed mb-14">

@@ -9,6 +9,13 @@ export const kansasCitySeoSubPage: SubPageContent = {
   serviceSlug: "search-engine-optimization",
   cityDisplay: "Kansas City",
   stateDisplay: "MO",
+  hiddenHeadings: [
+    "stats",
+    "ctaTop",
+    "about",
+    "crossLinks",
+    "regionalLocations",
+  ],
   metaTitle: "SEO Services Kansas City — Rankings to Revenue",
   metaDescription:
     "Get expert SEO Services Kansas City that turn rankings into revenue. We boost local visibility, traffic & qualified leads. Free audit today.",

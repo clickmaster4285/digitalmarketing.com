@@ -13,14 +13,15 @@ export const stateRegions: Record<string, readonly string[]> = {
 
 export default function RegionalLocations({
   current,
+  hideHeading = current.hiddenHeadings?.includes("regionalLocations") ?? false,
 }: {
   current: LocationData;
+  /** Defaults to the location's own hiddenHeadings setting. */
+  hideHeading?: boolean;
 }) {
   const region = Object.entries(stateRegions).find(([, states]) =>
     states.includes(current.state),
   )?.[0];
-  const hideHeading =
-    current.hiddenHeadings?.includes("regionalLocations") ?? false;
   const states = region ? stateRegions[region] : [current.state];
   const relatedLocations = Array.from(
     new Map(
