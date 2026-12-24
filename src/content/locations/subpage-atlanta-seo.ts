@@ -88,6 +88,13 @@ export interface SubPageContent {
     intro: string;
     items: { icon: string; title: string; body: string }[];
   };
+  /** Optional areas-served block (only rendered when present). */
+  areas?: {
+    title: string;
+    items: string[];
+  };
+  /** Hides the headings above the cross-link lists at the bottom of the page. */
+  hideLinkHeadings?: boolean;
   faqs: SubPageFaq[];
   /** Optional custom FAQ section heading (defaults to "Frequently asked questions."). */
   faqsTitle?: string;

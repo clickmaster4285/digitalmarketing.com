@@ -9,13 +9,14 @@ export const huntsvilleSeoSubPage: SubPageContent = {
   serviceSlug: "search-engine-optimization",
   cityDisplay: "Huntsville",
   stateDisplay: "AL",
+  hideLinkHeadings: true,
   metaTitle: "SEO Services Huntsville | Drive More Local Leads",
   metaDescription:
     "Improve your online presence with SEO services in Huntsville designed to increase rankings, attract local customers, and generate consistent organic leads.",
   hero: {
     eyebrow: "Huntsville · SEO Services",
-    title: "SEO Services in Huntsville, AL",
-    titleHighlight: "That Drive Real Growth",
+    title: "SEO Services in Huntsville",
+    titleHighlight: "",
     paragraphs: [
       "Huntsville is one of the fastest-growing cities in Alabama, and that means one thing for local businesses: competition online is tighter than ever. Whether you run a law firm downtown, an auto repair shop off Memorial Parkway, or a growing e-commerce brand, showing up on Google when local customers search is no longer optional.",
       "That's where we come in. We offer SEO services in Huntsville built around one goal — helping your business get found by the people who are already looking for what you offer, right here in Huntsville and across North Alabama.",
@@ -26,7 +27,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
       "Serving downtown Huntsville, Memorial Parkway, and businesses across North Alabama.",
   },
   ctaTop: {
-    title: "Your Local SEO Partner in Huntsville",
+    title: "SEO Solutions Built Around Your Business",
     description:
       "We're not a nationwide agency running your account from a call center. We're a Huntsville SEO company that understands this market — the neighborhoods, the industries, the competition, and what actually makes Huntsville customers click and call.",
     description2:
@@ -35,7 +36,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     note: "",
   },
   about: {
-    title: "Work Directly With an Experienced SEO Expert in Huntsville",
+    title: "",
     paragraphs: [
       "Every client works directly with an experienced SEO expert in Huntsville, not a rotating account manager. We believe transparency, plain-English reporting, and honest timelines are what separate a real SEO partner from a vendor that just sends you a dashboard once a month.",
       "Businesses searching for a reliable SEO agency in Huntsville want a partner who treats their growth like it matters — that's exactly how we operate.",
@@ -82,7 +83,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   process: {
-    title: "Our Proven Process for SEO Services in Huntsville",
+    title: "Our SEO Process in Huntsville",
     intro:
       "We don't believe in \"set it and forget it\" SEO. Here's how we approach every project:",
     steps: [
@@ -113,7 +114,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   whyChoose: {
-    title: "Why Choose Us as Your Huntsville SEO Company",
+    title: "Why Choose Us as Your Huntsville SEO Company?",
     items: [
       {
         icon: "MapPin",
@@ -143,7 +144,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   results: {
-    title: "Case Studies — Example Results for Huntsville Businesses",
+    title: "",
     items: [
       {
         title: "Local Auto Repair Shop",
@@ -174,7 +175,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     note: "",
   },
   realResults: {
-    title: "Leads and Revenue — Not Just Rankings",
+    title: "",
     intro: "",
     items: [
       {
@@ -210,7 +211,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   industries: {
-    title: "Industries We Serve in Huntsville",
+    title: "Industries We Serve in Huntsville, AL",
     intro:
       "Every industry has different search behavior, and we tailor our approach accordingly. Some of the sectors we regularly work with include:",
     items: [
@@ -252,10 +253,46 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   tools: {
-    title: "",
+    title: "Smart SEO Tools for Huntsville Businesses",
     intro: "",
-    items: [],
+    items: [
+      {
+        icon: "Search",
+        title: "Google Search Console & Analytics",
+        body: "Shows how Google sees your site and how visitors behave once they land on it.",
+      },
+      {
+        icon: "KeySquare",
+        title: "SEMrush & Ahrefs",
+        body: "Keyword, competitor, and backlink research for your market.",
+      },
+      {
+        icon: "Bug",
+        title: "Screaming Frog",
+        body: "Crawls your website to find broken links, duplicate content, and indexing issues.",
+      },
+      {
+        icon: "Gauge",
+        title: "PageSpeed Insights",
+        body: "Measures page speed on mobile and desktop so we know what to fix.",
+      },
+      {
+        icon: "MapPin",
+        title: "Google Business Profile",
+        body: "Manages how your business appears in Google Search and Maps.",
+      },
+      {
+        icon: "LineChart",
+        title: "Rank Tracking & Looker Studio",
+        body: "Tracks rankings over time and turns the data into clear reports.",
+      },
+    ],
   },
+  areas: {
+    title: "Areas We Serve Around Huntsville, AL",
+    items: ["Downtown Huntsville", "Memorial Parkway", "North Alabama"],
+  },
+  faqsTitle: "Huntsville questions",
   faqs: [
     {
       question:
@@ -295,7 +332,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     },
   ],
   testimonials: {
-    title: "What Our Clients Say",
+    title: "Real clients. Real growth.",
     items: [
       {
         quote:
@@ -315,7 +352,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   ctaBottom: {
-    title: "Ready to Rank Higher in Huntsville?",
+    title: "Ready to Improve Your Search Visibility in Huntsville?",
     description:
       "If you're ready to stop losing customers to competitors who show up first on Google, let's talk. Our Huntsville SEO experts will review your current online presence and show you exactly where the opportunity is — no pressure, no jargon, just a clear plan.",
     cta: "Request Your Free SEO Consultation",

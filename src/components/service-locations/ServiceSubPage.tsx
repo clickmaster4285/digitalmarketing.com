@@ -107,8 +107,14 @@ const SubHero = ({
 
         <Reveal delay={0.16}>
           <h1 className="font-display text-5xl md:text-8xl font-bold leading-[0.95] tracking-tight max-w-5xl">
-            {content.hero.title} <br />
-            <span className="text-[#FF2E86]">{content.hero.titleHighlight}</span>
+            {content.hero.title}
+            {content.hero.titleHighlight && (
+              <>
+                {" "}
+                <br />
+                <span className="text-[#FF2E86]">{content.hero.titleHighlight}</span>
+              </>
+            )}
           </h1>
         </Reveal>
 
@@ -212,11 +218,13 @@ const About = ({ content }: { content: SubPageContent }) => (
       <SectionLabel n="02" t="About this firm" />
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
         <div className="lg:col-span-7 space-y-6">
-          <Reveal>
-            <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight text-balance">
-              {content.about.title}
-            </h2>
-          </Reveal>
+          {content.about.title && (
+            <Reveal>
+              <h2 className="font-display text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight text-balance">
+                {content.about.title}
+              </h2>
+            </Reveal>
+          )}
           {content.about.paragraphs.map((p, i) => (
             <Reveal key={i} delay={0.12 + i * 0.08}>
               <p className="text-base md:text-lg opacity-70 leading-relaxed">
@@ -401,9 +409,11 @@ const ResultsSection = ({ content }: { content: SubPageContent }) => (
     <div className="container max-w-6xl relative">
       <SectionLabel n="06" t="Illustrative results" />
       <Reveal>
-        <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
-          {content.results.title}
-        </h2>
+        {content.results.title && (
+          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+            {content.results.title}
+          </h2>
+        )}
         <IllustrativeResultsNotice className="mb-12" />
       </Reveal>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -453,18 +463,22 @@ const RealResultsSection = ({ content }: { content: SubPageContent }) => {
   <section className="relative bg-background text-foreground py-28">
     <div className="container max-w-6xl">
       <SectionLabel n="07" t="What you can expect" />
-      <div className="grid md:grid-cols-12 gap-8 items-end mb-12">
-        <Reveal className="md:col-span-8">
-          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
-            {content.realResults.title}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.12} className="md:col-span-4">
-          <p className="text-sm md:text-base opacity-70 leading-relaxed">
-            {content.realResults.intro}
-          </p>
-        </Reveal>
-      </div>
+      {(content.realResults.title || content.realResults.intro) && (
+        <div className="grid md:grid-cols-12 gap-8 items-end mb-12">
+          {content.realResults.title && (
+            <Reveal className="md:col-span-8">
+              <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
+                {content.realResults.title}
+              </h2>
+            </Reveal>
+          )}
+          <Reveal delay={0.12} className="md:col-span-4">
+            <p className="text-sm md:text-base opacity-70 leading-relaxed">
+              {content.realResults.intro}
+            </p>
+          </Reveal>
+        </div>
+      )}
       <div className="grid gap-6 md:grid-cols-2">
         {content.realResults.items.map((item, idx) => {
           const Icon = iconFor(item.icon);
@@ -593,6 +607,38 @@ const ToolsSection = ({ content }: { content: SubPageContent }) => {
       </div>
     </div>
   </section>
+  );
+};
+
+/* ---------------- Areas served (dark) ---------------- */
+
+const AreasSection = ({ content }: { content: SubPageContent }) => {
+  if (!content.areas) return null;
+  return (
+    <section className="relative bg-[#0a0a0a] text-white py-28 overflow-hidden">
+      <div
+        aria-hidden
+        className="absolute bottom-0 left-1/4 w-[500px] h-[400px] rounded-full bg-[#FF2E86]/10 blur-[160px] pointer-events-none"
+      />
+      <div className="container max-w-6xl relative">
+        <SectionLabel n="10" t="Areas we serve" />
+        <Reveal>
+          <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl">
+            {content.areas.title}
+          </h2>
+        </Reveal>
+        <div className="grid gap-4 md:grid-cols-3">
+          {content.areas.items.map((area, idx) => (
+            <Reveal key={area} delay={idx * 0.05}>
+              <div className="flex items-center gap-4 h-full rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 hover:border-[#FF2E86]/40 transition">
+                <MapPin className="w-5 h-5 text-[#FF2E86] shrink-0" />
+                <p className="font-display text-xl leading-snug">{area}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -815,6 +861,7 @@ export function ServiceSubPage({
         <RealResultsSection content={content} />
         <IndustriesSection content={content} />
         <ToolsSection content={content} />
+        <AreasSection content={content} />
         <TestimonialsSection content={content} />
         <FaqsSection content={content} />
         <CtaBottom content={content} />
