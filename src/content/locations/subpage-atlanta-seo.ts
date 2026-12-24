@@ -32,6 +32,14 @@ export interface SubPageContent {
   stateDisplay: string;
   metaTitle: string;
   metaDescription: string;
+  /** Section headings to hide on this page (section content still renders). */
+  hiddenHeadings?: (
+    | "stats"
+    | "ctaTop"
+    | "results"
+    | "crossLinks"
+    | "regionalLocations"
+  )[];
   hero: {
     eyebrow: string;
     title: string;

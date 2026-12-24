@@ -19,9 +19,11 @@ const cityHref = (serviceSlug: string, location: LocationData) =>
 export default function ServiceCityCrossLinks({
   serviceSlug,
   current,
+  hideHeadings = false,
 }: {
   serviceSlug: string;
   current: LocationData;
+  hideHeadings?: boolean;
 }) {
   if (!SERVICES_WITH_CITY_PAGES.includes(serviceSlug)) return null;
   const service = MAIN_SERVICES[serviceSlug];
@@ -51,6 +53,7 @@ export default function ServiceCityCrossLinks({
 
   const linkClass =
     "text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline";
+  const listClass = `${hideHeadings ? "" : "mt-6 "}flex flex-wrap gap-x-6 gap-y-3`;
 
   return (
     <section
@@ -59,10 +62,12 @@ export default function ServiceCityCrossLinks({
     >
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div>
-          <h2 className="font-display text-3xl font-semibold">
-            {service.name} in nearby cities
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {!hideHeadings && (
+            <h2 className="font-display text-3xl font-semibold">
+              {service.name} in nearby cities
+            </h2>
+          )}
+          <ul className={listClass}>
             {nearbyLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -81,10 +86,12 @@ export default function ServiceCityCrossLinks({
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-3xl font-semibold">
-            More services in {current.name}
-          </h2>
-          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {!hideHeadings && (
+            <h2 className="font-display text-3xl font-semibold">
+              More services in {current.name}
+            </h2>
+          )}
+          <ul className={listClass}>
             {otherServices.map((other) => (
               <li key={other.slug}>
                 <Link href={cityHref(other.slug, current)} className={linkClass}>

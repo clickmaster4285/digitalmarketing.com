@@ -12,10 +12,17 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
   metaTitle: "SEO Services Jacksonville — Trusted Business Experts",
   metaDescription:
     "Partner with a leading provider of SEO Services Jacksonville. 10+ years, 3,500+ clients & transparent strategies that drive real growth.",
+  hiddenHeadings: [
+    "stats",
+    "ctaTop",
+    "results",
+    "crossLinks",
+    "regionalLocations",
+  ],
   hero: {
     eyebrow: "Jacksonville · SEO Services",
-    title: "SEO Services Jacksonville",
-    titleHighlight: "Grow Your Business With SEO",
+    title: "SEO Services in Jacksonville",
+    titleHighlight: "",
     paragraphs: [
       "A results-driven seo services jacksonville program built to turn Google searches into real customers.",
       "Your customers in Jacksonville are searching Google right now — the question is whether they're finding you or a competitor down the street. Our seo services jacksonville programs are built to close that gap, combining local visibility, technical fixes, and content that actually converts. As a dedicated jacksonville seo company, we shape every strategy around your business, not a copy-paste template.",
@@ -291,9 +298,9 @@ stats: {
         "Yes. While we have deep experience with the Jacksonville market, we also work with businesses across Florida and the broader U.S., using the same data-driven process adapted to each local market.",
     },
   ],
-  faqsTitle: "Frequently Asked Questions About Jacksonville SEO",
+  faqsTitle: "Jacksonville questions",
   ctaBottom: {
-    title: "Get Started With SEO Services Jacksonville Businesses Trust",
+    title: "Get Started With SEO Services in Jacksonville",
     description:
       "Take the first step toward better rankings with a free jacksonville seo agency audit. Ready to stop losing customers to competitors who show up first on Google? Partner with a jacksonville seo agency that shows you exactly what's holding your rankings back — and how we'll fix it.",
     cta: "Claim Your Free Jacksonville SEO Audit",
