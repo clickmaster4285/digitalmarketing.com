@@ -32,6 +32,11 @@ export interface SubPageContent {
   stateDisplay: string;
   metaTitle: string;
   metaDescription: string;
+  /**
+   * Render only the hero from this content: the rest of the page is built in
+   * the ERP visual editor. Also drops the headings of the city link lists.
+   */
+  heroOnly?: boolean;
   hero: {
     eyebrow: string;
     title: string;

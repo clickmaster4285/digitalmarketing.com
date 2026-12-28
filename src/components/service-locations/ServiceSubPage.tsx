@@ -107,8 +107,14 @@ const SubHero = ({
 
         <Reveal delay={0.16}>
           <h1 className="font-display text-5xl md:text-8xl font-bold leading-[0.95] tracking-tight max-w-5xl">
-            {content.hero.title} <br />
-            <span className="text-[#FF2E86]">{content.hero.titleHighlight}</span>
+            {content.hero.title}
+            {content.hero.titleHighlight && (
+              <>
+                {" "}
+                <br />
+                <span className="text-[#FF2E86]">{content.hero.titleHighlight}</span>
+              </>
+            )}
           </h1>
         </Reveal>
 
@@ -805,19 +811,23 @@ export function ServiceSubPage({
     <div className="theme-light w-full overflow-x-clip bg-background text-foreground">
       <main>
         <SubHero service={service} content={content} />
-        {content.stats && <StatsSection content={content} />}
-        <CtaTop content={content} />
-        <About content={content} />
-        <ServicesSection content={content} />
-        <ProcessSection content={content} />
-        <WhySection content={content} />
-        <ResultsSection content={content} />
-        <RealResultsSection content={content} />
-        <IndustriesSection content={content} />
-        <ToolsSection content={content} />
-        <TestimonialsSection content={content} />
-        <FaqsSection content={content} />
-        <CtaBottom content={content} />
+        {!content.heroOnly && (
+          <>
+            {content.stats && <StatsSection content={content} />}
+            <CtaTop content={content} />
+            <About content={content} />
+            <ServicesSection content={content} />
+            <ProcessSection content={content} />
+            <WhySection content={content} />
+            <ResultsSection content={content} />
+            <RealResultsSection content={content} />
+            <IndustriesSection content={content} />
+            <ToolsSection content={content} />
+            <TestimonialsSection content={content} />
+            <FaqsSection content={content} />
+            <CtaBottom content={content} />
+          </>
+        )}
       </main>
     </div>
   );
