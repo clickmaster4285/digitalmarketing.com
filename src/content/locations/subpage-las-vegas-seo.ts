@@ -12,10 +12,12 @@ export const lasVegasSeoSubPage: SubPageContent = {
   metaTitle: "SEO Services Las Vegas — Grow Rankings, Leads & Revenue",
   metaDescription:
     "Get expert SEO services Las Vegas businesses trust. Improve local visibility, rankings, traffic, leads, and revenue with a free Las Vegas SEO audit.",
+  // The sections below the hero were replaced in the ERP visual editor.
+  heroOnly: true,
   hero: {
     eyebrow: "Las Vegas · SEO Services",
-    title: "SEO Services Las Vegas",
-    titleHighlight: "Grow Your Business With SEO",
+    title: "SEO Services in Las Vegas",
+    titleHighlight: "",
     paragraphs: [
       "Your customers in Las Vegas are searching Google right now — the question is whether they're finding you or a competitor down the Strip. Our seo services las vegas programs are built to close that gap, combining local visibility, technical fixes, and content that actually converts. As a dedicated las vegas seo company, we shape every strategy around your business, not a copy-paste template.",
     ],
