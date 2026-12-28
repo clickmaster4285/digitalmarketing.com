@@ -32,6 +32,8 @@ export interface SubPageContent {
   stateDisplay: string;
   metaTitle: string;
   metaDescription: string;
+  /** Drop every section/card heading below the hero (content still renders). */
+  hideHeadings?: boolean;
   hero: {
     eyebrow: string;
     title: string;

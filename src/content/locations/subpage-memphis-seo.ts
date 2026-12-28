@@ -12,6 +12,9 @@ export const memphisSeoSubPage: SubPageContent = {
   metaTitle: "Memphis SEO Company That Drives More Customers",
   metaDescription:
     "Improve your Memphis business visibility with proven SEO strategies built to increase rankings, organic traffic, leads, and customer growth.",
+  // The visible sections and headings of this page come from its ERP page
+  // edits; the original headings below must not stay in the HTML.
+  hideHeadings: true,
   hero: {
     eyebrow: "Memphis · SEO Services",
     title: "Memphis SEO Services",
