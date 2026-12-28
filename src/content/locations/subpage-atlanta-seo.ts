@@ -32,6 +32,11 @@ export interface SubPageContent {
   stateDisplay: string;
   metaTitle: string;
   metaDescription: string;
+  /**
+   * Drop every heading below the hero from the HTML (section content still
+   * renders). For pages whose visible sections are built in the ERP editor.
+   */
+  hideSectionHeadings?: boolean;
   hero: {
     eyebrow: string;
     title: string;

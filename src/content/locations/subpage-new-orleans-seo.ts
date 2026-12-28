@@ -12,10 +12,13 @@ export const newOrleansSeoSubPage: SubPageContent = {
   metaTitle: "SEO Services New Orleans | Built for Real Business Growth",
   metaDescription:
     "Get Started With SEO Services New Orleans Businesses Trust. Stop losing customers to competitors who show up first on Google — get a real plan to fix it.",
+  // The visible sections come from the ERP editor, which hides the ones below
+  // by position: keep the sections, drop only their headings.
+  hideSectionHeadings: true,
   hero: {
     eyebrow: "New Orleans · SEO Services",
-    title: "New Orleans SEO Services",
-    titleHighlight: "Built for Real Business Growth",
+    title: "SEO Services in",
+    titleHighlight: "New Orleans",
     paragraphs: [
       "Your customers are already searching Google — the question is whether they're finding you or the business down the street. Our seo services new orleans program is built to close that gap, combining local visibility, technical fixes, and content that actually converts. As a hands-on new orleans seo company, we don't run the same playbook for every client — every strategy starts with your business, your neighborhood, and your competitors.",
     ],
