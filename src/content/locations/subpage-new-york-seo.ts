@@ -9,6 +9,15 @@ export const newYorkSeoSubPage: SubPageContent = {
   serviceSlug: "search-engine-optimization",
   cityDisplay: "New York",
   stateDisplay: "NY",
+  hiddenHeadings: [
+    "ctaTop",
+    "about",
+    "results",
+    "realResults",
+    "tools",
+    "crossLinks",
+    "regionalLocations",
+  ],
   metaTitle: "SEO Company New York | Grow Organic Traffic Fast",
   metaDescription:
     "A hands-on New York SEO agency combining technical fixes, local visibility & converting content. See ranking movement in 90–120 days.",

@@ -250,8 +250,15 @@ export default async function Page({ params }: Params) {
         <ServiceSubPage service={svc} content={subPage} />
         {subPageLocation && (
           <>
-            <ServiceCityCrossLinks serviceSlug={svc.slug} current={subPageLocation} />
-            <RegionalLocations current={subPageLocation} />
+            <ServiceCityCrossLinks
+              serviceSlug={svc.slug}
+              current={subPageLocation}
+              hideHeadings={subPage.hiddenHeadings?.includes("crossLinks")}
+            />
+            <RegionalLocations
+              current={subPageLocation}
+              hideHeading={subPage.hiddenHeadings?.includes("regionalLocations")}
+            />
           </>
         )}
       </>
