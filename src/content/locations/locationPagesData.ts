@@ -1937,14 +1937,14 @@ export const locations: LocationData[] = [
   {
     slug: "digital-marketing-agency-denver",
     name: "Denver",
-    state: "OH",
+    state: "CO",
     metaTitle: "Top Digital Marketing Agency Denver - Clickmasters",
     metaDescription:
       "Top-rated digital marketing agency in Denver offering SEO, PPC, social media & web design services. Elevate your strategy—request a free quote now!",
     hero: {
-      heading: "Digital Marketing Agency in Denver, Ohio",
+      heading: "Digital Marketing Agency in Denver, Colorado",
       subheading:
-        "Looking for a trusted digital marketing agency in Denver, Ohio that can help your business get more leads, more calls, and better online visibility? We help local businesses grow through SEO, local SEO, Google Ads, social media marketing, content marketing, website optimization, and conversion-focused digital strategies.",
+        "Looking for a trusted digital marketing agency in Denver, Colorado that can help your business get more leads, more calls, and better online visibility? We help local businesses grow through SEO, local SEO, Google Ads, social media marketing, content marketing, website optimization, and conversion-focused digital strategies.",
       ctaText: "Request a Free Quote",
       ctaLink: "/contact",
     },
@@ -2187,9 +2187,9 @@ export const locations: LocationData[] = [
     },
     faqs: [
       {
-        question: "What does a digital marketing agency in Denver, Ohio do?",
+        question: "What does a digital marketing agency in Denver, Colorado do?",
         answer:
-          "A digital marketing agency in Denver, Ohio helps businesses grow online through SEO, local SEO, Google Ads, social media marketing, content marketing, website optimization, and lead generation strategies.",
+          "A digital marketing agency in Denver, Colorado helps businesses grow online through SEO, local SEO, Google Ads, social media marketing, content marketing, website optimization, and lead generation strategies.",
       },
       {
         question: "Why should I hire a digital marketing agency for my local business?",
@@ -2197,7 +2197,7 @@ export const locations: LocationData[] = [
           "Hiring a digital marketing agency helps your business appear in search results, attract local customers, build trust, and generate more leads from Google, Google Maps, social media, and paid ads.",
       },
       {
-        question: "Do you provide SEO services in Denver, Ohio?",
+        question: "Do you provide SEO services in Denver, Colorado?",
         answer:
           "Yes. We provide SEO services including keyword research, on-page SEO, technical SEO, local SEO, service page optimization, content improvement, and monthly SEO reporting.",
       },

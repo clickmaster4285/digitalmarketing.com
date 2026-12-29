@@ -17,6 +17,7 @@ import ServicesPage from "@/components/services/ServicesPage";
 import { SeoServicesUsaContent } from "@/content/services/SeoServicesUsa";
 import { getServiceContent } from "@/content/services/serviceContentRegistry";
 import { getSubPageBySlug } from "@/content/locations/subPageRegistry";
+import { withSeoCityOverrides } from "@/content/locations/seoCityOverrides";
 import {
   getMainService,
   getLocationByCitySlug,
@@ -334,7 +335,11 @@ export default async function Page({ params }: Params) {
       <JsonLd json={JSON.stringify(jsonLd)} />
       <ServiceCityPage
         service={svc}
-        location={location}
+        location={
+          svc.slug === "search-engine-optimization"
+            ? withSeoCityOverrides(location)
+            : location
+        }
         otherCities={otherCities}
         cityCount={cityCount}
       />
