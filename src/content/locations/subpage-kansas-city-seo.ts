@@ -17,7 +17,7 @@ export const kansasCitySeoSubPage: SubPageContent = {
     title: "SEO Services in Kansas City",
     titleHighlight: "From Rankings to Revenue",
     paragraphs: [
-      "Your customers in Kansas City are already searching Google — the question is whether they're finding you or a competitor across town. Our seo services kansas city programs are built to close that gap, combining local visibility, technical fixes, and content that actually converts into calls and leads.",
+      "Your customers in Kansas City are already searching Google — the question is whether they're finding you or a competitor across town. Our Kansas City SEO programs are built to close that gap, combining local visibility, technical fixes, and content that actually converts into calls and leads.",
     ],
     ctaPrimary: "Get Your Free Kansas City SEO Audit",
     ctaSecondary: "Talk to an SEO Expert",
@@ -28,7 +28,7 @@ export const kansasCitySeoSubPage: SubPageContent = {
     description:
       "Search engine optimization is the process of improving how easily your business is found on Google — through better site structure, stronger content, faster load times, and a well-optimized Google Business Profile.",
     description2:
-      "As a kansas city seo company, we build every strategy around your industry, your competitors, and how people across the KC metro actually search — not a copy-paste national template. And as a trusted kansas city seo agency, we measure success the way you do: in calls, leads, and revenue, not just rankings on a screenshot.",
+      "As a Kansas City SEO company, we build every strategy around your industry, your competitors, and how people across the KC metro actually search — not a copy-paste national template. And as a trusted Kansas City SEO agency, we measure success the way you do: in calls, leads, and revenue, not just rankings on a screenshot.",
     cta: "Get Your Free Kansas City SEO Audit",
     note: "",
   },
@@ -39,7 +39,7 @@ export const kansasCitySeoSubPage: SubPageContent = {
       {
         icon: "MapPin",
         title: "Local SEO",
-        body: "As a kansas city local seo company, we optimize your Google Business Profile, build accurate local citations, and manage reviews so your business shows up in the map pack when nearby customers search.",
+        body: "As a local SEO company in Kansas City, we optimize your Google Business Profile, build accurate local citations, and manage reviews so your business shows up in the map pack when nearby customers search.",
       },
       {
         icon: "Gauge",
@@ -64,7 +64,7 @@ export const kansasCitySeoSubPage: SubPageContent = {
       {
         icon: "Radar",
         title: "Link Building",
-        body: "Through seo backlink services kansas city, we earn backlinks and citations from relevant, trustworthy sources — building authority that holds up over time.",
+        body: "Through our SEO backlink services in Kansas City, we earn backlinks and citations from relevant, trustworthy sources — building authority that holds up over time.",
       },
       {
         icon: "Eye",
@@ -74,18 +74,18 @@ export const kansasCitySeoSubPage: SubPageContent = {
       {
         icon: "ShoppingCart",
         title: "Ecommerce & B2B SEO",
-        body: "As a full service seo agency kansas city businesses rely on, we handle e-commerce seo services in kansas city for online catalogs, plus specialized strategy for b2b seo agency kansas city metro clients with longer sales cycles.",
+        body: "As a full-service SEO agency Kansas City businesses rely on, we handle e-commerce SEO for online catalogs, plus specialized strategy for B2B clients across the Kansas City metro with longer sales cycles.",
       },
     ],
   },
   about: {
     title: "Local SEO Kansas City — Get Found by Nearby Customers",
     paragraphs: [
-      "Local SEO matters because most Kansas City searches are decided before someone ever visits your website — right there in the map pack. Our local seo services in kansas city cover Google Business Profile management, local citations, NAP consistency, reviews, and location-based content. For businesses with multiple locations, we manage each profile individually while keeping brand messaging and citation data consistent across every listing.",
+      "Local SEO matters because most Kansas City searches are decided before someone ever visits your website — right there in the map pack. Our local SEO services in Kansas City cover Google Business Profile management, local citations, NAP consistency, reviews, and location-based content. For businesses with multiple locations, we manage each profile individually while keeping brand messaging and citation data consistent across every listing.",
     ],
     workWithTitle: "What Kansas City Businesses Gain From SEO Services",
     workWith: [
-      "Stronger rankings for kansas city seo and related terms within the first few months",
+      "Stronger rankings for Kansas City searches and related terms within the first few months",
       "Growing visibility across the local map pack",
       "More qualified organic traffic, not just higher volume",
       "More calls and form submissions coming directly from search",
@@ -142,12 +142,12 @@ export const kansasCitySeoSubPage: SubPageContent = {
       {
         icon: "Wrench",
         title: "Contractors & Home Services",
-        body: "Our contractor seo kansas city work targets urgent, service-based searches that turn into booked jobs.",
+        body: "Our contractor SEO work in Kansas City targets urgent, service-based searches that turn into booked jobs.",
       },
       {
         icon: "Home",
         title: "Real Estate",
-        body: "Through real estate seo services kansas city, we build hyper-local content and listing pages around specific KC neighborhoods.",
+        body: "Through our real estate SEO services in Kansas City, we build hyper-local content and listing pages around specific KC neighborhoods.",
       },
       {
         icon: "Stethoscope",
@@ -167,11 +167,12 @@ export const kansasCitySeoSubPage: SubPageContent = {
       {
         icon: "Briefcase",
         title: "Small & Local Businesses",
-        body: "Budget-conscious affordable seo services company kansas city built for real, trackable growth.",
+        body: "Affordable, budget-conscious SEO services in Kansas City built for real, trackable growth.",
       },
     ],
   },
   whyChoose: {
+    label: "Why Kansas City businesses choose us",
     title: "Why We're a Trusted Kansas City SEO Company",
     items: [
       {
@@ -182,7 +183,7 @@ export const kansasCitySeoSubPage: SubPageContent = {
       {
         icon: "UserPlus",
         title: "Dedicated SEO Consultant",
-        body: "A dedicated seo consultant kansas city on your account, not a rotating manager",
+        body: "A dedicated Kansas City SEO consultant on your account, not a rotating manager",
       },
       {
         icon: "Eye",
@@ -287,7 +288,7 @@ export const kansasCitySeoSubPage: SubPageContent = {
   ctaBottom: {
     title: "Ready for Real Results? Let's Talk Kansas City SEO",
     description:
-      "Ready to stop losing customers to competitors who show up first on Google? Partner with a kansas city seo company that shows you exactly what's holding your rankings back — and how we'll fix it.",
+      "Ready to stop losing customers to competitors who show up first on Google? Partner with a Kansas City SEO company that shows you exactly what's holding your rankings back — and how we'll fix it.",
     cta: "Claim Your Free Kansas City SEO Audit",
   },
 };

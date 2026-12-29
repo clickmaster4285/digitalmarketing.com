@@ -113,6 +113,7 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   whyChoose: {
+    label: "Why Huntsville businesses choose us",
     title: "Why Choose Us as Your Huntsville SEO Company",
     items: [
       {
@@ -232,17 +233,17 @@ export const huntsvilleSeoSubPage: SubPageContent = {
       {
         icon: "Stethoscope",
         title: "Healthcare & Dental Practices",
-        body: "",
+        body: "Our Huntsville healthcare and dental SEO services help practices show up in local searches and build the trust patients look for before booking.",
       },
       {
         icon: "Wrench",
         title: "Home Services & Contractors",
-        body: "",
+        body: "Our Huntsville home services SEO helps contractors rank for urgent, service-based searches and turn them into calls and booked jobs.",
       },
       {
         icon: "ShoppingCart",
         title: "E-commerce & Retail Brands",
-        body: "",
+        body: "Our Huntsville e-commerce SEO services improve product and category pages so shoppers can find what you sell, online and in store.",
       },
       {
         icon: "MessageSquare",
@@ -252,9 +253,41 @@ export const huntsvilleSeoSubPage: SubPageContent = {
     ],
   },
   tools: {
-    title: "",
-    intro: "",
-    items: [],
+    title: "Tools We Use for Huntsville SEO",
+    intro:
+      "Good decisions start with good data. These are the tools we use to see where your site stands and what to work on next.",
+    items: [
+      {
+        icon: "LineChart",
+        title: "Google Analytics",
+        body: "Shows how visitors behave once they land on your site, and which pages turn them into leads.",
+      },
+      {
+        icon: "Search",
+        title: "Google Search Console",
+        body: "Shows how Google crawls and indexes your site, plus the searches that bring people to your pages.",
+      },
+      {
+        icon: "MapPin",
+        title: "Google Business Profile",
+        body: "The foundation of local SEO — we use it to manage and improve how you appear on Google Maps.",
+      },
+      {
+        icon: "KeySquare",
+        title: "Keyword Research Platforms",
+        body: "Help us understand real search demand, competition, and intent behind the terms your customers use.",
+      },
+      {
+        icon: "Bug",
+        title: "Technical SEO Crawlers",
+        body: "Catch broken links, duplicate content, and indexing issues that quietly hold rankings back.",
+      },
+      {
+        icon: "Gauge",
+        title: "Website Performance Tools",
+        body: "Test page speed and Core Web Vitals so we can fix what slows your visitors down.",
+      },
+    ],
   },
   faqs: [
     {
