@@ -70,6 +70,8 @@ export interface SubPageContent {
     steps: { title: string; body: string }[];
   };
   whyChoose: {
+    /** Optional small label above the heading (defaults to the Atlanta label). */
+    label?: string;
     title: string;
     items: { icon: string; title: string; body: string }[];
   };
@@ -89,6 +91,8 @@ export interface SubPageContent {
     items: { icon: string; title: string; body: string }[];
   };
   tools?: {
+    /** Optional small label above the heading (defaults to "Tools platform"). */
+    label?: string;
     title: string;
     intro: string;
     items: { icon: string; title: string; body: string }[];

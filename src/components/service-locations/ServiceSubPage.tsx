@@ -361,7 +361,10 @@ const ProcessSection = ({ content }: { content: SubPageContent }) => (
 const WhySection = ({ content }: { content: SubPageContent }) => (
   <section className="relative bg-background text-foreground py-28">
     <div className="container max-w-6xl">
-      <SectionLabel n="05" t="Why Atlanta businesses choose us" />
+      <SectionLabel
+        n="05"
+        t={content.whyChoose.label ?? "Why Atlanta businesses choose us"}
+      />
       <Reveal>
         <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl text-balance">
           {content.whyChoose.title}
@@ -566,7 +569,7 @@ const ToolsSection = ({ content }: { content: SubPageContent }) => {
   return (
   <section className="relative bg-background text-foreground py-28">
     <div className="container max-w-6xl">
-      <SectionLabel n="09" t="Tools platform" />
+      <SectionLabel n="09" t={content.tools.label ?? "Tools platform"} />
       <div className="grid md:grid-cols-12 gap-8 items-end mb-12">
         <Reveal className="md:col-span-8">
           <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight max-w-3xl">
