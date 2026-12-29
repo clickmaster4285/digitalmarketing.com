@@ -135,6 +135,7 @@ export const newYorkSeoSubPage: SubPageContent = {
     ],
   },
   whyChoose: {
+    label: "Why New York businesses choose us",
     title: "Why Choose Our New York SEO Agency",
     items: [
       {

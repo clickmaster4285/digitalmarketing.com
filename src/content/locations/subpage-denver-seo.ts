@@ -133,6 +133,7 @@ export const denverSeoSubPage: SubPageContent = {
     ],
   },
   whyChoose: {
+    label: "Why Denver businesses choose us",
     title: "Why Choose Our Denver SEO Company?",
     items: [
       {

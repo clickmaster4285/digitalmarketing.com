@@ -151,7 +151,7 @@ const locations: { name: string; desc: string; icon: any; href: string }[] = [
   { name: "Chicago", desc: "Digital marketing in Chicago, IL", icon: MapPin, href: "/locations/digital-marketing-agency-chicago" },
   { name: "Cleveland", desc: "Digital marketing in Cleveland, OH", icon: MapPin, href: "/locations/digital-marketing-agency-cleveland" },
   { name: "Dallas", desc: "Digital marketing in Dallas, TX", icon: MapPin, href: "/locations/digital-marketing-agency-dallas" },
-  { name: "Denver", desc: "Digital marketing in Denver, OH", icon: MapPin, href: "/locations/digital-marketing-agency-denver" },
+  { name: "Denver", desc: "Digital marketing in Denver, CO", icon: MapPin, href: "/locations/digital-marketing-agency-denver" },
   { name: "Houston", desc: "Digital marketing in Houston, TX", icon: MapPin, href: "/locations/digital-marketing-agency-houston" },
   { name: "Huntsville", desc: "Digital marketing in Huntsville, AL", icon: MapPin, href: "/locations/digital-marketing-agency-huntsville" },
   { name: "Indianapolis", desc: "Digital marketing in Indianapolis, IN", icon: MapPin, href: "/locations/digital-marketing-agency-indianapolis" },

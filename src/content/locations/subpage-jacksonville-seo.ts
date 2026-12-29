@@ -17,8 +17,8 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
     title: "SEO Services Jacksonville",
     titleHighlight: "Grow Your Business With SEO",
     paragraphs: [
-      "A results-driven seo services jacksonville program built to turn Google searches into real customers.",
-      "Your customers in Jacksonville are searching Google right now — the question is whether they're finding you or a competitor down the street. Our seo services jacksonville programs are built to close that gap, combining local visibility, technical fixes, and content that actually converts. As a dedicated jacksonville seo company, we shape every strategy around your business, not a copy-paste template.",
+      "A results-driven Jacksonville SEO program built to turn Google searches into real customers.",
+      "Your customers in Jacksonville are searching Google right now — the question is whether they're finding you or a competitor down the street. Our SEO services in Jacksonville are built to close that gap, combining local visibility, technical fixes, and content that actually converts. As a dedicated Jacksonville SEO company, we shape every strategy around your business, not a copy-paste template.",
     ],
     ctaPrimary: "Get Your Free Jacksonville SEO Audit",
     ctaSecondary: "Talk to an SEO Expert",
@@ -27,9 +27,9 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
   ctaTop: {
     title: "Jacksonville SEO Services That Drive Real Business Growth",
     description:
-      "How our jacksonville seo agency builds strategy around your specific market instead of a generic template.",
+      "How our Jacksonville SEO agency builds strategy around your specific market instead of a generic template.",
     description2:
-      "Jacksonville is a large, spread-out market — Downtown, Riverside, San Marco, Mandarin, Southside, Arlington, and the Beaches all have different customers and different competition. A generic national SEO plan doesn't account for that. As a jacksonville seo agency, we build strategy around how people search across these areas, who you're actually competing against, and what it takes to turn that visibility into real leads — not just higher traffic numbers. We're built on one straightforward idea: SEO should be measurable and honest, not vague reports and empty promises. Every strategy we run as a seo company jacksonville businesses trust starts with real research into your industry, your competitors, and your customers — not a template reused across every city we work in.",
+      "Jacksonville is a large, spread-out market — Downtown, Riverside, San Marco, Mandarin, Southside, Arlington, and the Beaches all have different customers and different competition. A generic national SEO plan doesn't account for that. As a Jacksonville SEO agency, we build strategy around how people search across these areas, who you're actually competing against, and what it takes to turn that visibility into real leads — not just higher traffic numbers. We're built on one straightforward idea: SEO should be measurable and honest, not vague reports and empty promises. Every strategy we run as an SEO company Jacksonville businesses trust starts with real research into your industry, your competitors, and your customers — not a template reused across every city we work in.",
     cta: "Get Your Free Jacksonville SEO Audit",
     note: "",
   },
@@ -37,12 +37,12 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
     title: "Local SEO for Jacksonville Businesses",
     paragraphs: [
       "Local SEO matters because most Jacksonville searches are decided before someone ever visits your website — right there in the map pack. We focus on Google Maps visibility, local citations, NAP consistency, and location-based content built around how people search in specific neighborhoods, not just the city as a whole. Reviews play a bigger role here too — the more consistent, recent reviews your business has, the stronger your local trust signals become.",
-      "The kind of measurable growth our seo jacksonville clients typically see.",
-      "What sets our jacksonville seo company apart from other local agencies.",
+      "The kind of measurable growth our Jacksonville SEO clients typically see.",
+      "What sets our Jacksonville SEO company apart from other local agencies.",
     ],
     workWithTitle: "SEO Results Jacksonville Businesses Can Expect",
     workWith: [
-      "Stronger rankings for seo jacksonville and related terms within the first few months",
+      "Stronger rankings for Jacksonville searches and related terms within the first few months",
       "Growing visibility across the local map pack",
       "More qualified organic traffic, not just higher volume",
       "More calls and form submissions coming directly from search",
@@ -53,12 +53,12 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
   services: {
     title: "Our SEO Services in Jacksonville",
     intro:
-      "A full breakdown of what our jacksonville seo services actually include.",
+      "A full breakdown of what our Jacksonville SEO services actually include.",
     items: [
       {
         icon: "MapPin",
         title: "Local SEO",
-        body: "Google Business Profile, citations, and reviews built for jacksonville local seo visibility. As a jacksonville local seo company, we optimize your Google Business Profile, build accurate citations, and manage reviews so your business shows up in the map pack when nearby customers search.",
+        body: "Google Business Profile, citations, and reviews built for local visibility in Jacksonville. As a local SEO company in Jacksonville, we optimize your Google Business Profile, build accurate citations, and manage reviews so your business shows up in the map pack when nearby customers search.",
       },
       {
         icon: "Gauge",
@@ -68,7 +68,7 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
       {
         icon: "Search",
         title: "On-Page SEO",
-        body: "Optimizing titles, headings, and content to match real seo jacksonville search terms. Titles, headings, meta descriptions, and internal links are all optimized around real keyword research, so your pages match exactly what your customers are typing into Google.",
+        body: "Optimizing titles, headings, and content to match real Jacksonville search terms. Titles, headings, meta descriptions, and internal links are all optimized around real keyword research, so your pages match exactly what your customers are typing into Google.",
       },
       {
         icon: "Target",
@@ -99,7 +99,7 @@ export const jacksonvilleSeoSubPage: SubPageContent = {
   },
 process: {
     title: "How Our Jacksonville SEO Strategy Works",
-    intro: "The step-by-step process behind every seo company jacksonville engagement.",
+    intro: "The step-by-step process behind every Jacksonville SEO engagement.",
     steps: [
       {
         title: "SEO Audit",
@@ -136,6 +136,7 @@ process: {
     ],
   },
   whyChoose: {
+    label: "Why Jacksonville businesses choose us",
     title: "Why Choose Our Jacksonville SEO Company",
     items: [
       {
@@ -146,7 +147,7 @@ process: {
       {
         icon: "UserPlus",
         title: "Dedicated SEO Consultant",
-        body: "A dedicated seo consultant jacksonville on your account, not a rotating manager",
+        body: "A dedicated Jacksonville SEO consultant on your account, not a rotating manager",
       },
       {
         icon: "Eye",
@@ -173,7 +174,7 @@ process: {
 industries: {
     title: "SEO Services for Jacksonville Businesses by Industry",
     intro:
-      "How our jacksonville seo services adapt to different industries and customer behavior.",
+      "How our Jacksonville SEO services adapt to different industries and customer behavior.",
     items: [
       {
         icon: "Briefcase",
@@ -244,12 +245,12 @@ industries: {
       },
     ],
     note:
-      "Example Jacksonville-area scenarios showing the kind of results our seo services jacksonville work aims for. (Results vary by industry, competition, and starting point.)",
+      "Example Jacksonville-area scenarios showing the kind of results our Jacksonville SEO work aims for. (Results vary by industry, competition, and starting point.)",
   },
 stats: {
     title: "How Much Do SEO Services Cost in Jacksonville?",
     intro:
-      "What actually determines seo jacksonville fl pricing for your business. There's no single flat rate for SEO — cost depends on your website's current condition, your industry, your competition, and your goals. We offer flexible plans that scale from small business budgets to full ongoing programs. A free audit gets you an honest, specific estimate — no inflated packages, no guesswork.",
+      "What actually determines SEO pricing in Jacksonville, FL for your business. There's no single flat rate for SEO — cost depends on your website's current condition, your industry, your competition, and your goals. We offer flexible plans that scale from small business budgets to full ongoing programs. A free audit gets you an honest, specific estimate — no inflated packages, no guesswork.",
     items: [],
   },
   faqs: [
@@ -295,7 +296,7 @@ stats: {
   ctaBottom: {
     title: "Get Started With SEO Services Jacksonville Businesses Trust",
     description:
-      "Take the first step toward better rankings with a free jacksonville seo agency audit. Ready to stop losing customers to competitors who show up first on Google? Partner with a jacksonville seo agency that shows you exactly what's holding your rankings back — and how we'll fix it.",
+      "Take the first step toward better rankings with a free Jacksonville SEO audit. Ready to stop losing customers to competitors who show up first on Google? Partner with a Jacksonville SEO agency that shows you exactly what's holding your rankings back — and how we'll fix it.",
     cta: "Claim Your Free Jacksonville SEO Audit",
   },
 };
