@@ -1,6 +1,10 @@
 // src/content/locations/subpage-new-york-seo.ts
 // Content for the /search-engine-optimization/locations/seo-services-new-york
-// sub page. Every string below is the exact copy provided for this page.
+// sub page.
+//
+// The ERP visual editor also has published edits for this URL, and they target
+// elements by position. Keep the number and order of sections, paragraphs and
+// cards unchanged, or those edits will land on the wrong elements.
 
 import type { SubPageContent } from "./subpage-atlanta-seo";
 
@@ -14,10 +18,10 @@ export const newYorkSeoSubPage: SubPageContent = {
     "A hands-on New York SEO agency combining technical fixes, local visibility & converting content. See ranking movement in 90–120 days.",
   hero: {
     eyebrow: "New York · SEO Services",
-    title: "SEO Services New York",
+    title: "SEO Services in New York",
     titleHighlight: "Rank Higher, Get Found, Grow Faster",
     paragraphs: [
-      "Your customers in New York are searching Google right now — the question is whether they're finding you or a competitor across town. As a hands-on seo agency new york businesses trust, our seo services new york programs combine technical fixes, local visibility, and content that actually converts, so you show up exactly when it matters.",
+      "Your customers in New York are searching Google right now — the question is whether they're finding you or a competitor across town. We're a hands-on SEO agency in New York, and our programs combine technical fixes, local visibility, and content that actually converts, so you show up exactly when it matters.",
     ],
     ctaPrimary: "Get Your Free New York SEO Audit",
     ctaSecondary: "Talk to an SEO Expert",
@@ -26,7 +30,7 @@ export const newYorkSeoSubPage: SubPageContent = {
   stats: {
     title: "Trusted by Businesses That Want Real Growth",
     intro:
-      "Real numbers behind our seo services new york track record. We're a new york seo company trusted by businesses across Manhattan, Brooklyn, and Queens, backed by real client reviews and transparent monthly reporting — not vanity metrics.",
+      "Real numbers behind our SEO track record. We're a trusted New York SEO company serving businesses across Manhattan, Brooklyn, and Queens. Our work is backed by real client reviews and transparent monthly reporting — not vanity metrics.",
     items: [
       { value: "3,500+", label: "Clients served nationwide" },
       { value: "10+", label: "Years of hands-on SEO experience" },
@@ -38,27 +42,26 @@ export const newYorkSeoSubPage: SubPageContent = {
     ],
   },
   ctaTop: {
-    title:
-      "How seo services new york work turns Google visibility into real customers.",
+    title: "How Our New York SEO Services Turn Google Visibility Into Customers",
     description:
-      "Search engine optimization is the process of improving how easily your business is found on Google — through better site structure, stronger content, faster load times, and a well-optimized Google Business Profile. When someone in New York searches for what you offer, search engine optimization new york work determines whether you show up on page one or get buried behind competitors.",
+      "Search engine optimization is the process of improving how easily your business is found on Google — through better site structure, stronger content, faster load times, and a well-optimized Google Business Profile. When someone in New York searches for what you offer, SEO determines whether you show up on page one or get buried behind competitors.",
     description2:
-      "Done right, seo services new york businesses invest in doesn't just mean higher rankings — it means more qualified organic traffic, more calls and form submissions, and steady, compounding growth that keeps working long after the initial investment, unlike paid ads that stop the moment you stop paying.",
+      "Done right, SEO doesn't just mean higher rankings — it means more qualified organic traffic, more calls and form submissions, and steady, compounding growth that keeps working long after the initial investment, unlike paid ads that stop the moment you stop paying.",
     cta: "Get Your Free New York SEO Audit",
     note: "",
   },
   about: {
-    title: "Common frustrations we fix as a seo company nyc businesses trust.",
+    title: "Common SEO Problems We Fix for NYC Businesses",
     paragraphs: [
-      "Problem: We're invisible on Google, even in our own borough. Solution: We rebuild your Google Business Profile and fix inconsistent listings so you show up for the exact nyc seo searches your customers are typing.",
+      "Problem: We're invisible on Google, even in our own borough. Solution: We rebuild your Google Business Profile and fix inconsistent listings so you show up for the exact searches your NYC customers are typing.",
       "Problem: We hired an agency before and got nothing but a monthly invoice. Solution: Every month you get a plain-English breakdown of exactly what was done and what changed — no vague activity reports.",
       "Problem: Our site feels slow and outdated. Solution: A full technical audit fixes speed, mobile experience, and structured data issues quietly holding rankings back.",
-      "Problem: Competitors always show up first, even in our own neighborhood. Solution: We study exactly who's outranking you and build a content and link plan to close that gap through targeted seo services new york strategy.",
+      "Problem: Competitors always show up first, even in our own neighborhood. Solution: We study exactly who's outranking you and build a content and link plan to close that gap.",
     ],
     workWithTitle:
       "What Results Customers Get From Our New York SEO Services",
     workWith: [
-      "Stronger rankings for new york seo and related terms within the first few months",
+      "Stronger rankings for the New York searches that matter to your business within the first few months",
       "Growing visibility across the map pack in your specific borough",
       "More qualified organic traffic, not just higher volume",
       "More calls and form submissions coming directly from search",
@@ -69,7 +72,7 @@ export const newYorkSeoSubPage: SubPageContent = {
   services: {
     title: "SEO Services We Offer",
     intro:
-      "A full breakdown of what our seo services in new york actually include.",
+      "A full breakdown of what our SEO services in New York actually include.",
     items: [
       {
         icon: "Gauge",
@@ -89,7 +92,7 @@ export const newYorkSeoSubPage: SubPageContent = {
       {
         icon: "MapPin",
         title: "Local SEO",
-        body: "Google Business Profile optimization, citation consistency, and review management for new york city seo.",
+        body: "Google Business Profile optimization, citation consistency, and review management for businesses across New York City.",
       },
       {
         icon: "ShoppingCart",
@@ -105,8 +108,7 @@ export const newYorkSeoSubPage: SubPageContent = {
   },
   process: {
     title: "How We Deliver Our New York SEO Services",
-    intro:
-      "The step-by-step process behind every new york seo company engagement.",
+    intro: "The step-by-step process behind every client engagement.",
     steps: [
       {
         title: "Website Audit",
@@ -171,8 +173,7 @@ export const newYorkSeoSubPage: SubPageContent = {
     ],
   },
   realResults: {
-    title:
-      "How our seo agency new york builds a plan around your specific market.",
+    title: "How Our New York SEO Agency Builds a Plan for Your Market",
     intro: "",
     items: [
       {
@@ -188,19 +189,19 @@ export const newYorkSeoSubPage: SubPageContent = {
       {
         icon: "PenTool",
         title: "Content & Keyword Strategy",
-        body: "Building content around what your ny seo customers are actually searching for — informational, commercial, and local intent alike.",
+        body: "Building content around what your New York customers are actually searching for — informational, commercial, and local intent alike.",
       },
       {
         icon: "Radar",
         title: "Authority & Link Building",
-        body: "Earning backlinks from quality local and industry sources as part of a complete seo services new york program, not shortcuts that put your site at risk.",
+        body: "Earning backlinks from quality local and industry sources as part of a complete SEO program, not shortcuts that put your site at risk.",
       },
     ],
   },
   industries: {
     title: "Industries We Serve With Our New York SEO Services",
     intro:
-      "Industry-specific new york seo strategies built around how each type of business actually gets found online.",
+      "Industry-specific SEO strategies built around how each type of business actually gets found online.",
     items: [
       {
         icon: "Stethoscope",
@@ -242,7 +243,7 @@ export const newYorkSeoSubPage: SubPageContent = {
         startingPoint:
           "A working website but almost no local search visibility, relying mostly on referrals.",
         whatWeDid:
-          "Rebuilt Google Business Profile, resolved technical slowdowns, created service pages by project type and neighborhood through focused seo services new york work.",
+          "Rebuilt Google Business Profile, resolved technical slowdowns, and created service pages by project type and neighborhood.",
         result:
           "Stronger map pack visibility and a steady rise in inbound calls within five months.",
       },
@@ -251,16 +252,16 @@ export const newYorkSeoSubPage: SubPageContent = {
         startingPoint:
           "Several New York-area locations struggling to rank against larger, better-funded competitors.",
         whatWeDid:
-          "Built location-specific pages, strengthened provider trust signals, cleaned up citation consistency across all locations through our seo agency new york process.",
+          "Built location-specific pages, strengthened provider trust signals, and cleaned up citation consistency across all locations.",
         result:
           "Steady organic traffic growth and consistent visibility across every service area.",
       },
       {
         title: "Ecommerce Retailer",
         startingPoint:
-          "Thin product descriptions, slow load times, duplicate category content.",
+          "Thin product descriptions, slow load times, and duplicate category content.",
         whatWeDid:
-          "Rewrote key content, resolved duplication issues, improved overall site performance.",
+          "Rewrote key content, resolved duplication issues, and improved overall site performance.",
         result:
           "Meaningful ranking gains for commercial product terms and stronger conversion rates from organic traffic.",
       },
@@ -273,27 +274,27 @@ export const newYorkSeoSubPage: SubPageContent = {
     items: [
       {
         quote:
-          "★★★★★ \"We compared a few new york seo company options before choosing this team, and the difference in call volume showed up almost immediately.\"",
+          "★★★★★ \"We compared a few New York SEO company options before choosing this team, and the difference in call volume showed up almost immediately.\"",
         attribution: "Manhattan Business Owner",
       },
       {
         quote:
-          "★★★★★ \"As a small business, we needed an affordable seo company nyc that wouldn't overpromise. They delivered exactly what they said they would.\"",
+          "★★★★★ \"As a small business, we needed an affordable SEO company in NYC that wouldn't overpromise. They delivered exactly what they said they would.\"",
         attribution: "Brooklyn Retail Owner",
       },
       {
         quote:
-          "★★★★★ \"Our practice finally shows up when people search locally. This seo agency new york made a real difference this year.\"",
+          "★★★★★ \"Our practice finally shows up when people search locally. This New York SEO agency made a real difference this year.\"",
         attribution: "Queens Healthcare Practice Manager",
       },
       {
         quote:
-          "★★★★★ \"They feel like part of our team, not just another vendor. Real seo services new york reporting every single month.\"",
+          "★★★★★ \"They feel like part of our team, not just another vendor. Real SEO reporting every single month.\"",
         attribution: "Manhattan Law Firm Partner",
       },
       {
         quote:
-          "★★★★★ \"We had a bad experience with another seo company new york before, but this team turned things around fast and kept us informed the whole way.\"",
+          "★★★★★ \"We had a bad experience with another SEO company in New York before, but this team turned things around fast and kept us informed the whole way.\"",
         attribution: "Staten Island Restaurant Owner",
       },
     ],
@@ -301,7 +302,7 @@ export const newYorkSeoSubPage: SubPageContent = {
   tools: {
     title: "SEO Pricing / Plans",
     intro:
-      "What actually affects new york seo services pricing.\nThere's no single flat rate for seo services new york — cost depends on your website's current condition, your industry, and your competition. We offer flexible plans that scale from small business budgets to full ongoing programs, and every package includes technical work, content, local SEO, and monthly reporting.\nGet Your Free, No-Obligation Estimate.",
+      "What affects the price of SEO services in New York?\nThere's no single flat rate — cost depends on your website's current condition, your industry, and your competition. We offer flexible plans that scale from small business budgets to full ongoing programs, and every package includes technical work, content, local SEO, and monthly reporting.\nGet Your Free, No-Obligation Estimate.",
     items: [],
   },
   faqs: [
@@ -318,7 +319,7 @@ export const newYorkSeoSubPage: SubPageContent = {
     {
       question: "Do you guarantee rankings?",
       answer:
-        "No honest seo company in new york can guarantee a #1 ranking. We guarantee a transparent, data-driven process and steady, measurable improvement over time.",
+        "No honest SEO company in New York can guarantee a #1 ranking. We guarantee a transparent, data-driven process and steady, measurable improvement over time.",
     },
     {
       question: "Do you serve Brooklyn, Manhattan, Queens, and Staten Island?",
@@ -342,7 +343,7 @@ export const newYorkSeoSubPage: SubPageContent = {
   ctaBottom: {
     title: "Ready to Grow Your New York Business With SEO?",
     description:
-      "Stop losing customers to competitors who show up first on Google. Get a clear look at what's holding your rankings back — and a real plan to fix it with proven seo services new york expertise.",
+      "Stop losing customers to competitors who show up first on Google. Get a clear look at what's holding your rankings back — and a real plan to fix it.",
     cta: "Book Your Free New York SEO Consultation",
   },
 };
