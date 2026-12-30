@@ -33,6 +33,11 @@ export interface SubPageContent {
   metaTitle: string;
   metaDescription: string;
   /**
+   * Opt-in to the fuller JSON-LD: the Service gets this description and its
+   * URL, and the FAQs visible on the page are added as FAQPage.
+   */
+  serviceSchemaDescription?: string;
+  /**
    * Render only the hero from this content: the rest of the page is built in
    * the ERP visual editor. Also drops the headings of the city link lists.
    */
@@ -70,11 +75,12 @@ export interface SubPageContent {
     steps: { title: string; body: string }[];
   };
   whyChoose: {
-    /** Optional small label above the heading (defaults to the Atlanta label). */
+    /** Optional small label above the heading (defaults to "Why {cityDisplay} businesses choose us"). */
     label?: string;
     title: string;
     items: { icon: string; title: string; body: string }[];
   };
+  /** The section is not rendered when `items` is empty. */
   results: {
     title: string;
     items: SubPageCaseStudy[];
@@ -96,6 +102,12 @@ export interface SubPageContent {
     title: string;
     intro: string;
     items: { icon: string; title: string; body: string }[];
+  };
+  /** Optional list of areas served (only rendered when present). */
+  areas?: {
+    title: string;
+    intro: string;
+    items: string[];
   };
   faqs: SubPageFaq[];
   /** Optional custom FAQ section heading (defaults to "Frequently asked questions."). */
