@@ -12,10 +12,12 @@ export const oklahomaCitySeoSubPage: SubPageContent = {
   metaTitle: "SEO Services Oklahoma City | Grow Traffic & Leads",
   metaDescription:
     "Get results-driven SEO services in Oklahoma City. Improve Google rankings, attract local customers, increase traffic, and generate more qualified leads.",
+  // The sections below the hero were replaced in the ERP visual editor.
+  heroOnly: true,
   hero: {
     eyebrow: "Oklahoma City · SEO Services",
     title: "SEO Services in Oklahoma City",
-    titleHighlight: "That Drive More Traffic & Leads",
+    titleHighlight: "",
     paragraphs: [
       "Get expert SEO services in Oklahoma City that improve your Google rankings, grow qualified organic traffic, and turn searches into real customers. Whether you're a small local business or a growing company competing across the metro, our team builds a strategy around your actual market, not a generic template reused for every client. From technical fixes and local optimization to content built around real search intent, every part of the work is focused on one outcome — more calls, more quotes, and more booked business.",
     ],
