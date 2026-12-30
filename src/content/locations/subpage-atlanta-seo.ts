@@ -75,7 +75,7 @@ export interface SubPageContent {
     steps: { title: string; body: string }[];
   };
   whyChoose: {
-    /** Optional small label above the heading (defaults to the Atlanta label). */
+    /** Optional small label above the heading (defaults to "Why {cityDisplay} businesses choose us"). */
     label?: string;
     title: string;
     items: { icon: string; title: string; body: string }[];

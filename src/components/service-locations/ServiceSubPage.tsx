@@ -363,7 +363,7 @@ const WhySection = ({ content }: { content: SubPageContent }) => (
     <div className="container max-w-6xl">
       <SectionLabel
         n="05"
-        t={content.whyChoose.label ?? "Why Atlanta businesses choose us"}
+        t={content.whyChoose.label ?? `Why ${content.cityDisplay} businesses choose us`}
       />
       <Reveal>
         <h2 className="font-display text-4xl md:text-7xl font-bold leading-[0.95] tracking-tight mb-12 max-w-4xl text-balance">
