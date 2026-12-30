@@ -3,8 +3,9 @@
 // sub page.
 //
 // The ERP visual editor also has published edits for this URL, and they target
-// sections by position. Keep the hero structure and the set of rendered
-// sections unchanged, or those edits will land on the wrong elements.
+// elements by position: they change the hero, hide the 11 sections after it and
+// add their own. Keep one hero paragraph and exactly 11 sections after the
+// hero, or old and new content will show together.
 
 import type { SubPageContent } from "./subpage-atlanta-seo";
 
@@ -15,13 +16,13 @@ export const newOrleansSeoSubPage: SubPageContent = {
   stateDisplay: "LA",
   metaTitle: "SEO Services in New Orleans | On-Page, Local & GEO Solutions",
   metaDescription:
-    "Looking for an SEO company in New Orleans? Clickmasters helps local businesses improve search visibility and attract more customers.",
+    "SEO services in New Orleans that combine technical fixes, local rankings, and AI search optimization to generate qualified leads for your business.",
   hero: {
     eyebrow: "New Orleans · SEO Services",
     title: "SEO Services in",
     titleHighlight: "New Orleans",
     paragraphs: [
-      "Your customers are already searching Google — the question is whether they're finding you or the business down the street. Our New Orleans SEO program is built to close that gap, combining local visibility, technical fixes, and content that actually converts. We don't run the same playbook for every client: every strategy starts with your business, your neighborhood, and your competitors.",
+      "People often search on Google before choosing a restaurant, booking a service, or contacting a business. If your website does not appear in search results, you may lose potential customers to competitors. Clickmasters provides SEO services in New Orleans that improve your Google visibility, reach the right audience, and bring more visitors to your website. We create custom SEO plans based on your business, customers, and local competition.",
     ],
     ctaPrimary: "Request a Free SEO Audit",
     ctaSecondary: "Talk to an SEO Expert",
@@ -36,141 +37,213 @@ export const newOrleansSeoSubPage: SubPageContent = {
     note: "",
   },
   about: {
-    title: "An SEO Company New Orleans Businesses Choose for Real Growth",
+    title: "An SEO Company That New Orleans Businesses Choose for Real Growth",
     paragraphs: [
-      "Most businesses that come to us are stuck on one of a few common problems. Here's how we fix them:",
-      "You're not showing up locally. Fix: We audit and rebuild your Google Business Profile, correct inconsistent listings, and align your site with the terms New Orleans customers actually search for — so you stop losing business to competitors with weaker offerings but stronger visibility.",
-      "Your last agency delivered invoices, not results. Fix: Every month, you get a plain-English breakdown of exactly what was done, what changed, and what's coming next — no vague summaries.",
-      "Your site feels slow and dated. Fix: We run a full technical review covering speed, mobile experience, and structured data, then fix what's quietly capping your rankings.",
-      "Big-agency pricing doesn't work for your budget. Fix: Our SEO packages scale to the size of your business, so you're not paying for services you don't need.",
-      "Competitors keep beating you to the top of Google. Fix: We work out why they're outranking you, then build a content and link plan around your goals.",
-      "What does SEO cost? There's no single flat rate — cost depends on your site's current condition, your industry, and how competitive your market is. Our options range from focused starter plans to full ongoing programs for larger or multi-location businesses. A free audit gets you an honest estimate up front, with no inflated packages.",
+      "Choosing the right digital partner is key to long-term business growth. When looking for the best SEO company that New Orleans businesses trust, technical skill alone is not enough. A good partner also understands the local market, builds a credible website, communicates your value clearly, and makes it simple for customers to contact you.",
+      "At Clickmasters, we start with a complete review of your website, Google performance, competitors, and business listings. We pinpoint pages that need updates, missing content, technical issues, and high-value keyword opportunities. From there, we build a clear, practical SEO plan designed around your exact business goals.",
     ],
-    workWithTitle: "What Our New Orleans SEO Work Aims to Deliver",
+    workWithTitle: "What We Review First",
     workWith: [
-      "Stronger rankings for the searches that matter to your business",
-      "Better visibility in local results and on Google Maps",
-      "More calls and form submissions coming directly from organic search",
-      "Traffic that's genuinely qualified, not just higher in volume",
-      "Improved conversion rates once technical and content gaps are closed",
-      "Momentum that keeps compounding well past the initial few months",
+      "Your website",
+      "Your Google performance",
+      "Your competitors",
+      "Your business listings",
     ],
   },
   services: {
-    title: "Our SEO Services in New Orleans",
+    title: "We Offer SEO Services in New Orleans",
     intro:
-      "Good SEO needs to cover more than one lane. Here's how we approach the full picture.",
+      "Every business has different SEO needs. Restaurants may want more bookings, property companies more inquiries, and service providers more calls. Our services cover the main areas that help businesses improve their search visibility.",
     items: [
       {
-        icon: "MapPin",
-        title: "Local SEO",
-        body: "We treat your Google Business Profile, citations, and reviews as the foundation everything else builds on, because many local searches are decided in the map pack before anyone visits your website.",
+        icon: "PenTool",
+        title: "On-Page SEO Services",
+        body: "We improve your website content and page structure so visitors can easily understand your services. Our work includes keyword research, page titles, meta descriptions, headings, image optimization, and internal links. We also improve important pages to make their content more useful for visitors and search engines.",
+      },
+      {
+        icon: "Globe",
+        title: "Off-Page SEO Services",
+        body: "Your website needs a good online reputation to compete in search results. We focus on building quality backlinks, finding relevant websites, and improving your business presence online. These activities help increase website authority and support better search visibility over time.",
       },
       {
         icon: "Gauge",
-        title: "Technical Health",
-        body: "Broken links, slow load times, and messy site structure quietly cap your rankings no matter how good your content is. We fix the technical layer first.",
+        title: "Technical SEO Services",
+        body: "Your website should load quickly, work well on mobile devices, and be easy for search engines to access. We check website speed, indexing, redirects, broken links, structured data, and site structure. Fixing these problems helps visitors use your website more easily and helps search engines understand your pages.",
       },
       {
-        icon: "Search",
-        title: "On-Page Optimization",
-        body: "We improve titles, headings, internal links, and page structure so they match what people are actually typing into Google, not guesswork.",
+        icon: "MapPin",
+        title: "Local SEO Services",
+        body: "Local SEO helps people find businesses that offer services near them. We improve Google Business Profile details, location pages, business listings, local keywords, and contact information. This helps restaurants, retailers, contractors, and service companies reach customers across New Orleans and nearby areas.",
       },
       {
-        icon: "Radar",
-        title: "Authority & Link Building",
-        body: "We earn backlinks and citations from relevant local and industry sources, building the trust signals Google looks for before ranking a site higher.",
+        icon: "ShoppingCart",
+        title: "E-commerce SEO Services",
+        body: "Online stores need clear product pages and well-organized categories. We improve product descriptions, category content, images, page titles, and internal links. We also check website navigation and technical issues so customers can find products and shop more easily.",
+      },
+      {
+        icon: "Eye",
+        title: "YouTube SEO Services",
+        body: "Videos help businesses explain their services, show their products, and share useful information. We improve video titles, descriptions, and channel details so your videos reach more people on YouTube and Google.",
       },
       {
         icon: "Bot",
-        title: "Content Built for Search & AI",
-        body: "We structure your content clearly enough to perform in traditional search and to be picked up by AI Overviews and AI-powered search tools.",
+        title: "AI SEO – AI Search Optimization",
+        body: "Many people now use AI-powered platforms to find businesses and services. We make website content easier to understand and organize important business information. We also create helpful answers to common customer questions so AI platforms can better understand your services.",
       },
       {
-        icon: "Layers",
-        title: "Scalable SEO for Growing Sites",
-        body: "For ecommerce and multi-location businesses, we handle structured data, category optimization, and content that scales without duplication.",
+        icon: "Search",
+        title: "GEO – Generative Engine Optimization",
+        body: "Generative Engine Optimization helps make your website information clear and useful for AI-powered search platforms. We improve topic coverage, organize important information, and create helpful content about your services. This supports your online visibility as more people use AI tools to find businesses.",
       },
     ],
   },
   tools: {
-    label: "Areas we serve",
-    title: "Areas We Serve in New Orleans",
+    title: "Our SEO Toolkit for New Orleans Businesses",
     intro:
-      "New Orleans isn't one market — it's dozens of neighborhoods with different customers and different competition. Whether your customers are in the Garden District, Uptown, Mid-City, or Lakeview, we build local visibility through genuinely useful content and accurate business information.",
-    items: [],
+      "A successful SEO campaign needs clear information about website performance, search behavior, and technical health. We use different digital tools to review these areas and make informed decisions. The information helps us understand where a website needs improvement and which opportunities deserve attention.",
+    items: [
+      {
+        icon: "BarChart3",
+        title: "Google Analytics 4",
+        body: "Google Analytics 4 helps us study how visitors use a website. We review traffic sources, popular pages, visitor activity, and conversions to see what draws attention.",
+      },
+      {
+        icon: "Search",
+        title: "Google Search Console",
+        body: "We use Google Search Console to review how a website appears in Google Search. It shows queries, clicks, impressions, indexing status, and page issues that can affect visibility.",
+      },
+      {
+        icon: "MapPin",
+        title: "Google Business Profile",
+        body: "Google Business Profile supports local search optimization for businesses serving New Orleans and nearby areas. We check business details, categories, and customer activity to find gaps.",
+      },
+      {
+        icon: "KeyRound",
+        title: "Keyword Research Tools",
+        body: "These tools show the phrases people use when looking for services, products, and local businesses. We use these findings to plan relevant website pages and improve existing content.",
+      },
+      {
+        icon: "Users",
+        title: "Competitor Research Tools",
+        body: "Competitor analysis platforms help us examine other websites competing for similar search terms. We review their keywords, content structure, and organic visibility to spot opportunities.",
+      },
+      {
+        icon: "Bug",
+        title: "Website Crawling Software",
+        body: "Crawling software scans website pages for broken links, redirect errors, missing metadata, duplicate elements, and weak internal linking.",
+      },
+      {
+        icon: "LineChart",
+        title: "Search Ranking Trackers",
+        body: "Ranking tools help us monitor selected keywords and understand how their positions change over time. We consider ranking data alongside website traffic and other performance indicators.",
+      },
+      {
+        icon: "Gauge",
+        title: "Page Speed Testing Tools",
+        body: "We use website performance tools to evaluate loading speed, mobile experience, and Core Web Vitals. Their reports help us find areas where technical improvements may create a smoother browsing experience.",
+      },
+      {
+        icon: "Settings2",
+        title: "Schema Testing Platforms",
+        body: "Schema testing tools help us check structured data added to website pages. We review markup errors and confirm whether important business and service information is being described correctly.",
+      },
+      {
+        icon: "Bot",
+        title: "AI Search Research Tools",
+        body: "These tools show how business information and website content may appear in newer AI search experiences. We use these insights to improve content clarity, topic coverage, and the way important information is presented.",
+      },
+    ],
+  },
+  areas: {
+    title: "Areas We Serve",
+    intro:
+      "Our SEO services support businesses throughout New Orleans and surrounding communities. We develop location-based strategies that help websites reach people searching for relevant services in their area. Each location can have different search needs, so we plan content around the areas a business wants to serve.",
+    items: [
+      "French Quarter",
+      "Garden District",
+      "Uptown",
+      "Mid-City",
+      "Lakeview",
+      "Algiers",
+      "Bywater",
+      "Gentilly",
+      "Metairie",
+      "Kenner",
+      "Gretna",
+      "Harvey",
+    ],
   },
   industries: {
-    title: "Industries We Serve in New Orleans",
-    intro: "Every industry searches differently, so our strategy shifts to match.",
+    title: "Industries We Help Grow in New Orleans",
+    intro:
+      "New Orleans has businesses serving local residents, visitors, and customers from different markets. We create SEO plans based on each industry's needs and the services people are searching for.",
     items: [
       {
         icon: "Utensils",
-        title: "Restaurants & Hospitality",
-        body: "Map pack visibility and review management, since diners decide locally and fast.",
+        title: "Restaurants and Food Businesses",
+        body: "Improve search visibility for restaurants, catering services, menus, and local food brands. We optimize your Google Business Profile, menu pages, and listings so locals and visitors can find you and book a table.",
       },
       {
-        icon: "Stethoscope",
-        title: "Healthcare Practices",
-        body: "Trust-focused local SEO for patients who research carefully before booking.",
+        icon: "Building2",
+        title: "Hotels and Tourism",
+        body: "Help hotels, tour operators, and travel businesses reach visitors actively planning their trip. We target high-intent travel searches and build location content that encourages direct bookings.",
       },
       {
-        icon: "Scale",
-        title: "Law Firms",
-        body: "Authority-building content for high-value searches that convert into consultations.",
+        icon: "Sparkles",
+        title: "Entertainment and Event Services",
+        body: "Help venues, performers, and event planners reach clients looking for live entertainment and private bookings. We present packages, galleries, and availability clearly to turn visitors into inquiries.",
       },
       {
         icon: "Home",
-        title: "Real Estate",
-        body: "Hyper-local landing pages built around specific neighborhoods and listings.",
+        title: "Real Estate and Property Management",
+        body: "Improve visibility for property sales, rentals, buying, and full-service management companies. We build structured service and neighborhood pages for buyers, sellers, tenants, and owners.",
+      },
+      {
+        icon: "Scale",
+        title: "Law Firms and Legal Professionals",
+        body: "Create clear, authoritative service pages that help potential clients find reliable legal representation. We focus on practice-area searches, common client questions, and trust signals that lead to consultations.",
+      },
+      {
+        icon: "Stethoscope",
+        title: "Healthcare and Wellness",
+        body: "Strengthen the online presence of clinics, dentists, wellness centers, and medical providers. Accurate local listings and easy-to-read treatment pages help patients find you and book appointments.",
       },
       {
         icon: "Wrench",
-        title: "Contractors & Home Services",
-        body: "Ranking for urgent, service-based searches that turn into booked jobs.",
+        title: "Construction and Home Services",
+        body: "Help contractors, renovators, plumbers, and electricians reach customers who need prompt service. We focus on local map rankings and clear service pages that convert urgent searches into booked jobs and quote requests.",
       },
       {
         icon: "ShoppingCart",
-        title: "Ecommerce & Professional Services",
-        body: "Technical fixes paired with stronger content for both rankings and conversions.",
+        title: "Retail and E-commerce",
+        body: "Improve product visibility, category pages, and the overall online shopping experience. Better technical health, product descriptions, and internal links help shoppers find your products and check out easily.",
       },
     ],
   },
   process: {
     title: "Our SEO Process for New Orleans Businesses",
-    intro: "Here's exactly what happens after you sign on — no black box.",
+    intro:
+      "A good SEO campaign starts with understanding your website. We follow clear steps to find problems, improve important pages, and track progress over time.",
     steps: [
       {
-        title: "SEO Audit",
-        body: "Full review of your site, profile, competitors, and current standing.",
+        title: "Website and Search Performance Review",
+        body: "We check your website pages, Google visibility, content, and technical condition. We also study your competitors to find areas where your website can improve.",
       },
       {
-        title: "Keyword Research",
-        body: "Mapping the real terms your customers search for, from broad local searches to specific, buyer-intent phrases.",
+        title: "Keyword Research and Customer Intent",
+        body: "We research the words people use when searching for businesses like yours. We choose keywords based on their relevance, search intent, and competition. Then we assign them to the most suitable website pages.",
       },
       {
-        title: "Competitor Analysis",
-        body: "Understanding exactly who's outranking you and why.",
+        title: "On-Page & Technical SEO",
+        body: "We improve page content, titles, headings, internal links, and website structure. We also fix technical problems related to mobile use, website speed, indexing, and navigation.",
       },
       {
-        title: "Technical Fixes",
-        body: "Resolving speed, crawlability, and mobile issues.",
+        title: "Content Creation and Authority Development",
+        body: "We find topics that matter to your customers and create useful content around your services. We also look for relevant backlink opportunities to improve your website's authority and online presence.",
       },
       {
-        title: "On-Page Work",
-        body: "Optimizing titles, headings, and internal linking.",
-      },
-      {
-        title: "Content Development",
-        body: "Building pages that answer real customer questions.",
-      },
-      {
-        title: "Link Building",
-        body: "Earning relevant local and industry backlinks.",
-      },
-      {
-        title: "Monthly Reporting",
-        body: "Clear updates tied to rankings, traffic, and leads.",
+        title: "Tracking and Campaign Adjustments",
+        body: "We track keyword rankings, website traffic, search visibility, and customer actions. This information helps us find areas that need more work and make changes to improve campaign performance.",
       },
     ],
   },
@@ -179,133 +252,102 @@ export const newOrleansSeoSubPage: SubPageContent = {
     title: "Why Choose Clickmasters for SEO in New Orleans?",
     items: [
       {
+        icon: "Target",
+        title: "Business-Focused Planning",
+        body: "We design each SEO plan around your services, customers, local competition, and revenue goals instead of applying a generic template.",
+      },
+      {
+        icon: "Search",
+        title: "Relevant Keyword Targeting",
+        body: "We choose keywords that connect you with people actively looking for your products or services, so visitors are more likely to call, request a quote, or buy.",
+      },
+      {
+        icon: "PenTool",
+        title: "Useful Website Improvements",
+        body: "We refine page layout, content, and internal links so your website is easier to read and use on any device, and clearer for search engines to crawl.",
+      },
+      {
+        icon: "BarChart3",
+        title: "Transparent Campaign Updates",
+        body: "You receive straightforward, regular reports covering completed work, current progress, and upcoming priorities. We explain what the numbers mean in plain language so you always know where your investment is going.",
+      },
+      {
+        icon: "Check",
+        title: "Responsible SEO Practices",
+        body: "We rely on helpful content, clean technical standards, and steady optimization, not risky shortcuts or unrealistic promises. This approach protects your website's reputation and builds long-term visibility you can count on.",
+      },
+      {
         icon: "TrendingUp",
-        title: "Proven Experience",
-        body: "10+ years of hands-on SEO experience across multiple industries.",
-      },
-      {
-        icon: "UserPlus",
-        title: "Dedicated SEO Expert",
-        body: "One dedicated specialist on your account, not a rotating point of contact.",
-      },
-      {
-        icon: "Eye",
-        title: "Honest, Jargon-Free Communication",
-        body: "Clear explanations of what we're doing and why, every step of the way.",
-      },
-      {
-        icon: "MapPin",
-        title: "Market-Specific Strategy",
-        body: "Strategy built for your specific market, not copied from another city.",
-      },
-      {
-        icon: "Wallet",
-        title: "Flexible Engagement",
-        body: "Choose what fits, from a single consulting session to full ongoing management.",
+        title: "Ongoing Campaign Support",
+        body: "We monitor website performance, rankings, and user behavior, and adjust the strategy as search trends change. This keeps your campaign aligned with your goals and ready for new growth opportunities.",
       },
     ],
   },
   results: {
-    title: "New Orleans SEO Case Studies & Example Outcomes",
+    title: "Illustrative SEO Results for Different Businesses",
     items: [
       {
-        title: "Local Contracting Company",
+        title: "Local Restaurant and Dining Business",
         startingPoint:
-          "Solid website, almost no local search visibility, relying almost entirely on referrals.",
+          "The website had little menu information, so nearby diners had trouble finding the business.",
         whatWeDid:
-          "Rebuilt Google Business Profile, resolved technical slowdowns, created service pages by project type and neighborhood.",
+          "Improved menu pages, added location details, updated business information, and improved local website content.",
         result:
-          "Stronger map pack visibility and steadily rising inbound calls within five months.",
+          "Better opportunities to appear in local searches and attract people looking for dining options.",
       },
       {
-        title: "Multi-Location Healthcare Practice",
+        title: "Property Management Company",
         startingPoint:
-          "Several New Orleans-area locations, struggling to compete with larger, better-funded competitors.",
+          "The business was getting very little website traffic from people searching for rental and property management services.",
         whatWeDid:
-          "Built location-specific pages, strengthened provider trust signals, cleaned up citation consistency across all locations.",
+          "Improved service pages, updated property content, targeted relevant keywords, and fixed technical website problems.",
         result:
-          "Steady organic traffic growth and consistent local visibility across every service area.",
+          "More opportunities to reach property owners and people looking for property management services.",
       },
       {
-        title: "Ecommerce Retailer",
+        title: "Event and Entertainment Business",
         startingPoint:
-          "Thin product descriptions, slow load times, duplicate category content.",
+          "Event and service details were not clearly organized, so visitors had trouble finding important information.",
         whatWeDid:
-          "Rewrote key content, resolved duplication, improved overall site performance.",
+          "Improved event pages, service descriptions, internal links, and mobile navigation.",
         result:
-          "Meaningful ranking gains for commercial product terms and stronger conversion rates from organic traffic.",
+          "A more useful website and better opportunities to reach people searching for local entertainment services.",
       },
     ],
     note:
-      "(Results vary by industry, competition, and starting point.)",
+      "Every industry has different SEO challenges. These examples show how SEO improvements can help businesses with common website problems. They are examples, not verified client results. Actual results depend on the website, competition, and starting position.",
   },
   faqs: [
     {
-      question: "How long does it take to see SEO results in New Orleans?",
+      question: "What Do SEO Services in New Orleans, LA Include?",
       answer:
-        "Most businesses start seeing results in 3 to 6 months, with stronger, compounding growth building after that. SEO builds momentum rather than delivering instant results, but what it builds tends to last.",
+        "Our services include on-page, off-page, technical, local, and e-commerce SEO, plus YouTube SEO, AI SEO, and GEO. Everything is designed to help more local customers find you online.",
     },
     {
-      question:
-        "What makes your SEO company different from other agencies in New Orleans?",
+      question: "How Can an SEO Agency in New Orleans Help My Business?",
       answer:
-        "We don't reuse a national template — every strategy is shaped around your specific neighborhood, competitors, and customer search behavior, backed by transparent monthly reporting.",
+        "We help your website show up higher on Google through keyword research, better content, technical fixes, and local SEO. This brings in visitors who are already searching for what you offer and ready to reach out.",
     },
     {
-      question: "Do you offer local SEO for small New Orleans businesses?",
+      question: "How Long Does It Take to See SEO Results?",
       answer:
-        "Yes. Our local SEO work is built for small and mid-sized businesses that need to compete with bigger, better-funded competitors through strong Google Business Profile and citation management.",
+        "Most businesses start seeing results in 3 to 6 months, depending on your website and local competition. We keep optimizing your site every month to build steady traffic and long-term growth.",
     },
     {
-      question: "Can you optimize an existing website for better rankings?",
+      question: "Why Should I Hire an SEO Company in New Orleans?",
       answer:
-        "Yes — most of our work involves improving what's already there: fixing technical issues, refreshing outdated content, and strengthening internal linking, without a full rebuild.",
+        "A dedicated SEO team helps you stand out from local competitors. We build a custom plan around your goals to improve rankings, traffic, and customer inquiries.",
     },
     {
-      question: "What kind of reports will I receive each month?",
+      question: "Do You Provide Local SEO Services for Small Businesses?",
       answer:
-        "Straightforward monthly reports covering rankings, organic traffic, leads, and exactly what work was completed — written so you don't need an SEO background to understand them.",
-    },
-    {
-      question: "Do you also offer SEO consulting or one-time audits?",
-      answer:
-        "Yes. If a full program isn't the right fit yet, we offer standalone audits and strategy sessions that your in-house team can act on.",
+        "Yes. We help small businesses reach nearby customers in New Orleans, Metairie, Kenner, and Gretna through Google Business Profile optimization, local keywords, and online listings.",
     },
   ],
-  testimonials: {
-    title: "What Clients Say About Our New Orleans SEO Services",
-    items: [
-      {
-        quote:
-          "★★★★★ \"We looked at a few New Orleans SEO consultants before deciding, and the difference showed up almost immediately in our call volume.\"",
-        attribution: "New Orleans Home Services Owner",
-      },
-      {
-        quote:
-          "★★★★★ \"This team didn't overpromise — they told us what to expect and delivered exactly that.\"",
-        attribution: "New Orleans Retail Business Owner",
-      },
-      {
-        quote:
-          "★★★★★ \"They actually understand how patients search. Our practice finally shows up.\"",
-        attribution: "New Orleans Healthcare Practice Manager",
-      },
-      {
-        quote:
-          "★★★★★ \"Communication every month, no chasing them down for updates. Feels like part of our team.\"",
-        attribution: "New Orleans Law Firm Partner",
-      },
-      {
-        quote:
-          "★★★★★ \"After a bad experience elsewhere, this team turned things around fast and kept us in the loop the whole time.\"",
-        attribution: "New Orleans Restaurant Owner",
-      },
-    ],
-  },
   ctaBottom: {
     title: "Grow Your Business with SEO Services in New Orleans",
     description:
-      "Stop losing customers to competitors who show up first on Google. Get a clear look at what's holding your rankings back — and a real plan to fix it.",
+      "Your website should make it easy for customers to understand your services and reach out without hesitation. Clickmasters uses practical strategies to improve your Google visibility, attract local visitors, and turn searches into steady inquiries. Explore our SEO services in New Orleans and start building a stronger online presence today.",
     cta: "Claim Your Free New Orleans SEO Audit",
   },
 };

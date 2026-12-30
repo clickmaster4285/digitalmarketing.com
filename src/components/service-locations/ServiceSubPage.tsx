@@ -605,6 +605,42 @@ const ToolsSection = ({ content }: { content: SubPageContent }) => {
   );
 };
 
+/* ---------------- Areas served (light) ---------------- */
+
+const AreasSection = ({ content }: { content: SubPageContent }) => {
+  if (!content.areas) return null;
+  return (
+    <section className="relative bg-background text-foreground py-28">
+      <div className="container max-w-6xl">
+        <SectionLabel n="11" t="Where we work" />
+        <Reveal>
+          <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95] tracking-tight mb-6 max-w-4xl">
+            {content.areas.title}
+          </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="max-w-3xl text-lg opacity-70 leading-relaxed mb-12">
+            {content.areas.intro}
+          </p>
+        </Reveal>
+        <Reveal delay={0.16}>
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {content.areas.items.map((area) => (
+              <li
+                key={area}
+                className="flex items-center gap-3 rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-6 py-5"
+              >
+                <MapPin aria-hidden className="w-4 h-4 shrink-0 text-[#FF2E86]" />
+                <span>{area}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
 /* ---------------- Stats (dark) ---------------- */
 
 const StatsSection = ({ content }: { content: SubPageContent }) => {
@@ -826,6 +862,7 @@ export function ServiceSubPage({
             <RealResultsSection content={content} />
             <IndustriesSection content={content} />
             <ToolsSection content={content} />
+            <AreasSection content={content} />
             <TestimonialsSection content={content} />
             <FaqsSection content={content} />
             <CtaBottom content={content} />
