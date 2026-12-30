@@ -9,15 +9,16 @@ export const portlandSeoSubPage: SubPageContent = {
   serviceSlug: "search-engine-optimization",
   cityDisplay: "Portland",
   stateDisplay: "OR",
-  metaTitle: "SEO Services Portland | Get Found, Get Leads | ClickMasters",
+  metaTitle: "SEO Services Portland | Trusted Portland SEO Agency",
   metaDescription:
-    "Get SEO Services Portland businesses trust. We help you get found, attract qualified leads, and grow your local business. Free audit today.",
+    "Get SEO services in Portland to improve search visibility, attract relevant visitors, and help your business generate more leads and customers.",
   hero: {
     eyebrow: "Portland · SEO Services",
     title: "SEO Services Portland",
     titleHighlight: "Get Found, Get Leads, Get Growing",
     paragraphs: [
-      "Most of your customers start their search on Google. If your business isn't showing up there, you're losing them to someone who is. Our seo services portland programs are built to fix that — combining local visibility, technical fixes, and content that converts. As a hands-on portland seo company, we shape every strategy around your business, not a copy-paste template.",
+      "Businesses need more than a website to compete online. They need useful content, a clear website structure, and a strong presence in search results. Our seo services portland help businesses improve online visibility, reach relevant audiences, and attract potential customers searching for their products or services.",
+      "Clickmasters develops SEO strategies around your business goals, website condition, industry, and competition. We identify areas that need improvement and create a practical plan to strengthen your website's organic search performance.",
     ],
     ctaPrimary: "Get My Free Portland SEO Audit",
     ctaSecondary: "Talk to an SEO Expert",
