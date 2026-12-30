@@ -822,7 +822,7 @@ export function ServiceSubPage({
             <ServicesSection content={content} />
             <ProcessSection content={content} />
             <WhySection content={content} />
-            <ResultsSection content={content} />
+            {content.results.items.length > 0 && <ResultsSection content={content} />}
             <RealResultsSection content={content} />
             <IndustriesSection content={content} />
             <ToolsSection content={content} />

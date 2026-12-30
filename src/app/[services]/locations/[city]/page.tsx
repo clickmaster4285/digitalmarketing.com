@@ -32,13 +32,26 @@ import {
   SERVICE_SUB_LOCATIONS,
 } from "@/content/locations/serviceLocations";
 import { CmsPageRenderer } from "@/components/cms/CmsPageRenderer";
-import { cmsPageMetadata, getCmsPage } from "@/lib/cms";
+import { cmsPageMetadata, getCmsPage, serializeJsonLd } from "@/lib/cms";
 import { normalizeMetadataText } from "@/lib/serviceMetadata";
 import { organizationRef } from "@/lib/organizationSchema";
-import { applyEditedPageSeo } from "@/lib/pageEdits.server";
+import { faqsFromInstructions } from "@/lib/pageEdits";
+import { applyEditedPageSeo, getPageEditsStatus } from "@/lib/pageEdits.server";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const BASE_URL = "https://clickmastersdigitalmarketing.com";
+
+/**
+ * The FAQs visitors see on a custom sub page: the ones published in the ERP
+ * editor when it replaces the FAQ section, otherwise the page's own. None when
+ * this page's edits fail to load, so FAQPage doesn't contradict the page.
+ */
+async function getVisibleFaqs(path: string, own: { question: string; answer: string }[]) {
+  const { edits, failed } = await getPageEditsStatus(path);
+  if (failed) return [];
+  const edited = faqsFromInstructions(edits?.instructions ?? []);
+  return edited.length ? edited : own;
+}
 
 type Params = { params: Promise<{ services: string; city: string }> };
 
@@ -200,6 +213,9 @@ export default async function Page({ params }: Params) {
     const subPageLocation = subPageCitySlug
       ? getLocationByCitySlug(subPageCitySlug)
       : undefined;
+    const pagePath = `/${svc.slug}/locations/${city}`;
+    const schemaDescription = subPage.serviceSchemaDescription;
+    const schemaFaqs = schemaDescription ? await getVisibleFaqs(pagePath, subPage.faqs) : [];
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
@@ -212,6 +228,9 @@ export default async function Page({ params }: Params) {
             "@type": "City",
             name: `${subPage.cityDisplay}, ${subPage.stateDisplay}`,
           },
+          ...(schemaDescription
+            ? { description: schemaDescription, url: `${BASE_URL}${pagePath}` }
+            : {}),
         },
         {
           "@type": "BreadcrumbList",
@@ -242,12 +261,24 @@ export default async function Page({ params }: Params) {
             },
           ],
         },
+        ...(schemaFaqs.length
+          ? [
+              {
+                "@type": "FAQPage",
+                mainEntity: schemaFaqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
+            ]
+          : []),
       ],
     };
 
     return (
       <>
-        <JsonLd json={JSON.stringify(jsonLd)} />
+        <JsonLd json={serializeJsonLd(jsonLd)} />
         <ServiceSubPage service={svc} content={subPage} />
         {subPageLocation && (
           <>
