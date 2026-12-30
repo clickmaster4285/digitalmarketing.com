@@ -103,6 +103,12 @@ export interface SubPageContent {
     intro: string;
     items: { icon: string; title: string; body: string }[];
   };
+  /** Optional list of areas served (only rendered when present). */
+  areas?: {
+    title: string;
+    intro: string;
+    items: string[];
+  };
   faqs: SubPageFaq[];
   /** Optional custom FAQ section heading (defaults to "Frequently asked questions."). */
   faqsTitle?: string;
