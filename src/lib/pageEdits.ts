@@ -534,6 +534,32 @@ export function parsePageEdits(payload: unknown): PageEdits | null {
   };
 }
 
+const FAQ_EDIT_SELECTOR =
+  /^(.+ > details(?::nth-of-type\(\d+\))?) > (summary(?::nth-of-type\(1\))? > span|p)(?::nth-of-type\(1\))?$/;
+
+/**
+ * Question/answer pairs that text edits write into `<details>` FAQ items, in
+ * page order. Used for FAQPage JSON-LD on pages whose visible FAQs come from
+ * the ERP editor rather than from this codebase. Incomplete pairs are skipped.
+ */
+export function faqsFromInstructions(
+  instructions: EditInstruction[],
+): { question: string; answer: string }[] {
+  const items = new Map<string, { question?: string; answer?: string }>();
+  for (const instruction of instructions) {
+    if (instruction.kind !== "edit") continue;
+    const match = FAQ_EDIT_SELECTOR.exec(instruction.selector);
+    const text = instruction.text?.replace(/\s+/g, " ").trim();
+    if (!match || !text) continue;
+    const item = items.get(match[1]) ?? {};
+    item[match[2] === "p" ? "answer" : "question"] = text;
+    items.set(match[1], item);
+  }
+  return Array.from(items.values()).flatMap(({ question, answer }) =>
+    question && answer ? [{ question, answer }] : [],
+  );
+}
+
 /** Parses GET .../edited-pages into normalized path entries. */
 export function parseEditedPagesList(payload: unknown): EditedPageEntry[] {
   if (!isRecord(payload) || !isRecord(payload.data) || !Array.isArray(payload.data.pages)) {

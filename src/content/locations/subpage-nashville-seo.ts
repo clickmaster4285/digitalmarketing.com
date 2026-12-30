@@ -11,7 +11,9 @@ export const nashvilleSeoSubPage: SubPageContent = {
   stateDisplay: "TN",
   metaTitle: "Best SEO Company in Nashville TN ClickMasters",
   metaDescription:
-    "Looking for the best SEO company in Nashville? We combine local SEO, technical SEO & AI search optimization to grow your traffic and revenue.",
+    "Get SEO services Nashville businesses can rely on: local, technical and on-page SEO, content and link building. Request your free Nashville SEO audit.",
+  serviceSchemaDescription:
+    "SEO services for Nashville, TN businesses, including on-page, off-page, technical, local, ecommerce and YouTube SEO, AI search optimization and generative engine optimization (GEO).",
   hero: {
     eyebrow: "Nashville · SEO Services",
     title: "SEO Services Nashville, TN",
@@ -128,6 +130,7 @@ export const nashvilleSeoSubPage: SubPageContent = {
     ],
   },
   whyChoose: {
+    label: "Why Nashville businesses choose us",
     title: "Why Nashville Businesses Choose ClickMasters as Their SEO Company",
     items: [
       {
@@ -218,44 +221,37 @@ export const nashvilleSeoSubPage: SubPageContent = {
       },
     ],
   },
-  results: {
-    title: "Nashville SEO Results & Case Studies",
+  // No case studies on this page (removed on request): the section is not rendered.
+  results: { title: "", items: [], note: "" },
+  testimonials: {
+    title: "What Nashville Clients Say About Our SEO Services",
     items: [
       {
-        title: "Case Study 1 — Local Home Services Company",
-        startingPoint:
-          "A Nashville-based home services company was buried past page 2 for their core services and relying entirely on paid ads for leads.",
-        whatWeDid:
-          "We rebuilt their site's technical foundation, optimized their Google Business Profile, and launched a local content and link-building campaign targeting Nashville and surrounding service areas.",
-        result:
-          "Organic traffic increased 185%, qualified leads grew 72%, and the business ranked in the top 10 for 140+ target keywords within 8 months.",
+        quote:
+          "We tried a couple of agencies before finding ClickMasters, and the difference was night and day. Our Nashville SEO strategy actually focused on leads, not just rankings.",
+        attribution: "Local Service Business Owner",
       },
       {
-        title: "Case Study 2 — Nashville Dental Practice",
-        startingPoint:
-          "A dental practice had strong reviews but almost no visibility on Google Maps against larger competing practices.",
-        whatWeDid:
-          "We optimized their local SEO, fixed NAP inconsistencies across directories, and built out service-specific location content.",
-        result:
-          "Map pack visibility increased significantly, new patient inquiries rose 60%, and the practice began outranking two of its top three local competitors.",
+        quote:
+          "As a small business, we needed local SEO services that wouldn't break the bank. ClickMasters delivered real results within months.",
+        attribution: "Retail Business Owner, East Nashville",
       },
       {
-        title: "Case Study 3 — E-commerce Brand Based in Nashville",
-        startingPoint:
-          "An e-commerce brand had solid product pages but poor technical SEO, causing slow indexing and weak category page rankings.",
-        whatWeDid:
-          "We resolved crawl errors, improved site speed, restructured internal linking, and optimized category and product content for search intent.",
-        result:
-          "Organic revenue grew steadily quarter over quarter, with a notable increase in non-branded search traffic and improved rankings across core product categories.",
+        quote:
+          "Their team acted like true SEO experts from day one — clear communication, real strategy, no fluff.",
+        attribution: "Healthcare Practice Manager",
+      },
+      {
+        quote:
+          "We hired them after struggling with DIY SEO for years. Best decision we made for our website this year.",
+        attribution: "E-commerce Founder",
+      },
+      {
+        quote:
+          "Professional, responsive, and genuinely good at what they do. If you're searching for an SEO company in Nashville, stop looking.",
+        attribution: "Law Firm Partner",
       },
     ],
-    note: "",
-  },
-  stats: {
-    title: "What Nashville Clients Say About Our SEO Services",
-    intro:
-      "⭐⭐⭐⭐⭐ \"We tried a couple of agencies before finding ClickMasters, and the difference was night and day. Our search engine optimization Nashville strategy actually focused on leads, not just rankings.\" — Local Service Business Owner\n⭐⭐⭐⭐⭐ \"As a small business, we needed local seo services for small business nashville that wouldn't break the bank. ClickMasters delivered real results within months.\" — Retail Business Owner, East Nashville\n⭐⭐⭐⭐⭐ \"Their team acted like a true nashville seo expert from day one — clear communication, real strategy, no fluff.\" — Healthcare Practice Manager\n⭐⭐⭐⭐⭐ \"We hired them as our nashville seo company after struggling with DIY SEO for years. Best decision we made for our website this year.\" — E-commerce Founder\n⭐⭐⭐⭐⭐ \"Professional, responsive, and genuinely good at what they do. If you're searching for the best seo company nashville tn, stop looking.\" — Law Firm Partner",
-    items: [],
   },
   faqs: [
     {

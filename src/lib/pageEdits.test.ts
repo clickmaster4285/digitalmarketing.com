@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { normalizeEditPath, parseEditedPagesList, parsePageEdits, sanitizeStyles } from "./pageEdits";
+import {
+  faqsFromInstructions,
+  normalizeEditPath,
+  parseEditedPagesList,
+  parsePageEdits,
+  sanitizeStyles,
+} from "./pageEdits";
 import { applyEditedPageSeo } from "./pageEdits.server";
 
 afterEach(() => {
@@ -134,6 +140,26 @@ describe("edited pages parsing", () => {
         })?.instructions,
       ).toEqual([{ kind: "edit", selector: "a", text: "Go", styles: [] }]);
     }
+  });
+
+  it("pairs FAQ questions and answers edited into <details> items", () => {
+    const item = (n: number) =>
+      `[data-erp-clone="abc"] > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(${n}) > details:nth-of-type(1)`;
+    const edit = (selector: string, text: string) => ({ kind: "edit" as const, selector, text, styles: [] });
+    expect(
+      faqsFromInstructions([
+        edit("body > main:nth-of-type(1) > p:nth-of-type(1)", "Not an FAQ"),
+        edit(`${item(1)} > summary:nth-of-type(1) > span:nth-of-type(1)`, "First?"),
+        edit(`${item(1)} > p:nth-of-type(1)`, " First\nanswer. "),
+        edit(`${item(2)} > p:nth-of-type(1)`, "Second answer."),
+        edit(`${item(2)} > summary:nth-of-type(1) > span:nth-of-type(1)`, "Second?"),
+        edit(`${item(3)} > summary:nth-of-type(1) > span:nth-of-type(1)`, "No answer?"),
+        { kind: "remove", selector: `${item(4)} > p:nth-of-type(1)` },
+      ]),
+    ).toEqual([
+      { question: "First?", answer: "First answer." },
+      { question: "Second?", answer: "Second answer." },
+    ]);
   });
 
   it("parses the edited-pages list", () => {

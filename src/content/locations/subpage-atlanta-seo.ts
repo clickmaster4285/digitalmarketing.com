@@ -33,6 +33,11 @@ export interface SubPageContent {
   metaTitle: string;
   metaDescription: string;
   /**
+   * Opt-in to the fuller JSON-LD: the Service gets this description and its
+   * URL, and the FAQs visible on the page are added as FAQPage.
+   */
+  serviceSchemaDescription?: string;
+  /**
    * Render only the hero from this content: the rest of the page is built in
    * the ERP visual editor. Also drops the headings of the city link lists.
    */
@@ -75,6 +80,7 @@ export interface SubPageContent {
     title: string;
     items: { icon: string; title: string; body: string }[];
   };
+  /** The section is not rendered when `items` is empty. */
   results: {
     title: string;
     items: SubPageCaseStudy[];
