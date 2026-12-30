@@ -82,6 +82,7 @@ export default async function RootLayout({
     "/locations/digital-marketing-agency-las-vegas": [],
     "/locations/digital-marketing-agency-louisville": [],
     "/search-engine-optimization/locations/seo-services-las-vegas": [],
+    "/search-engine-optimization/locations/seo-services-oklahoma-city": [],
     ...(await getSchemaOverrides()),
   };
   return (
