@@ -625,15 +625,26 @@ const AreasSection = ({ content }: { content: SubPageContent }) => {
         </Reveal>
         <Reveal delay={0.16}>
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {content.areas.items.map((area) => (
-              <li
-                key={area}
-                className="flex items-center gap-3 rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-6 py-5"
-              >
-                <MapPin aria-hidden className="w-4 h-4 shrink-0 text-[#FF2E86]" />
-                <span>{area}</span>
-              </li>
-            ))}
+            {content.areas.items.map((area) =>
+              typeof area === "string" ? (
+                <li
+                  key={area}
+                  className="flex items-center gap-3 rounded-3xl border border-foreground/10 bg-foreground/[0.02] px-6 py-5"
+                >
+                  <MapPin aria-hidden className="w-4 h-4 shrink-0 text-[#FF2E86]" />
+                  <span>{area}</span>
+                </li>
+              ) : (
+                <li
+                  key={area.title}
+                  className="rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-6"
+                >
+                  <MapPin aria-hidden className="w-5 h-5 mb-4 text-[#FF2E86]" />
+                  <h3 className="font-display text-xl mb-3">{area.title}</h3>
+                  <p className="text-sm opacity-70 leading-relaxed">{area.body}</p>
+                </li>
+              ),
+            )}
           </ul>
         </Reveal>
       </div>
@@ -852,7 +863,7 @@ export function ServiceSubPage({
         <SubHero service={service} content={content} />
         {!content.heroOnly && (
           <>
-            {content.stats && <StatsSection content={content} />}
+            {!content.stats?.afterAreas && <StatsSection content={content} />}
             <CtaTop content={content} />
             <About content={content} />
             <ServicesSection content={content} />
@@ -863,6 +874,7 @@ export function ServiceSubPage({
             <IndustriesSection content={content} />
             <ToolsSection content={content} />
             <AreasSection content={content} />
+            {content.stats?.afterAreas && <StatsSection content={content} />}
             <TestimonialsSection content={content} />
             <FaqsSection content={content} />
             <CtaBottom content={content} />

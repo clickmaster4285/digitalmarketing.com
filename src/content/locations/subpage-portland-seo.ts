@@ -1,6 +1,12 @@
 // src/content/locations/subpage-portland-seo.ts
 // Content for the /search-engine-optimization/locations/seo-services-portland
 // sub page. Every string below is the exact copy provided for this page.
+//
+// The ERP visual editor also has published edits for this URL that add the
+// YouTube, Ecommerce, Consulting, Tools and Areas content in the browser, by
+// element position (6th card of section 5, 2nd div of section 9). That content
+// now lives here. `stats.afterAreas` shifts the sections so those old edits
+// match nothing; without it the content would show twice.
 
 import type { SubPageContent } from "./subpage-atlanta-seo";
 
@@ -82,6 +88,21 @@ export const portlandSeoSubPage: SubPageContent = {
         icon: "Bot",
         title: "Visibility in AI Search",
         body: "Beyond traditional rankings, we structure content for generative engine optimization portland, helping your business show up in Google AI Overviews and tools like ChatGPT and Perplexity.",
+      },
+      {
+        icon: "Eye",
+        title: "YouTube SEO",
+        body: "YouTube can help businesses explain their services, demonstrate products, and answer customer questions. We optimize video titles, descriptions, tags, playlists, and channel information around relevant search topics. A well-organized channel can improve how your videos reach viewers through YouTube and Google.",
+      },
+      {
+        icon: "ShoppingCart",
+        title: "Ecommerce SEO",
+        body: "Online stores need organized product pages and category sections to help customers discover their products. Our ecommerce SEO work includes product descriptions, category optimization, keyword research, image improvements, internal linking, and technical checks. We focus on making important products easier to find through relevant searches.",
+      },
+      {
+        icon: "Target",
+        title: "SEO Consulting and Strategy",
+        body: "Some businesses need professional guidance before making changes to their websites. Our SEO consulting work can include website reviews, competitor research, keyword planning, content assessments, and improvement recommendations. This helps business owners understand their priorities and make informed decisions.",
       },
     ],
   },
@@ -189,6 +210,70 @@ export const portlandSeoSubPage: SubPageContent = {
       },
     ],
   },
+  tools: {
+    label: "SEO tools",
+    title: "Tools We Use to Improve Search Performance",
+    intro:
+      "SEO decisions should be based on useful information about website performance, search behavior, and technical health. A professional seo company portland should use reliable data to understand these areas and identify opportunities for improvement. We use different tools to review website performance and guide campaign decisions.",
+    items: [
+      {
+        icon: "BarChart3",
+        title: "Google Analytics 4",
+        body: "Google Analytics 4 helps us understand how visitors interact with your website. We review traffic sources, landing pages, user engagement, and conversion events to understand which pages are supporting your business objectives.",
+      },
+      {
+        icon: "Search",
+        title: "Google Search Console",
+        body: "Google Search Console provides information about your website's performance in Google Search. We examine search queries, clicks, impressions, indexing reports, and page-related issues to identify areas that may need attention.",
+      },
+      {
+        icon: "MapPin",
+        title: "Google Business Profile",
+        body: "Google Business Profile is important for businesses that want to appear in local searches and Google Maps. We review business details, categories, service information, photos, and profile accuracy to help maintain a complete business listing.",
+      },
+      {
+        icon: "KeyRound",
+        title: "Keyword and Competitor Research Tools",
+        body: "Keyword research tools help us understand customer searches, search intent, and relevant topics. Competitor research tools allow us to review other websites, examine their content and identify opportunities to improve your own website.",
+      },
+      {
+        icon: "Gauge",
+        title: "Website Auditing and Performance Tools",
+        body: "Website crawling and speed testing tools help identify broken links, missing metadata, redirect issues, loading problems, and other technical concerns. We use these findings to plan improvements that support a better website experience.",
+      },
+    ],
+  },
+  areas: {
+    title: "Areas We Serve Around Portland",
+    intro:
+      "As a portland seo agency, we support businesses looking to improve their online presence across Portland and nearby communities. Our location-focused strategies help businesses connect with customers in the areas they serve.",
+    items: [
+      {
+        title: "Downtown Portland",
+        body: "We help Downtown Portland businesses improve their website content and service information to reach people searching for products and services in the city center.",
+      },
+      {
+        title: "Pearl District",
+        body: "Businesses in the Pearl District can benefit from focused service pages, relevant keyword research, and website improvements that make their offerings easier to discover.",
+      },
+      {
+        title: "Beaverton",
+        body: "We support Beaverton businesses with location-focused content, website optimization, and relevant search strategies based on their products and services.",
+      },
+      {
+        title: "Lake Oswego",
+        body: "Businesses in Lake Oswego can strengthen their online presence through useful website information, local keyword targeting, and improvements to important landing pages.",
+      },
+      {
+        title: "Gresham",
+        body: "We help Gresham businesses organize their website content and improve local search relevance so potential customers can find the services they need.",
+      },
+      {
+        title: "Hillsboro",
+        body: "Our SEO approach for Hillsboro businesses focuses on clear service information, relevant search terms, and website improvements that support customer discovery.",
+      },
+    ],
+  },
   results: {
     title: "Example Portland SEO Projects & Outcomes",
     items: [
@@ -228,6 +313,7 @@ export const portlandSeoSubPage: SubPageContent = {
     intro:
       "There's no single flat rate — seo cost portland depends on your site's current condition, your industry, and your competition. We offer flexible seo packages portland that scale from small business budgets to full ongoing programs. A free audit gets you an honest, specific estimate — no inflated packages, no guesswork.",
     items: [],
+    afterAreas: true,
   },
   faqs: [
     {

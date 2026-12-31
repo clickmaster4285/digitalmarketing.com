@@ -107,7 +107,8 @@ export interface SubPageContent {
   areas?: {
     title: string;
     intro: string;
-    items: string[];
+    /** Plain names, or names with their own copy. */
+    items: (string | { title: string; body: string })[];
   };
   faqs: SubPageFaq[];
   /** Optional custom FAQ section heading (defaults to "Frequently asked questions."). */
@@ -123,6 +124,8 @@ export interface SubPageContent {
     title: string;
     intro?: string;
     items: SubPageStat[];
+    /** Render after the areas section instead of right under the hero. */
+    afterAreas?: boolean;
   };
   ctaBottom: {
     title: string;
