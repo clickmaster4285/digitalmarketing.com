@@ -8,6 +8,9 @@ export const SERVICE_REDIRECTS: Record<string, string> = {
   "/conversion-rate-optimization/cro-services": "/conversion-rate-optimization",
   // Duplicated the e-commerce category hub (see CONSOLIDATED_SERVICE_SLUGS).
   "/ecommerce-services/ecommerce-development": "/ecommerce-services",
+  // Old Albuquerque SEO location URL (was a 404).
+  "/search-engine-optimization/locations/albuquerque":
+    "/search-engine-optimization/locations/seo-services-albuquerque",
 };
 
 /**
