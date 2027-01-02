@@ -25,6 +25,7 @@ import { oklahomaCitySeoSubPage } from "./subpage-oklahoma-city-seo";
 import { tulsaSeoSubPage } from "./subpage-tulsa-seo";
 import { wichitaSeoSubPage } from "./subpage-wichita-seo";
 import { stLouisSeoSubPage } from "./subpage-st-louis-seo";
+import { sanAntonioSeoSubPage } from "./subpage-san-antonio-seo";
 import { sanJoseSeoSubPage } from "./subpage-san-jose-seo";
 import { pittsburghSeoSubPage } from "./subpage-pittsburgh-seo";
 import { minneapolisSeoSubPage } from "./subpage-minneapolis-seo";
@@ -64,6 +65,7 @@ export const SUB_PAGE_REGISTRY: Record<string, SubPageContent> = {
   "seo-services-tulsa": tulsaSeoSubPage,
   "seo-services-wichita": wichitaSeoSubPage,
   "seo-services-st-louis": stLouisSeoSubPage,
+  "seo-services-san-antonio": sanAntonioSeoSubPage,
   "seo-services-san-jose": sanJoseSeoSubPage,
   "seo-services-pittsburgh": pittsburghSeoSubPage,
   "seo-services-minneapolis": minneapolisSeoSubPage,
