@@ -84,7 +84,6 @@ export default async function RootLayout({
     "/search-engine-optimization/locations/seo-services-baltimore": [],
     "/search-engine-optimization/locations/seo-services-las-vegas": [],
     "/search-engine-optimization/locations/seo-services-oklahoma-city": [],
-    "/search-engine-optimization/locations/seo-services-san-antonio": [],
     ...(await getSchemaOverrides()),
   };
   return (
