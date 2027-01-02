@@ -1,6 +1,6 @@
 // src/content/locations/subpage-sacramento-seo.ts
 // Content for the /search-engine-optimization/locations/seo-services-sacramento
-// sub page. Every string below is the exact copy provided for this page.
+// sub page.
 
 import type { SubPageContent } from "./subpage-atlanta-seo";
 
@@ -9,293 +9,274 @@ export const sacramentoSeoSubPage: SubPageContent = {
   serviceSlug: "search-engine-optimization",
   cityDisplay: "Sacramento",
   stateDisplay: "CA",
-  metaTitle: "SEO Services Sacramento | Grow Your Local Business | ClickMasters",
+  metaTitle: "SEO Services Sacramento | Local SEO Company | Clickmasters",
   metaDescription:
-    "Get expert SEO Services Sacramento for your business. We boost rankings, leads & revenue. Claim your free audit today.",
+    "SEO services for Sacramento businesses: local SEO, technical fixes, content and AI search optimization. Request your free Sacramento SEO audit today.",
+  serviceSchemaDescription:
+    "SEO services for Sacramento, CA businesses, including local SEO, technical SEO, on-page SEO, content, link building, ecommerce SEO and AI search optimization.",
   hero: {
     eyebrow: "Sacramento · SEO Services",
     title: "SEO Services Sacramento",
-    titleHighlight: "Grow Your Business Online",
+    titleHighlight: "Turn Local Searches Into Customers",
     paragraphs: [
-      "Ready to get found by more Sacramento customers on Google? As a trusted sacramento seo company, we build strategies that improve rankings, attract qualified traffic, and turn everyday searches into real leads. Our seo services sacramento programs are shaped around your goals, not a generic package. Whether you need broader visibility or a focused local seo sacramento push, we build the right plan for your business. As a hands-on sacramento seo agency, we treat every client's growth like it's our own.",
+      "When people in Sacramento need a contractor, a clinic, a lawyer, or a local shop, they usually start with a search. Clickmasters helps your business appear in those results with SEO services built around your website, your competitors, and the customers you want to reach.",
     ],
     ctaPrimary: "Get My Free Sacramento SEO Audit",
     ctaSecondary: "Talk to an SEO Expert",
-    serving: "Serving Sacramento, CA, and the surrounding areas.",
+    serving: "Serving Sacramento, Roseville, Folsom, Elk Grove, and nearby communities.",
   },
   ctaTop: {
-    title: "Understanding SEO Services in Sacramento",
+    title: "What Is Keeping Your Business Off Page One?",
     description:
-      "Search engine optimization is the process of improving how easily your business is found on Google — through better site structure, stronger content, faster load times, and a well-optimized Google Business Profile. When someone in Sacramento searches for a product or service you offer, seo sacramento work determines whether your business shows up on page one or gets buried behind competitors.",
+      "A website can look good and still be hard to find. Slow pages, thin service descriptions, an incomplete Google Business Profile, or a confusing site structure can all hold it back. The first step is finding out which of these apply to you.",
     description2:
-      "For Sacramento business owners, this matters more than ever. Local search has become the first stop for most buying decisions — whether someone's looking for a nearby contractor, comparing law firms, or choosing a new dentist. That's exactly where local seo services sacramento make the biggest difference: showing up in the right searches, at the right time, in front of people ready to become customers.",
-    cta: "Get My Free Sacramento SEO Audit",
-    note: "",
+      "Our free audit reviews your website, your local visibility, and the competitors ranking above you. You get a clear list of what to fix first and why it matters, in plain language.",
+    cta: "Request My Free Audit",
+    note: "Clear findings. Practical next steps.",
   },
   about: {
-    title: "SEO Services in Sacramento",
+    title: "A Sacramento SEO Company Focused on Real Enquiries",
     paragraphs: [
-      "We're a sacramento seo company built around one straightforward goal — helping local businesses grow through search, without the vague reporting so many agencies rely on. As a hands-on sacramento seo agency, every strategy is shaped around your industry, your competitors, and how people in Sacramento actually search. And as a trusted seo company sacramento owners keep coming back to, we measure success the way you do: in calls, leads, and revenue, not just rankings on a screenshot.",
-      "Real Sacramento businesses, real results — here's how our seo services sacramento approach has worked in practice.",
+      "Sacramento is a varied market. State government, healthcare, agriculture, construction, and a busy restaurant scene all sit side by side, and the suburbs around the city have their own local competition. A customer in Midtown searches differently from a homeowner in Elk Grove, so one generic plan rarely works for both.",
+      "We start with how your customers search, then decide which pages, topics, and technical fixes deserve attention first. Every task links back to a business goal, such as more calls, more quote requests, or more online orders.",
+      "You will always know what we are working on and why. Our reports explain what changed, what it means, and what comes next.",
     ],
-    workWithTitle: "Results You Can Expect",
+    workWithTitle: "What we work to improve",
     workWith: [
-      "Stronger rankings for your core search terms within the first few months",
-      "Growing visibility across the local map pack",
-      "More qualified organic traffic, not just higher volume",
-      "More calls and form submissions from search",
-      "Better conversion rates once technical and content gaps are fixed",
-      "Steady, compounding growth that continues well beyond the first few months",
+      "Visibility for the services you most want to sell",
+      "Presence in Google Maps and local results",
+      "Page speed and mobile experience",
+      "Content that answers real customer questions",
+      "Calls, form submissions, and bookings from organic search",
     ],
   },
   services: {
-    title: "Our Sacramento SEO Services",
+    title: "SEO Services We Offer in Sacramento",
     intro:
-      "A complete seo services sacramento program covers more than one piece of the puzzle — here's how we approach the full picture.",
+      "Each service can stand alone or work as part of a complete SEO plan. Your audit shows which ones will help most.",
     items: [
       {
         icon: "MapPin",
         title: "Local SEO",
-        body: "As a local seo company sacramento, we optimize your Google Business Profile, build accurate local citations, and manage reviews so your business shows up in the map pack across Midtown, Downtown, East Sacramento, Natomas, Arden-Arcade, and Rancho Cordova. This is often the fastest way for local businesses to start seeing calls and visits from nearby customers.",
+        body: "We optimize your Google Business Profile, correct your business details across directories, and build useful location content. This helps nearby customers find you in Google Maps and local results when they are ready to call or visit.",
       },
       {
         icon: "Gauge",
         title: "Technical SEO",
-        body: "Our technical seo sacramento audits cover page speed, Core Web Vitals, mobile usability, crawlability, and structured data — fixing the issues that quietly cap rankings even when your content is solid.",
+        body: "We find and fix the issues that make your site hard to crawl or slow to use, including indexing errors, broken links, redirects, Core Web Vitals, mobile problems, and missing structured data.",
       },
       {
         icon: "Search",
-        title: "On-Page Optimization",
-        body: "Through focused on page seo sacramento work, titles, headings, meta descriptions, and internal links are all optimized around real keyword research, so your pages match exactly what your customers are searching for.",
-      },
-      {
-        icon: "Radar",
-        title: "Off-Page SEO & Authority Building",
-        body: "Our off page seo services sacramento work earns backlinks and local citations from relevant, trustworthy sources, building the kind of authority signals that hold up over time rather than shortcuts that risk a penalty.",
+        title: "On-Page SEO",
+        body: "We improve titles, headings, page copy, images, and internal links so each page has one clear purpose and matches what the searcher is looking for.",
       },
       {
         icon: "PenTool",
-        title: "Content & Keyword Strategy",
-        body: "Every piece of content starts with real seo keyword research sacramento, so we're answering the questions your customers are actually typing into Google — not guessing.",
+        title: "SEO Content Writing",
+        body: "We plan and write service pages, guides, and blog posts based on keyword research and the questions your customers ask before they buy.",
+      },
+      {
+        icon: "Radar",
+        title: "Link Building",
+        body: "We look for relevant links and mentions from industry websites, local organizations, and trusted directories. We focus on quality and relevance, not bulk links that could put your site at risk.",
+      },
+      {
+        icon: "ShoppingCart",
+        title: "Ecommerce SEO",
+        body: "We organize categories, improve product pages, and resolve duplicate content so shoppers can find your products through search and move easily towards checkout.",
       },
       {
         icon: "Bot",
-        title: "SEO for AI Search",
-        body: "Search is changing fast. Alongside traditional sacramento search engine optimization, we structure content so it performs well in Google AI Overviews and shows up in AI-powered search tools like ChatGPT and Perplexity, keeping your visibility strong as search behavior shifts.",
+        title: "AI Search Optimization",
+        body: "Customers also get answers from Google AI Overviews, ChatGPT, and Perplexity. We structure your content with clear answers, consistent business information, and schema markup so these systems can understand what you do and who you serve.",
       },
     ],
   },
   process: {
-    title: "Our Sacramento SEO Process",
-    intro: "",
+    title: "How Our Sacramento SEO Process Works",
+    intro:
+      "Five steps take you from an unclear starting point to a plan you can follow and measure.",
     steps: [
       {
-        title: "SEO Audit",
-        body: "A full seo audit sacramento covering your site's technical health, content, and current rankings.",
+        title: "Audit Your Website",
+        body: "We check technical health, existing content, current rankings, and your Google Business Profile to set a starting point.",
       },
       {
-        title: "Keyword Research",
-        body: "Mapping the exact terms your customers are searching for through detailed keyword research sacramento.",
+        title: "Study Your Market",
+        body: "We research the terms your customers use and review the competitors who already rank for them in the Sacramento area.",
       },
       {
-        title: "Competitor Analysis",
-        body: "Understanding who's outranking you and why.",
+        title: "Build the Plan",
+        body: "We rank the work by likely impact and effort, then agree on priorities with you before anything changes on your site.",
       },
       {
-        title: "Technical Fixes",
-        body: "Resolving speed, indexing, and mobile issues.",
+        title: "Make the Improvements",
+        body: "We fix technical issues, strengthen key pages, publish new content, and work on local listings and links.",
       },
       {
-        title: "On-Page Work",
-        body: "Refining titles, headings, and internal linking as part of ongoing on page optimization sacramento.",
-      },
-      {
-        title: "Content Development",
-        body: "Building pages that answer real customer questions.",
-      },
-      {
-        title: "Link Building",
-        body: "Earning relevant local and industry backlinks through focused link building sacramento.",
-      },
-      {
-        title: "Monthly Reporting",
-        body: "Clear, plain-English updates tied to rankings, traffic, and leads.",
+        title: "Measure and Adjust",
+        body: "We track rankings, organic traffic, and leads, report on progress, and refine the plan as the data shows what is working.",
       },
     ],
   },
   whyChoose: {
-    title: "Why Sacramento Businesses Choose Us",
+    label: "Why Clickmasters",
+    title: "Why Work With Our Sacramento SEO Agency",
     items: [
       {
-        icon: "TrendingUp",
-        title: "Proven Experience",
-        body: "10+ years of hands-on SEO experience across multiple industries",
-      },
-      {
-        icon: "UserPlus",
-        title: "Dedicated SEO Specialist",
-        body: "A dedicated SEO specialist on your account — not a rotating point of contact",
+        icon: "Target",
+        title: "A Plan Made for Your Business",
+        body: "Your services, service area, and competition shape the strategy. We do not reuse a template from another city.",
       },
       {
         icon: "Eye",
-        title: "Transparent Reporting",
-        body: "Transparent, honest reporting with no inflated claims",
+        title: "Reports You Can Understand",
+        body: "We explain the work completed and the results in everyday language, without hiding behind technical terms.",
       },
       {
-        icon: "MapPin",
-        title: "Market-Specific Strategy",
-        body: "Strategy built specifically around your market, not a copied national template",
+        icon: "Check",
+        title: "Honest Expectations",
+        body: "No agency controls Google, so we do not promise a number one ranking. We tell you what is realistic and what it will take.",
       },
       {
-        icon: "Wallet",
-        title: "Flexible Engagement",
-        body: "Flexible engagement, from a one-time audit to full ongoing management",
+        icon: "LineChart",
+        title: "Focus on Leads, Not Just Traffic",
+        body: "More visitors only help when they are the right visitors. We prioritize searches from people who are likely to become customers.",
       },
       {
-        icon: "Briefcase",
-        title: "Results That Matter",
-        body: "A track record measured in leads and revenue, not just ranking screenshots",
+        icon: "Layers",
+        title: "SEO, Content, and Web Support Together",
+        body: "SEO often depends on design, development, and content changes. Our wider digital marketing team can handle these together, so improvements do not get stuck between different vendors.",
       },
     ],
   },
+  // No verified client results or reviews yet, so neither section is rendered.
+  results: { title: "", items: [], note: "" },
   industries: {
-    title: "Industries We Serve",
+    title: "Sacramento Industries We Help With SEO",
     intro:
-      "Every industry searches differently, which is why our approach to seo services sacramento shifts to match your specific market, customers, and competition — instead of relying on one generic strategy for every business.",
+      "Customers in each industry search, compare, and decide in their own way. We adjust the strategy to match.",
     items: [
       {
-        icon: "Briefcase",
-        title: "Small Businesses",
-        body: "As a trusted partner for small business seo sacramento, we focus on budget-conscious strategies built to deliver real, trackable growth without enterprise-level pricing.",
+        icon: "Wrench",
+        title: "Contractors and Home Services",
+        body: "We build pages for each service and service area so homeowners can find you for urgent repairs as well as planned projects.",
       },
       {
-        icon: "Wrench",
-        title: "Contractors & Home Services",
-        body: "We help local contractors and service providers rank for urgent, emergency, and quote-based searches that turn nearby search traffic into booked jobs.",
+        icon: "Stethoscope",
+        title: "Healthcare and Dental",
+        body: "We create clear treatment and provider pages that help patients compare their options and book with confidence.",
       },
       {
         icon: "Scale",
         title: "Law Firms",
-        body: "Through authority-building content and strong local trust signals, we help law firms show up for the high-value searches that convert into real consultations.",
-      },
-      {
-        icon: "Stethoscope",
-        title: "Healthcare Practices",
-        body: "Our approach pairs local visibility with the trust signals patients look for before booking — since most patients research carefully before choosing a provider.",
+        body: "We develop practice area pages and helpful legal content that show your experience and answer early client questions.",
       },
       {
         icon: "Home",
         title: "Real Estate",
-        body: "We build hyper-local content and optimized listing pages around specific Sacramento neighborhoods to reach buyers and sellers where they're already searching.",
+        body: "We focus on neighborhood guides and property-related content that reaches buyers, sellers, and renters early in their search.",
+      },
+      {
+        icon: "Utensils",
+        title: "Restaurants and Hospitality",
+        body: "We improve menus, location details, and local listings so diners can find you when they are deciding where to go.",
       },
       {
         icon: "ShoppingCart",
-        title: "Ecommerce",
-        body: "We combine technical fixes with stronger product and category content to support both rankings and conversions for online stores.",
+        title: "Retail and Ecommerce",
+        body: "We strengthen category and product pages so local and online shoppers can discover what you sell.",
+      },
+      {
+        icon: "Briefcase",
+        title: "Small Businesses",
+        body: "With a limited budget, the order of work matters. We start with the fixes and pages most likely to bring enquiries, then expand as your business grows.",
       },
     ],
   },
-  results: {
-    title: "Sacramento SEO Case Studies & Example Results",
+  areas: {
+    title: "Areas We Serve Around Sacramento",
+    intro:
+      "We work with businesses in the city and across the wider region. If you serve several communities, we can plan useful content for each one.",
     items: [
       {
-        title: "Local Contracting Company",
-        startingPoint:
-          "A working website but almost no local search visibility, relying mostly on referrals.",
-        whatWeDid:
-          "Rebuilt Google Business Profile, resolved technical slowdowns, and created service pages by project type and neighborhood as part of a focused local seo sacramento strategy.",
-        result:
-          "Stronger map pack visibility and a steady rise in inbound calls within five months.",
+        title: "Downtown and Midtown",
+        body: "Local visibility for restaurants, shops, offices, and professional services in the city center.",
       },
       {
-        title: "Multi-Location Healthcare Practice",
-        startingPoint:
-          "Several locations struggling to rank against larger, better-funded competitors.",
-        whatWeDid:
-          "Built location-specific pages, strengthened provider trust signals, and cleaned up citation consistency through dedicated local seo services sacramento work.",
-        result:
-          "Steady organic traffic growth and consistent visibility across every service area.",
+        title: "Natomas",
+        body: "Search strategies that help service providers and retailers reach households in North Sacramento.",
       },
       {
-        title: "Ecommerce Retailer",
-        startingPoint:
-          "Thin product descriptions, slow load times, and duplicate category content.",
-        whatWeDid:
-          "Rewrote key content, resolved duplication issues, and improved overall site performance through a combined technical seo sacramento and content overhaul.",
-        result:
-          "Meaningful ranking gains for commercial product terms and stronger conversion rates from organic traffic.",
+        title: "Roseville",
+        body: "SEO for retail, healthcare, and home service companies competing in Placer County.",
+      },
+      {
+        title: "Folsom",
+        body: "Focused service pages and local listings for businesses serving Folsom and nearby communities.",
+      },
+      {
+        title: "Elk Grove",
+        body: "Local SEO that connects Elk Grove families with nearby clinics, contractors, and stores.",
+      },
+      {
+        title: "Rancho Cordova",
+        body: "Website and content improvements for local service companies and business-to-business firms.",
+      },
+      {
+        title: "West Sacramento",
+        body: "SEO support for industrial, food, and service businesses across the river in Yolo County.",
+      },
+      {
+        title: "Citrus Heights",
+        body: "Practical local SEO for small businesses that depend on nearby customers.",
       },
     ],
-    note:
-      "(Results vary by industry, competition, and starting point.)",
   },
   stats: {
-    title: "SEO Pricing in Sacramento",
+    title: "How Much Do SEO Services Cost in Sacramento?",
     intro:
-      "There's no single flat rate for seo services sacramento — cost depends on your site's current condition, your industry, and how competitive your market is. We offer flexible plans that scale from small business budgets, with affordable seo services sacramento options, all the way up to full ongoing programs for larger businesses. A free audit gets you an honest, specific estimate — no inflated packages, no guesswork.",
+      "The cost depends on the size and condition of your website, how competitive your industry is, and how many locations or services you want to promote. A small local business usually needs a different scope from a large online store. After your free audit, we recommend a scope and give you a clear quote, so you know what is included before you decide.",
     items: [],
+    afterAreas: true,
   },
+  faqsTitle: "Sacramento SEO Questions, Answered",
   faqs: [
     {
-      question: "How much does SEO cost in Sacramento?",
+      question: "What is included in your Sacramento SEO services?",
       answer:
-        "It depends on your website's condition, industry, and competition. We offer both budget-friendly options for small businesses and larger managed programs, with a clear estimate after a free audit.",
+        "Our services cover local SEO, technical SEO, on-page optimization, content writing, link building, ecommerce SEO, and AI search optimization. We recommend the right mix after reviewing your website and goals.",
     },
     {
-      question: "How long does it take to see SEO results?",
+      question: "How long does SEO take to work in Sacramento?",
       answer:
-        "Most clients notice measurable movement within 90 to 120 days, with stronger, compounding results building over 6 to 12 months.",
+        "Many businesses need around three to six months to see noticeable movement, and competitive industries can take longer. Your website's history, your competitors, and the amount of work needed all affect the timeline.",
     },
     {
-      question: "Do you guarantee first-page rankings?",
+      question: "How can my business appear in Google Maps?",
       answer:
-        "No honest SEO provider can guarantee a #1 ranking. What we can guarantee is a data-driven process, transparent reporting, and steady improvement over time.",
+        "Start with a complete and verified Google Business Profile with the right category, services, hours, and photos. Consistent business details, genuine customer reviews, and strong local pages also help. How close the searcher is to your business plays a part too.",
     },
     {
-      question: "What's the difference between SEO and paid ads?",
+      question: "Is SEO worth it for a small business in Sacramento?",
       answer:
-        "Paid ads bring traffic only as long as you're paying for it. SEO builds visibility that keeps generating traffic long after the initial work is done, making it a stronger long-term investment.",
+        "It can be, especially if your customers search for your services online. Small businesses often do well by targeting specific services and neighborhoods instead of competing for the broadest keywords.",
     },
     {
-      question: "Do you work with businesses outside Sacramento?",
+      question: "Should I choose SEO or Google Ads?",
       answer:
-        "Yes. While we have deep experience in the Sacramento market, we also work with businesses across the U.S., using the same data-driven process adapted to each local market.",
+        "Google Ads can bring traffic quickly, but it stops when you stop paying. SEO takes longer and builds visibility that can continue over time. Many businesses use ads for immediate leads while their SEO grows.",
+    },
+    {
+      question: "Can you guarantee a first-page ranking?",
+      answer:
+        "No. Google decides rankings, and no agency can honestly guarantee a position. We commit to sound SEO practices, clear reporting, and decisions based on your data.",
     },
   ],
-  testimonials: {
-    title: "What Our Clients Say",
-    items: [
-      {
-        quote:
-          "★★★★★ \"We compared a few agencies before choosing this team, and the difference in call volume showed up almost immediately.\"",
-        attribution: "Sacramento Home Services Owner",
-      },
-      {
-        quote:
-          "★★★★★ \"As a small business, we needed a team that wouldn't overpromise. They delivered exactly what they said they would.\"",
-        attribution: "Sacramento Retail Business Owner",
-      },
-      {
-        quote:
-          "★★★★★ \"Our practice finally shows up when people search locally. That alone made a real difference this year.\"",
-        attribution: "Sacramento Healthcare Practice Manager",
-      },
-      {
-        quote:
-          "★★★★★ \"They feel like part of our team, not just a vendor. Real communication every single month.\"",
-        attribution: "Sacramento Law Firm Partner",
-      },
-      {
-        quote:
-          "★★★★★ \"We had a bad experience with another firm before, but this team turned things around fast and kept us informed the whole way.\"",
-        attribution: "Sacramento Restaurant Owner",
-      },
-    ],
-  },
   ctaBottom: {
-    title: "Get Started Today",
+    title: "Ready to Be Found in Sacramento?",
     description:
-      "Ready to stop losing customers to competitors who show up first on Google? Let's build a strategy that shows you exactly what's holding your rankings back — and how we'll fix it.",
-    cta: "Claim My Free Sacramento SEO Audit",
+      "Tell us about your business and the customers you want to reach. We will review your website and show you where your best SEO opportunities are.",
+    cta: "Claim My Free SEO Audit",
   },
 };
