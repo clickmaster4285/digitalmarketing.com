@@ -278,7 +278,7 @@ export default async function Page({ params }: Params) {
 
     return (
       <>
-        <JsonLd json={serializeJsonLd(jsonLd)} />
+        <JsonLd json={serializeJsonLd(subPage.schema ?? jsonLd)} />
         <ServiceSubPage service={svc} content={subPage} />
         {subPageLocation && (
           <>

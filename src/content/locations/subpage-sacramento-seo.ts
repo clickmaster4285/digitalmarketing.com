@@ -4,6 +4,106 @@
 
 import type { SubPageContent } from "./subpage-atlanta-seo";
 
+const SITE = "https://clickmastersdigitalmarketing.com";
+const PAGE_URL = `${SITE}/search-engine-optimization/locations/seo-services-sacramento`;
+
+// JSON-LD provided for this page: Service, FAQPage and BreadcrumbList.
+const sacramentoSeoSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      name: "SEO Services in Sacramento",
+      serviceType: "Search Engine Optimization",
+      url: PAGE_URL,
+      description:
+        "SEO services in Sacramento, CA, to improve website search visibility, attract relevant visitors and generate more business inquiries.",
+      provider: {
+        "@type": "Organization",
+        "@id": `${SITE}/#organization`,
+        name: "Clickmasters",
+        url: `${SITE}/`,
+      },
+      areaServed: [
+        "Sacramento",
+        "Elk Grove",
+        "Roseville",
+        "Folsom",
+        "Rancho Cordova",
+        "Citrus Heights",
+        "West Sacramento",
+        "Davis",
+      ].map((name) => ({ "@type": "City", name })),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Professional SEO Services",
+        itemListElement: [
+          "On-Page SEO Services",
+          "Off-Page SEO Services",
+          "Technical SEO Services",
+          "Local SEO Services",
+          "E-commerce SEO Services",
+          "YouTube SEO Services",
+          "AI SEO – AI Search Optimization",
+          "Enterprise SEO Services",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name },
+        })),
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: [
+        {
+          question: "What Do SEO Services in Sacramento Include?",
+          answer:
+            "Our SEO services in Sacramento include On-Page SEO, Off-Page SEO, Technical SEO, Local SEO, E-commerce SEO, YouTube SEO, AI SEO, and Generative Engine Optimization (GEO). These services focus on improving website content, technical performance, and search visibility to help businesses attract relevant organic traffic and connect with potential customers.",
+        },
+        {
+          question: "How Long Does It Take to See Results From SEO Services?",
+          answer:
+            "SEO results typically take 3 to 6 months to become noticeable, depending on your website's current condition, industry competition, and optimization requirements. We monitor keyword rankings, organic traffic, and website performance to measure progress and identify opportunities for further improvements.",
+        },
+        {
+          question: "Why Should I Hire an SEO Company in Sacramento?",
+          answer:
+            "Hiring an experienced SEO company can help your business improve its search visibility and reach potential customers without managing every optimization task internally. Clickmasters handles keyword research, competitor analysis, technical improvements, content optimization, and local SEO based on your industry and business objectives.",
+        },
+        {
+          question: "How Do I Choose the Best SEO Agency in Sacramento?",
+          answer:
+            "Look for an SEO agency that understands your industry, provides clear recommendations, and communicates its strategy transparently. The right SEO partner should set realistic expectations, explain its optimization process, and provide regular performance reports that connect SEO activities with your business goals.",
+        },
+        {
+          question: "Do You Provide Local SEO Services for Small Businesses in Sacramento?",
+          answer:
+            "Yes. We provide Local SEO services to help small businesses improve their visibility in relevant local searches. Our approach includes Google Business Profile optimization, local keyword research, accurate business listings, and location-focused service pages to help businesses connect with nearby customers and generate relevant inquiries.",
+        },
+      ].map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "SEO Services in Sacramento",
+          item: PAGE_URL,
+        },
+      ],
+    },
+  ],
+};
+
 export const sacramentoSeoSubPage: SubPageContent = {
   slug: "seo-services-sacramento",
   serviceSlug: "search-engine-optimization",
@@ -12,8 +112,7 @@ export const sacramentoSeoSubPage: SubPageContent = {
   metaTitle: "SEO Services Sacramento | Local SEO Company | Clickmasters",
   metaDescription:
     "SEO services for Sacramento businesses: local SEO, technical fixes, content and AI search optimization. Request your free Sacramento SEO audit today.",
-  serviceSchemaDescription:
-    "SEO services for Sacramento, CA businesses, including local SEO, technical SEO, on-page SEO, content, link building, ecommerce SEO and AI search optimization.",
+  schema: sacramentoSeoSchema,
   hero: {
     eyebrow: "Sacramento · SEO Services",
     title: "SEO Services Sacramento",
