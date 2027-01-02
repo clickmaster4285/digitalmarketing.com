@@ -37,6 +37,8 @@ export interface SubPageContent {
    * URL, and the FAQs visible on the page are added as FAQPage.
    */
   serviceSchemaDescription?: string;
+  /** Complete JSON-LD for the page. Replaces the generated schema when set. */
+  schema?: Record<string, unknown>;
   /**
    * Render only the hero from this content: the rest of the page is built in
    * the ERP visual editor. Also drops the headings of the city link lists.
